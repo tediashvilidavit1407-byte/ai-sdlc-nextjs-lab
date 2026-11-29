@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@img/sharp-webcontainers-wasm32@0.35.6"
+  - "@img/sharp-win32-arm64@0.35.6"
+  - "@img/sharp-win32-ia32@0.35.6"
+  - "@img/sharp-win32-x64@0.35.6"
