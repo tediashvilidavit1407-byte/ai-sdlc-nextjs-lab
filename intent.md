@@ -31,3 +31,13 @@
 ## Decisions log
 
 <!-- Date — decision — signed off by -->
+
+## Draft feature: training landing page (2026-11-29, pending sign-off)
+
+Requested by Davit: a 3-language landing page for psychological trainings themed
+Military, Military Leadership and Mission Command.
+
+- Routes: `/ka` (default), `/en`, `/ru` via `src/app/[lang]`; `/` redirects by browser language.
+- Content: `src/app/[lang]/dictionaries/{ka,en,ru}.ts` (English is the type source).
+- Assumptions to confirm: third language is Russian; brand name not yet chosen (descriptive
+  title used); contact form is a placeholder until booking/storage is designed in Phase 2.

@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans:
+    var(--font-plex-sans), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-heading: var(--font-oswald), var(--font-noto-georgian), ui-sans-serif, sans-serif;
+  --color-brass: var(--brass);
+  --color-olive: var(--olive);
+  --color-ink: var(--ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,38 +53,42 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Military palette: night olive, field grey, brass accent */
+  --ink: oklch(0.16 0.012 140);
+  --olive: oklch(0.32 0.04 128);
+  --brass: oklch(0.8 0.105 82);
+  --background: oklch(0.17 0.012 140);
+  --foreground: oklch(0.95 0.01 95);
+  --card: oklch(0.21 0.014 138);
+  --card-foreground: oklch(0.95 0.01 95);
+  --popover: oklch(0.21 0.014 138);
+  --popover-foreground: oklch(0.95 0.01 95);
+  --primary: oklch(0.8 0.105 82);
+  --primary-foreground: oklch(0.18 0.015 140);
+  --secondary: oklch(0.26 0.018 136);
+  --secondary-foreground: oklch(0.95 0.01 95);
+  --muted: oklch(0.24 0.014 138);
+  --muted-foreground: oklch(0.74 0.02 110);
+  --accent: oklch(0.28 0.03 130);
+  --accent-foreground: oklch(0.95 0.01 95);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.95 0.01 95 / 12%);
+  --input: oklch(0.95 0.01 95 / 18%);
+  --ring: oklch(0.8 0.105 82 / 60%);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.21 0.014 138);
+  --sidebar-foreground: oklch(0.95 0.01 95);
+  --sidebar-primary: oklch(0.8 0.105 82);
+  --sidebar-primary-foreground: oklch(0.18 0.015 140);
+  --sidebar-accent: oklch(0.28 0.03 130);
+  --sidebar-accent-foreground: oklch(0.95 0.01 95);
+  --sidebar-border: oklch(0.95 0.01 95 / 12%);
+  --sidebar-ring: oklch(0.8 0.105 82 / 60%);
 }
 
 .dark {
@@ -126,5 +134,31 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer components {
+  /* Uppercase display style for Latin/Cyrillic. Georgian has no letter case: keep Mkhedruli as written. */
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  :lang(ka) .caps {
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+
+  /* Faint tactical grid used behind sections */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.95 0.01 95 / 4%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.95 0.01 95 / 4%) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
