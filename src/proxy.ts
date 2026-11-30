@@ -6,7 +6,7 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Pages without a locale prefix are redirected to the visitor's preferred language.
-  if (!pathname.startsWith("/api")) {
+  if (!pathname.startsWith("/api") && !pathname.startsWith("/auth/")) {
     const first = pathname.split("/")[1] ?? "";
     if (!hasLocale(first)) {
       const url = request.nextUrl.clone();

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Crosshair } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
+import { Suspense } from "react";
+import { GuestButtons, HeaderAuth } from "@/components/site/header-auth";
 import { LanguageSwitcher } from "@/components/landing/language-switcher";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
@@ -43,12 +43,9 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
         </nav>
         <div className="flex items-center gap-3">
           <LanguageSwitcher current={lang} label={t.nav.language} />
-          <Link
-            href={`/${lang}#contact`}
-            className={cn(buttonVariants({ size: "lg" }), "hidden rounded-md px-4 md:inline-flex")}
-          >
-            {t.nav.cta}
-          </Link>
+          <Suspense fallback={<GuestButtons lang={lang} t={t} />}>
+            <HeaderAuth lang={lang} t={t} />
+          </Suspense>
         </div>
       </div>
     </header>
