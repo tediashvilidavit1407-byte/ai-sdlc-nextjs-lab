@@ -57,6 +57,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       className={`${plexSans.variable} ${notoGeorgian.variable} ${oswald.variable} ${plexMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col">

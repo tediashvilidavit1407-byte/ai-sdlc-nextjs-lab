@@ -20,7 +20,10 @@ export function GuestButtons({ lang, t }: { lang: Locale; t: Dictionary }) {
         <LogIn data-icon="inline-start" className="hidden sm:block" />
         {t.auth.login}
       </Link>
-      <Link href={`/${lang}/register`} className={cn(buttonVariants({ size: "lg" }), base)}>
+      <Link
+        href={`/${lang}/register`}
+        className={cn(buttonVariants({ size: "lg" }), base, "hidden sm:inline-flex")}
+      >
         {t.auth.register}
       </Link>
     </div>

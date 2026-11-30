@@ -30,7 +30,7 @@ export function PageHero({
       <div className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:pb-20">
         <Breadcrumbs crumbs={crumbs} />
         {eyebrow ? <div className="mt-12">{eyebrow}</div> : <div className="mt-12" />}
-        <h1 className="mt-6 max-w-4xl font-heading text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl">
+        <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl">
           {title}
         </h1>
         {lead ? (

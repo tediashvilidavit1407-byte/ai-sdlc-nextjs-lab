@@ -17,7 +17,7 @@ export function SectionHeading({
         <span aria-hidden="true" className="h-px w-8 bg-brass" />
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl">
+      <h2 className="mt-4 font-heading text-2xl leading-tight font-semibold text-balance break-words sm:text-4xl">
         {title}
       </h2>
       {subtitle ? (

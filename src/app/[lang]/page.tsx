@@ -76,7 +76,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <span aria-hidden="true" className="size-1.5 rounded-full bg-brass" />
               {t.hero.eyebrow}
             </p>
-            <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl lg:text-6xl">
               {t.hero.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">

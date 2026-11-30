@@ -105,7 +105,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
               {t.programs.eyebrow} {program.code}
             </span>
           </div>
-          <h1 className="mt-6 max-w-4xl font-heading text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl lg:text-6xl">
             {program.title}
           </h1>
           <p className="mt-4 text-xl font-medium text-brass">{program.lead}</p>
