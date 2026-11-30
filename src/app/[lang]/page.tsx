@@ -1,93 +1,34 @@
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
-  Brain,
   ClipboardCheck,
-  Compass,
   Crosshair,
   GraduationCap,
   Map,
   MessagesSquare,
   RefreshCcw,
-  Shield,
   Target,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { LanguageSwitcher } from "@/components/landing/language-switcher";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { TopoBackground } from "@/components/landing/topo-background";
+import { ProgramCard } from "@/components/programs/program-card";
 import { hasLocale } from "@/i18n/config";
+import { getPrograms } from "@/lib/programs/queries";
 import { getDictionary } from "./dictionaries";
 
-const programIcons = [Brain, Shield, Compass];
 const approachIcons = [ClipboardCheck, GraduationCap, Map, RefreshCcw];
 const formatIcons = [Users, Target, MessagesSquare, Crosshair];
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const t = await getDictionary(lang);
-  const year = 2026;
-
-  const navItems = [
-    ["programs", t.nav.programs],
-    ["principles", t.nav.principles],
-    ["approach", t.nav.approach],
-    ["formats", t.nav.formats],
-    ["contact", t.nav.contact],
-  ] as const;
+  const [t, programs] = await Promise.all([getDictionary(lang), getPrograms(lang)]);
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-brass focus:px-3 focus:py-2 focus:text-ink"
-      >
-        {t.nav.skip}
-      </a>
-
-      {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <a href={`/${lang}`} className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="grid size-8 place-items-center rounded-sm border border-brass/60 text-brass"
-            >
-              <Crosshair className="size-4" />
-            </span>
-            <span className="hidden font-heading text-sm leading-tight font-semibold sm:block">
-              {t.brand.name}
-            </span>
-          </a>
-          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
-            {navItems.map(([id, label]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher current={lang} label={t.nav.language} />
-            <a
-              href="#contact"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "hidden rounded-md px-4 md:inline-flex",
-              )}
-            >
-              {t.nav.cta}
-            </a>
-          </div>
-        </div>
-      </header>
-
       <main id="main" className="flex-1">
         {/* Hero */}
         <section className="relative isolate overflow-hidden">
@@ -167,38 +108,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               subtitle={t.programs.subtitle}
             />
             <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {t.programs.items.map((program, i) => {
-                const Icon = programIcons[i];
-                return (
-                  <article
-                    key={program.code}
-                    className="group relative flex flex-col rounded-sm border border-border bg-card p-7 transition-colors hover:border-brass/50"
-                  >
-                    <div className="flex items-start justify-between">
-                      <span className="grid size-11 place-items-center rounded-sm bg-olive/60 text-brass">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-3xl text-foreground/10">{program.code}</span>
-                    </div>
-                    <h3 className="mt-6 font-heading text-2xl font-semibold">{program.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-brass">{program.lead}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      {program.text}
-                    </p>
-                    <ul className="mt-6 space-y-3 border-t border-border pt-6">
-                      {program.points.map((point) => (
-                        <li key={point} className="flex gap-3 text-sm leading-snug">
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 size-1.5 shrink-0 rotate-45 bg-brass"
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
+              {programs.map((program) => (
+                <ProgramCard
+                  key={program.slug}
+                  lang={lang}
+                  program={program}
+                  cta={t.programPage.viewProgram}
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -345,15 +262,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-border py-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {t.brand.name}. {t.footer.rights}
-          </p>
-          <p className="caps font-mono text-xs">{t.brand.tagline}</p>
-        </div>
-      </footer>
     </>
   );
 }

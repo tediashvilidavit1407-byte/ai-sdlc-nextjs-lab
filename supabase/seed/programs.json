@@ -1,0 +1,461 @@
+[
+  {
+    "slug": "military-psychology",
+    "code": "01",
+    "icon": "brain",
+    "sort_order": 1,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Military Psychology",
+        "lead": "Psychological readiness and operational resilience",
+        "summary": "Practical tools for performing under pressure, managing combat and operational stress, and recovering effectively after demanding missions.",
+        "overview": "Operational environments place sustained demands on attention, judgement and emotional control. This program gives service members and leaders a shared, evidence-based language for stress and performance, and practical techniques they can apply before, during and after a mission. The focus is on prevention and readiness: recognising stress early, keeping performance under pressure, and recovering so that the unit stays effective over time.",
+        "outcomes": [
+          "Explain the stress continuum and recognise early signs of stress in themselves and others",
+          "Apply arousal-regulation and attention-control techniques under pressure",
+          "Use structured tools to make sound decisions in uncertain, time-critical situations",
+          "Plan recovery, sleep and post-mission decompression for individuals and teams",
+          "Hold effective peer-support conversations and know when and how to refer"
+        ],
+        "modules": [
+          {
+            "title": "Foundations of operational stress",
+            "text": "How stress affects the body and the mind, the stress continuum model, and the reactions most commonly seen in operational settings."
+          },
+          {
+            "title": "Performance under pressure",
+            "text": "Tactical breathing, attention control, self-talk and mental rehearsal to keep skills available when stakes and stress are high."
+          },
+          {
+            "title": "Decision-making in uncertainty",
+            "text": "Cognitive biases under stress, intuitive versus deliberate decisions, and simple structured tools that hold up in time-critical situations."
+          },
+          {
+            "title": "Recovery and reintegration",
+            "text": "Sleep, recovery routines, post-mission decompression and the return to garrison and family life."
+          },
+          {
+            "title": "Peer support and early intervention",
+            "text": "Recognising warning signs, holding a supportive conversation with a comrade, and using the right referral pathways."
+          }
+        ],
+        "format": {
+          "duration": "By arrangement",
+          "group_size": "By arrangement",
+          "delivery": "Interactive workshops and scenario-based exercises, on-site or at a training facility"
+        },
+        "audience": [
+          "Soldiers and non-commissioned officers",
+          "Officers and unit commanders",
+          "Instructors and training staff",
+          "Personnel preparing for deployment"
+        ],
+        "seo_title": "Military Psychology Training: Operational Resilience and Stress Control",
+        "seo_description": "Evidence-based military psychology training: combat and operational stress control, performance under pressure, decision-making and recovery."
+      },
+      "ka": {
+        "title": "სამხედრო ფსიქოლოგია",
+        "lead": "ფსიქოლოგიური მზადყოფნა და ოპერატიული მდგრადობა",
+        "summary": "პრაქტიკული ინსტრუმენტები ზეწოლის ქვეშ ეფექტიანი მოქმედებისთვის, საბრძოლო და ოპერატიული სტრესის მართვისა და რთული მისიების შემდეგ სრულფასოვანი აღდგენისთვის.",
+        "overview": "ოპერატიული გარემო ხანგრძლივ დატვირთვას უქმნის ყურადღებას, განსჯასა და ემოციურ კონტროლს. პროგრამა სამხედრო მოსამსახურეებსა და ლიდერებს აძლევს სტრესისა და შესრულების შესახებ საერთო, მტკიცებულებებზე დაფუძნებულ ენას და პრაქტიკულ ტექნიკებს, რომლებიც მისიამდე, მისიის დროს და მის შემდეგ გამოიყენება. აქცენტი პრევენციასა და მზადყოფნაზეა: სტრესის ადრეული ამოცნობა, ზეწოლის ქვეშ შესრულების შენარჩუნება და აღდგენა, რათა ქვედანაყოფი დროში ეფექტიანი დარჩეს.",
+        "outcomes": [
+          "ხსნის სტრესის კონტინუუმს და ამოიცნობს სტრესის ადრეულ ნიშნებს საკუთარ თავსა და სხვებში",
+          "იყენებს აგზნების რეგულაციისა და ყურადღების კონტროლის ტექნიკებს ზეწოლის ქვეშ",
+          "იყენებს სტრუქტურირებულ ინსტრუმენტებს სწორი გადაწყვეტილების მისაღებად განუსაზღვრელ და დროში შეზღუდულ ვითარებაში",
+          "გეგმავს აღდგენას, ძილის რეჟიმსა და მისიის შემდგომ დეკომპრესიას პიროვნებისა და გუნდისთვის",
+          "წარმართავს თანატოლთა მხარდაჭერის ეფექტიან საუბარს და იცის, როდის და როგორ გადაამისამართოს"
+        ],
+        "modules": [
+          {
+            "title": "ოპერატიული სტრესის საფუძვლები",
+            "text": "როგორ მოქმედებს სტრესი სხეულსა და გონებაზე, სტრესის კონტინუუმის მოდელი და ოპერატიულ გარემოში ყველაზე ხშირი რეაქციები."
+          },
+          {
+            "title": "შესრულება ზეწოლის ქვეშ",
+            "text": "ტაქტიკური სუნთქვა, ყურადღების კონტროლი, შინაგანი დიალოგი და გონებრივი რეპეტიცია, რომ უნარები მაღალი რისკისა და სტრესის დროსაც ხელმისაწვდომი დარჩეს."
+          },
+          {
+            "title": "გადაწყვეტილების მიღება განუსაზღვრელობაში",
+            "text": "კოგნიტური მიკერძოებები სტრესის დროს, ინტუიციური და გააზრებული გადაწყვეტილებები და მარტივი სტრუქტურირებული ინსტრუმენტები დროში შეზღუდული ვითარებისთვის."
+          },
+          {
+            "title": "აღდგენა და რეინტეგრაცია",
+            "text": "ძილი, აღდგენის რუტინები, მისიის შემდგომი დეკომპრესია და დაბრუნება მუდმივი დისლოკაციის ადგილსა და ოჯახურ ცხოვრებაში."
+          },
+          {
+            "title": "თანატოლთა მხარდაჭერა და ადრეული ჩარევა",
+            "text": "საგანგაშო ნიშნების ამოცნობა, თანამებრძოლთან მხარდამჭერი საუბარი და სწორი გადამისამართების გზების გამოყენება."
+          }
+        ],
+        "format": {
+          "duration": "შეთანხმებით",
+          "group_size": "შეთანხმებით",
+          "delivery": "ინტერაქტიული ვორქშოპები და სცენარებზე დაფუძნებული სავარჯიშოები, ადგილზე ან სასწავლო ბაზაზე"
+        },
+        "audience": [
+          "ჯარისკაცები და სერჟანტები",
+          "ოფიცრები და ქვედანაყოფების მეთაურები",
+          "ინსტრუქტორები და სასწავლო პერსონალი",
+          "მისიისთვის მომზადების პროცესში მყოფი პერსონალი"
+        ],
+        "seo_title": "სამხედრო ფსიქოლოგიის ტრენინგი: ოპერატიული მდგრადობა და სტრესის კონტროლი",
+        "seo_description": "მტკიცებულებებზე დაფუძნებული სამხედრო ფსიქოლოგიის ტრენინგი: საბრძოლო და ოპერატიული სტრესის კონტროლი, შესრულება ზეწოლის ქვეშ, გადაწყვეტილების მიღება და აღდგენა."
+      },
+      "ru": {
+        "title": "Военная психология",
+        "lead": "Психологическая готовность и оперативная устойчивость",
+        "summary": "Практические инструменты для эффективных действий под давлением, контроля боевого и оперативного стресса и полноценного восстановления после сложных задач.",
+        "overview": "Оперативная обстановка создаёт длительную нагрузку на внимание, суждение и эмоциональный контроль. Программа даёт военнослужащим и командирам общий, научно обоснованный язык для разговора о стрессе и результативности, а также практические техники, применимые до, во время и после выполнения задачи. Акцент сделан на профилактике и готовности: раннее распознавание стресса, сохранение результативности под давлением и восстановление, чтобы подразделение оставалось эффективным на длительной дистанции.",
+        "outcomes": [
+          "Объяснять модель континуума стресса и распознавать ранние признаки стресса у себя и других",
+          "Применять техники регуляции возбуждения и контроля внимания под давлением",
+          "Использовать структурированные инструменты для принятия решений в условиях неопределённости и дефицита времени",
+          "Планировать восстановление, режим сна и декомпрессию после задачи для отдельного человека и команды",
+          "Проводить эффективные беседы взаимной поддержки и знать, когда и куда направить сослуживца"
+        ],
+        "modules": [
+          {
+            "title": "Основы оперативного стресса",
+            "text": "Как стресс влияет на тело и психику, модель континуума стресса и наиболее типичные реакции в оперативной обстановке."
+          },
+          {
+            "title": "Результативность под давлением",
+            "text": "Тактическое дыхание, контроль внимания, внутренний диалог и мысленная репетиция, чтобы навыки оставались доступными при высоких ставках и стрессе."
+          },
+          {
+            "title": "Принятие решений в неопределённости",
+            "text": "Когнитивные искажения под стрессом, интуитивные и обдуманные решения, простые структурированные инструменты для ситуаций с дефицитом времени."
+          },
+          {
+            "title": "Восстановление и реинтеграция",
+            "text": "Сон, ритуалы восстановления, декомпрессия после задачи и возвращение к службе в пункте постоянной дислокации и к семейной жизни."
+          },
+          {
+            "title": "Взаимная поддержка и раннее вмешательство",
+            "text": "Распознавание тревожных признаков, поддерживающий разговор с сослуживцем и использование правильных каналов направления к специалистам."
+          }
+        ],
+        "format": {
+          "duration": "По согласованию",
+          "group_size": "По согласованию",
+          "delivery": "Интерактивные воркшопы и сценарные упражнения, на месте или на учебной базе"
+        },
+        "audience": [
+          "Солдаты и сержанты",
+          "Офицеры и командиры подразделений",
+          "Инструкторы и преподавательский состав",
+          "Личный состав, готовящийся к выполнению задач"
+        ],
+        "seo_title": "Тренинг по военной психологии: оперативная устойчивость и контроль стресса",
+        "seo_description": "Научно обоснованный тренинг по военной психологии: контроль боевого и оперативного стресса, результативность под давлением, принятие решений и восстановление."
+      }
+    }
+  },
+  {
+    "slug": "military-leadership",
+    "code": "02",
+    "icon": "shield",
+    "sort_order": 2,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Military Leadership",
+        "lead": "Leading people in demanding and dangerous conditions",
+        "summary": "Leadership development grounded in military values and behavioural science, focused on the leader's influence on morale, cohesion and unit effectiveness.",
+        "overview": "In the military, leadership is measured by what a team achieves when conditions are hardest. This program develops leaders at every level who build trust, hold standards and keep their people oriented under pressure. It combines military values and the lessons of operational experience with findings from behavioural science, and turns them into concrete leader behaviours that can be practised, observed and given feedback on.",
+        "outcomes": [
+          "Lead by example and build credibility with subordinates, peers and superiors",
+          "Strengthen unit cohesion, morale and mutual trust deliberately",
+          "Recognise ethical dilemmas and act with moral courage",
+          "Communicate clearly and keep the team oriented during a crisis",
+          "Coach subordinates and lead an effective After Action Review"
+        ],
+        "modules": [
+          {
+            "title": "Leader identity and credibility",
+            "text": "Values, character and competence: how leaders earn trust and why the example they set matters more than what they say."
+          },
+          {
+            "title": "Building cohesion and trust",
+            "text": "How teams form and perform, what drives morale, and how to integrate new members into a cohesive unit."
+          },
+          {
+            "title": "Ethical leadership and moral courage",
+            "text": "Working through realistic dilemmas, understanding moral injury, and shaping a healthy command climate."
+          },
+          {
+            "title": "Leading in crisis",
+            "text": "Communicating under pressure, managing information overload and keeping the team focused on the mission."
+          },
+          {
+            "title": "Developing others",
+            "text": "Coaching conversations, constructive feedback and running an After Action Review that drives learning."
+          }
+        ],
+        "format": {
+          "duration": "By arrangement",
+          "group_size": "By arrangement",
+          "delivery": "Workshops, case studies, leadership simulations and individual coaching"
+        },
+        "audience": [
+          "Non-commissioned officers and junior officers",
+          "Company- and battalion-level commanders",
+          "Staff officers",
+          "Military academy cadets"
+        ],
+        "seo_title": "Military Leadership Training: Trust, Cohesion and Leading in Crisis",
+        "seo_description": "Military leadership development grounded in values and behavioural science: credibility, unit cohesion, ethical leadership, crisis leadership and coaching."
+      },
+      "ka": {
+        "title": "სამხედრო ლიდერობა",
+        "lead": "ადამიანების ხელმძღვანელობა რთულ და საშიშ პირობებში",
+        "summary": "ლიდერობის განვითარება, რომელიც ეფუძნება სამხედრო ღირებულებებსა და ქცევით მეცნიერებებს და ფოკუსირებულია ლიდერის გავლენაზე მორალზე, შეკრულობასა და ქვედანაყოფის ეფექტიანობაზე.",
+        "overview": "სამხედრო საქმეში ლიდერობა იმით იზომება, რას აღწევს გუნდი ყველაზე რთულ პირობებში. პროგრამა ყველა დონეზე ავითარებს ლიდერებს, რომლებიც ნდობას აშენებენ, სტანდარტებს ინარჩუნებენ და ზეწოლის ქვეშაც ორიენტირებულს ტოვებენ თავიანთ ხალხს. ის აერთიანებს სამხედრო ღირებულებებს, ოპერატიული გამოცდილების გაკვეთილებსა და ქცევითი მეცნიერებების მიგნებებს და მათ კონკრეტულ ლიდერულ ქცევებად აქცევს, რომელთა ვარჯიში, დაკვირვება და შეფასება შესაძლებელია.",
+        "outcomes": [
+          "ხელმძღვანელობს პირადი მაგალითით და იმსახურებს ქვემდგომების, თანატოლებისა და ზემდგომების ნდობას",
+          "მიზანმიმართულად აძლიერებს ქვედანაყოფის შეკრულობას, მორალსა და ურთიერთნდობას",
+          "ამოიცნობს ეთიკურ დილემებს და მოქმედებს მორალური სიმამაცით",
+          "მკაფიოდ ურთიერთობს და კრიზისის დროს გუნდს ორიენტირებულს ინარჩუნებს",
+          "ქოუჩინგს უწევს ქვემდგომებს და ეფექტიანად წარმართავს შემდგომ ანალიზს (AAR)"
+        ],
+        "modules": [
+          {
+            "title": "ლიდერის იდენტობა და სანდოობა",
+            "text": "ღირებულებები, ხასიათი და კომპეტენცია: როგორ იმსახურებს ლიდერი ნდობას და რატომ ნიშნავს მისი მაგალითი უფრო მეტს, ვიდრე სიტყვები."
+          },
+          {
+            "title": "შეკრულობისა და ნდობის მშენებლობა",
+            "text": "როგორ ყალიბდება და მუშაობს გუნდი, რა განსაზღვრავს მორალს და როგორ ჩავრთოთ ახალი წევრები შეკრულ ქვედანაყოფში."
+          },
+          {
+            "title": "ეთიკური ლიდერობა და მორალური სიმამაცე",
+            "text": "რეალისტური დილემების განხილვა, მორალური ტრავმის გაგება და ჯანსაღი სამეთაურო კლიმატის ჩამოყალიბება."
+          },
+          {
+            "title": "ლიდერობა კრიზისში",
+            "text": "კომუნიკაცია ზეწოლის ქვეშ, ინფორმაციული გადატვირთვის მართვა და გუნდის ფოკუსის შენარჩუნება ამოცანაზე."
+          },
+          {
+            "title": "სხვების განვითარება",
+            "text": "ქოუჩინგის საუბრები, კონსტრუქციული უკუკავშირი და შემდგომი ანალიზის (AAR) ჩატარება, რომელიც სწავლას უწყობს ხელს."
+          }
+        ],
+        "format": {
+          "duration": "შეთანხმებით",
+          "group_size": "შეთანხმებით",
+          "delivery": "ვორქშოპები, ქეისების ანალიზი, ლიდერობის სიმულაციები და ინდივიდუალური ქოუჩინგი"
+        },
+        "audience": [
+          "სერჟანტები და უმცროსი ოფიცრები",
+          "ასეულისა და ბატალიონის დონის მეთაურები",
+          "შტაბის ოფიცრები",
+          "სამხედრო აკადემიის იუნკრები"
+        ],
+        "seo_title": "სამხედრო ლიდერობის ტრენინგი: ნდობა, შეკრულობა და ლიდერობა კრიზისში",
+        "seo_description": "ღირებულებებსა და ქცევით მეცნიერებებზე დაფუძნებული სამხედრო ლიდერობის განვითარება: სანდოობა, შეკრულობა, ეთიკური ლიდერობა, კრიზისული ლიდერობა და ქოუჩინგი."
+      },
+      "ru": {
+        "title": "Военное лидерство",
+        "lead": "Руководство людьми в сложных и опасных условиях",
+        "summary": "Развитие лидерства на основе воинских ценностей и поведенческих наук с фокусом на влияние командира на боевой дух, сплочённость и эффективность подразделения.",
+        "overview": "В военном деле лидерство измеряется тем, чего добивается команда в самых тяжёлых условиях. Программа развивает командиров всех уровней, которые выстраивают доверие, поддерживают стандарты и сохраняют ориентацию своих людей под давлением. Она объединяет воинские ценности, уроки оперативного опыта и данные поведенческих наук и превращает их в конкретные модели поведения командира, которые можно отрабатывать, наблюдать и оценивать.",
+        "outcomes": [
+          "Руководить личным примером и завоёвывать доверие подчинённых, коллег и начальников",
+          "Целенаправленно укреплять сплочённость, боевой дух и взаимное доверие в подразделении",
+          "Распознавать этические дилеммы и действовать с моральным мужеством",
+          "Чётко коммуницировать и сохранять ориентацию команды во время кризиса",
+          "Проводить коучинг подчинённых и эффективный разбор действий (AAR)"
+        ],
+        "modules": [
+          {
+            "title": "Идентичность и авторитет командира",
+            "text": "Ценности, характер и компетентность: как командир завоёвывает доверие и почему его пример значит больше, чем слова."
+          },
+          {
+            "title": "Сплочённость и доверие",
+            "text": "Как формируется и работает команда, что определяет боевой дух и как включить новых военнослужащих в сплочённое подразделение."
+          },
+          {
+            "title": "Этичное лидерство и моральное мужество",
+            "text": "Разбор реалистичных дилемм, понимание моральной травмы и формирование здорового климата в подразделении."
+          },
+          {
+            "title": "Лидерство в кризисе",
+            "text": "Коммуникация под давлением, управление информационной перегрузкой и удержание фокуса команды на задаче."
+          },
+          {
+            "title": "Развитие подчинённых",
+            "text": "Коучинговые беседы, конструктивная обратная связь и проведение разбора действий (AAR), который ведёт к обучению."
+          }
+        ],
+        "format": {
+          "duration": "По согласованию",
+          "group_size": "По согласованию",
+          "delivery": "Воркшопы, разбор кейсов, симуляции лидерства и индивидуальный коучинг"
+        },
+        "audience": [
+          "Сержанты и младшие офицеры",
+          "Командиры рот и батальонов",
+          "Штабные офицеры",
+          "Курсанты военных академий"
+        ],
+        "seo_title": "Тренинг по военному лидерству: доверие, сплочённость и лидерство в кризисе",
+        "seo_description": "Развитие военного лидерства на основе ценностей и поведенческих наук: авторитет, сплочённость, этичное лидерство, лидерство в кризисе и коучинг."
+      }
+    }
+  },
+  {
+    "slug": "mission-command",
+    "code": "03",
+    "icon": "compass",
+    "sort_order": 3,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Mission Command",
+        "lead": "Decentralised execution built on intent and trust",
+        "summary": "The philosophy and practice of command that empowers subordinates to act decisively within the commander's intent when the situation changes.",
+        "overview": "No plan survives contact unchanged. Mission Command is the approach that lets units keep the initiative when it does not: commanders explain what must be achieved and why, and trusted subordinates decide how, adapting as the situation develops. This program moves Mission Command from doctrine to daily practice. Participants learn to write and test commander's intent, issue mission orders, build shared understanding, and develop disciplined initiative across the command team.",
+        "outcomes": [
+          "Explain the philosophy and the seven principles of Mission Command",
+          "Formulate a clear commander's intent with purpose, key tasks and end state",
+          "Issue mission orders that state what and why, and leave the how to subordinates",
+          "Build shared understanding through briefings, back-briefs and rehearsals",
+          "Exercise disciplined initiative and accept prudent risk within the intent"
+        ],
+        "modules": [
+          {
+            "title": "Philosophy and doctrine",
+            "text": "The origins of Mission Command, its principles in modern allied doctrine, and when centralised or decentralised control fits the situation."
+          },
+          {
+            "title": "Commander's intent",
+            "text": "Purpose, key tasks and end state: writing intent that subordinates can act on, and testing it against changing situations."
+          },
+          {
+            "title": "Mission orders and shared understanding",
+            "text": "Briefing techniques, back-briefs and rehearsals that make sure everyone sees the same problem and the same goal."
+          },
+          {
+            "title": "Disciplined initiative and risk",
+            "text": "Decision authority, acceptable risk, and acting with confidence when the plan no longer fits the situation."
+          },
+          {
+            "title": "Command team exercise",
+            "text": "A scenario-based command and staff exercise that brings all principles together, closed by a structured After Action Review."
+          }
+        ],
+        "format": {
+          "duration": "By arrangement",
+          "group_size": "By arrangement",
+          "delivery": "Seminars, tabletop and command-staff exercises with After Action Reviews"
+        },
+        "audience": [
+          "Commanders and their deputies",
+          "Staff officers and planning teams",
+          "Non-commissioned officers in leadership roles",
+          "Military academy instructors"
+        ],
+        "seo_title": "Mission Command Training: Commander's Intent and Disciplined Initiative",
+        "seo_description": "Mission Command training from doctrine to practice: commander's intent, mission orders, shared understanding, disciplined initiative and risk acceptance."
+      },
+      "ka": {
+        "title": "ამოცანით მართვა",
+        "lead": "დეცენტრალიზებული შესრულება განზრახვისა და ნდობის საფუძველზე",
+        "summary": "მართვის ფილოსოფია და პრაქტიკა, რომელიც ქვემდგომებს შესაძლებლობას აძლევს, ვითარების ცვლილებისას გადამწყვეტად იმოქმედონ მეთაურის განზრახვის ფარგლებში.",
+        "overview": "არცერთი გეგმა არ რჩება უცვლელი მოწინააღმდეგესთან შეხვედრის შემდეგ. ამოცანით მართვა (Mission Command) არის მიდგომა, რომელიც ასეთ დროს ქვედანაყოფებს ინიციატივის შენარჩუნების საშუალებას აძლევს: მეთაური განმარტავს, რა უნდა მიიღწეს და რატომ, ხოლო სანდო ქვემდგომები წყვეტენ, როგორ, და ვითარების განვითარებას ერგებიან. პროგრამა ამოცანით მართვას დოქტრინიდან ყოველდღიურ პრაქტიკაში გადაიტანს. მონაწილეები სწავლობენ მეთაურის განზრახვის ჩამოყალიბებასა და შემოწმებას, ამოცანაზე ორიენტირებული ბრძანებების გაცემას, საერთო გაგების შექმნას და დისციპლინირებული ინიციატივის განვითარებას მთელ სამეთაურო გუნდში.",
+        "outcomes": [
+          "ხსნის ამოცანით მართვის ფილოსოფიასა და შვიდ პრინციპს",
+          "აყალიბებს მეთაურის მკაფიო განზრახვას: მიზანი, საკვანძო ამოცანები და საბოლოო მდგომარეობა",
+          "გასცემს ამოცანაზე ორიენტირებულ ბრძანებებს: რა და რატომ, ხოლო როგორ — ქვემდგომების გადასაწყვეტია",
+          "ქმნის საერთო გაგებას ბრიფინგებით, უკუ-ბრიფინგებითა და რეპეტიციებით",
+          "იჩენს დისციპლინირებულ ინიციატივას და განზრახვის ფარგლებში იღებს გონივრულ რისკს"
+        ],
+        "modules": [
+          {
+            "title": "ფილოსოფია და დოქტრინა",
+            "text": "ამოცანით მართვის წარმოშობა, მისი პრინციპები თანამედროვე მოკავშირეთა დოქტრინაში და როდის შეესაბამება ვითარებას ცენტრალიზებული ან დეცენტრალიზებული მართვა."
+          },
+          {
+            "title": "მეთაურის განზრახვა",
+            "text": "მიზანი, საკვანძო ამოცანები და საბოლოო მდგომარეობა: განზრახვის ისე ჩამოყალიბება, რომ ქვემდგომებმა მის მიხედვით იმოქმედონ, და მისი შემოწმება ცვალებად ვითარებაში."
+          },
+          {
+            "title": "ამოცანაზე ორიენტირებული ბრძანებები და საერთო გაგება",
+            "text": "ბრიფინგის ტექნიკები, უკუ-ბრიფინგები და რეპეტიციები, რომლებიც უზრუნველყოფს, რომ ყველა ერთსა და იმავე პრობლემასა და მიზანს ხედავდეს."
+          },
+          {
+            "title": "დისციპლინირებული ინიციატივა და რისკი",
+            "text": "გადაწყვეტილების უფლებამოსილება, მისაღები რისკი და თავდაჯერებული მოქმედება, როცა გეგმა ვითარებას აღარ შეესაბამება."
+          },
+          {
+            "title": "სამეთაურო გუნდის წვრთნა",
+            "text": "სცენარზე დაფუძნებული სამეთაურო-საშტაბო წვრთნა, რომელიც ყველა პრინციპს აერთიანებს და სტრუქტურირებული შემდგომი ანალიზით (AAR) სრულდება."
+          }
+        ],
+        "format": {
+          "duration": "შეთანხმებით",
+          "group_size": "შეთანხმებით",
+          "delivery": "სემინარები, საშტაბო და სამეთაურო-საშტაბო წვრთნები შემდგომი ანალიზით (AAR)"
+        },
+        "audience": [
+          "მეთაურები და მათი მოადგილეები",
+          "შტაბის ოფიცრები და დაგეგმვის ჯგუფები",
+          "ლიდერულ პოზიციებზე მყოფი სერჟანტები",
+          "სამხედრო აკადემიის ინსტრუქტორები"
+        ],
+        "seo_title": "ამოცანით მართვის (Mission Command) ტრენინგი: მეთაურის განზრახვა და დისციპლინირებული ინიციატივა",
+        "seo_description": "ამოცანით მართვის ტრენინგი დოქტრინიდან პრაქტიკამდე: მეთაურის განზრახვა, ამოცანაზე ორიენტირებული ბრძანებები, საერთო გაგება, დისციპლინირებული ინიციატივა და რისკის მიღება."
+      },
+      "ru": {
+        "title": "Управление по задачам",
+        "lead": "Децентрализованное исполнение на основе замысла и доверия",
+        "summary": "Философия и практика управления, которая позволяет подчинённым действовать решительно в рамках замысла командира при изменении обстановки.",
+        "overview": "Ни один план не остаётся неизменным после соприкосновения с противником. Управление по задачам (Mission Command) — это подход, который позволяет подразделениям сохранять инициативу именно в такие моменты: командир объясняет, чего нужно достичь и зачем, а подчинённые, которым он доверяет, решают, как, и адаптируются к развитию обстановки. Программа переводит управление по задачам из доктрины в повседневную практику. Участники учатся формулировать и проверять замысел командира, отдавать приказы, основанные на задаче, формировать общее понимание и развивать дисциплинированную инициативу во всей командной группе.",
+        "outcomes": [
+          "Объяснять философию и семь принципов управления по задачам",
+          "Формулировать чёткий замысел командира: цель, ключевые задачи и конечное состояние",
+          "Отдавать приказы, основанные на задаче: что и зачем, оставляя выбор способа подчинённым",
+          "Формировать общее понимание с помощью брифингов, обратных докладов и репетиций",
+          "Проявлять дисциплинированную инициативу и принимать обоснованный риск в рамках замысла"
+        ],
+        "modules": [
+          {
+            "title": "Философия и доктрина",
+            "text": "Происхождение управления по задачам, его принципы в современной союзнической доктрине и случаи, когда обстановке соответствует централизованное или децентрализованное управление."
+          },
+          {
+            "title": "Замысел командира",
+            "text": "Цель, ключевые задачи и конечное состояние: как сформулировать замысел, по которому подчинённые смогут действовать, и как проверить его в меняющейся обстановке."
+          },
+          {
+            "title": "Приказы, основанные на задаче, и общее понимание",
+            "text": "Техники брифинга, обратные доклады и репетиции, которые гарантируют, что все видят одну и ту же проблему и одну и ту же цель."
+          },
+          {
+            "title": "Дисциплинированная инициатива и риск",
+            "text": "Полномочия на принятие решений, допустимый риск и уверенные действия, когда план больше не соответствует обстановке."
+          },
+          {
+            "title": "Учение командной группы",
+            "text": "Сценарное командно-штабное учение, объединяющее все принципы и завершающееся структурированным разбором действий (AAR)."
+          }
+        ],
+        "format": {
+          "duration": "По согласованию",
+          "group_size": "По согласованию",
+          "delivery": "Семинары, штабные и командно-штабные учения с разбором действий (AAR)"
+        },
+        "audience": [
+          "Командиры и их заместители",
+          "Штабные офицеры и группы планирования",
+          "Сержанты на командных должностях",
+          "Преподаватели военных академий"
+        ],
+        "seo_title": "Тренинг по управлению по задачам (Mission Command): замысел командира и инициатива",
+        "seo_description": "Тренинг по управлению по задачам от доктрины к практике: замысел командира, приказы, основанные на задаче, общее понимание, дисциплинированная инициатива и принятие риска."
+      }
+    }
+  }
+]

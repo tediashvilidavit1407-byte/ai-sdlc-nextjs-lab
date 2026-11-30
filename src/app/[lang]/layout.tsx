@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Georgian, Oswald } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 import { getDictionary } from "./dictionaries";
 import "../globals.css";
 
@@ -49,13 +51,24 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const t = await getDictionary(lang);
 
   return (
     <html
       lang={lang}
       className={`${plexSans.variable} ${notoGeorgian.variable} ${oswald.variable} ${plexMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-brass focus:px-3 focus:py-2 focus:text-ink"
+        >
+          {t.nav.skip}
+        </a>
+        <SiteHeader lang={lang} t={t} />
+        {children}
+        <SiteFooter t={t} />
+      </body>
     </html>
   );
 }
