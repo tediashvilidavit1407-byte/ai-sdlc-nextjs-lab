@@ -14,7 +14,7 @@ Owner: Davit. Communicate in Georgian.
 ## Commands (pnpm)
 
 - `pnpm dev` start dev server in the current terminal (http://localhost:3000)
-- `pnpm dev:bg` start it detached (survives closing the terminal/Claude session); `pnpm dev:stop` stops it. Log: `logs/dev-server.log`
+- `pnpm dev:bg` start it via the on-demand Windows scheduled task `ai-sdlc-dev-server` (no triggers; independent of terminals and Claude sessions); `pnpm dev:stop` stops it. Log: `logs/dev-server.log`. Davit does not want it auto-started at sign-in.
 - Project lives at `D:\Projects\ai-sdlc-nextjs-lab` (outside OneDrive on purpose: sync churn in node_modules disrupts Turbopack)
 - `pnpm build` production build
 - `pnpm typecheck` / `pnpm lint` / `pnpm format` / `pnpm format:check`
