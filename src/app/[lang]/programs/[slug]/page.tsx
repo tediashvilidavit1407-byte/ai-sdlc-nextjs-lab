@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarClock, ChevronRight, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarClock, MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { TopoBackground } from "@/components/landing/topo-background";
 import { ProgramCard } from "@/components/programs/program-card";
 import { ProgramIcon } from "@/components/programs/program-icon";
-import { hasLocale, locales } from "@/i18n/config";
+import { JsonLd } from "@/components/site/json-ld";
+import { Breadcrumbs } from "@/components/site/page-hero";
+import { hasLocale } from "@/i18n/config";
+import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getProgram, getProgramSlugs, getPrograms } from "@/lib/programs/queries";
 import { getDictionary } from "../../dictionaries";
 
@@ -24,20 +27,13 @@ export async function generateMetadata({
   if (!hasLocale(lang)) return {};
   const program = await getProgram(lang, slug);
   if (!program) return {};
-  return {
+  return pageMetadata({
+    lang,
+    path: `/programs/${slug}`,
     title: program.seoTitle,
     description: program.seoDescription,
-    alternates: {
-      canonical: `/${lang}/programs/${slug}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/programs/${slug}`])),
-    },
-    openGraph: {
-      title: program.seoTitle,
-      description: program.seoDescription,
-      type: "article",
-      locale: lang,
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function ProgramPage({ params }: PageProps<"/[lang]/programs/[slug]">) {
@@ -52,6 +48,12 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
   if (!program) notFound();
 
   const others = all.filter((p) => p.slug !== program.slug);
+  const path = `/${lang}/programs/${slug}`;
+  const crumbs = [
+    { label: t.nav.home, href: `/${lang}` },
+    { label: t.programPage.breadcrumb, href: `/${lang}/programs` },
+    { label: program.title },
+  ];
   const formatRows = [
     { icon: CalendarClock, label: t.programPage.duration, value: program.format.duration },
     { icon: Users, label: t.programPage.groupSize, value: program.format.group_size },
@@ -60,6 +62,30 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
 
   return (
     <main id="main" className="flex-1">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(crumbs, path),
+          {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            name: program.title,
+            description: program.seoDescription,
+            inLanguage: lang,
+            url: `${SITE_URL}${path}`,
+            teaches: program.outcomes,
+            syllabusSections: program.modules.map((m) => ({
+              "@type": "Syllabus",
+              name: m.title,
+              description: m.text,
+            })),
+            provider: {
+              "@type": "EducationalOrganization",
+              name: t.brand.name,
+              url: `${SITE_URL}/${lang}`,
+            },
+          },
+        ]}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden border-b border-border">
         <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
@@ -69,25 +95,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,oklch(0.8_0.105_82/0.14),transparent_55%)]"
         />
         <div className="mx-auto max-w-6xl px-5 pt-10 pb-20">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <li>
-                <Link href={`/${lang}`} className="hover:text-foreground">
-                  {t.brand.name}
-                </Link>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ChevronRight className="size-3" aria-hidden="true" />
-                <Link href={`/${lang}/programs`} className="hover:text-foreground">
-                  {t.programPage.breadcrumb}
-                </Link>
-              </li>
-              <li aria-current="page" className="flex items-center gap-1.5 text-brass">
-                <ChevronRight className="size-3 text-muted-foreground" aria-hidden="true" />
-                {program.title}
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs crumbs={crumbs} />
 
           <div className="mt-12 flex items-center gap-4">
             <span className="grid size-14 place-items-center rounded-sm border border-brass/50 bg-olive/60 text-brass">
@@ -106,7 +114,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
-              href={`/${lang}#contact`}
+              href={`/${lang}/contact`}
               className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-md px-5 text-base")}
             >
               {t.nav.cta}
@@ -212,7 +220,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
             <p className="mt-3 text-muted-foreground">{t.programPage.ctaText}</p>
           </div>
           <Link
-            href={`/${lang}#contact`}
+            href={`/${lang}/contact`}
             className={cn(
               buttonVariants({ size: "lg" }),
               "h-11 shrink-0 rounded-md px-5 text-base",

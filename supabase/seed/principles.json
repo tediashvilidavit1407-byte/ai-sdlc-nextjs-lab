@@ -1,0 +1,429 @@
+[
+  {
+    "slug": "competence",
+    "sort_order": 1,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Competence",
+        "summary": "Tactical and technical proficiency that earns the confidence of leaders and subordinates.",
+        "overview": "Mission Command depends on people who can be trusted to act on their own. That trust starts with competence: commanders must know that subordinates can execute their tasks to standard, and subordinates must be confident in their leaders' judgement. Competence is built through realistic, repeated training and honest feedback, so that skills hold up under stress and in unfamiliar situations.",
+        "behaviours": [
+          "Performs individual and collective tasks to standard without close supervision",
+          "Knows the limits of their own and the team's capabilities and says so openly",
+          "Seeks feedback and corrects mistakes quickly",
+          "Prepares deliberately for tasks that are new or rarely practised"
+        ],
+        "training": [
+          "Repetition of core drills under increasing pressure and time constraints",
+          "Scenario-based exercises that move teams outside familiar routines",
+          "After Action Reviews that link performance to concrete improvements"
+        ],
+        "seo_title": "Competence: The First Principle of Mission Command",
+        "seo_description": "Why tactical and technical competence is the foundation of Mission Command, which behaviours show it, and how we train it."
+      },
+      "ka": {
+        "title": "კომპეტენცია",
+        "summary": "ტაქტიკური და ტექნიკური პროფესიონალიზმი, რომელიც მეთაურებისა და ქვემდგომების ნდობას იმსახურებს.",
+        "overview": "ამოცანით მართვა ეყრდნობა ადამიანებს, რომლებსაც დამოუკიდებელი მოქმედება შეიძლება მიენდოს. ეს ნდობა კომპეტენციით იწყება: მეთაურმა უნდა იცოდეს, რომ ქვემდგომები ამოცანას სტანდარტის შესაბამისად შეასრულებენ, ქვემდგომები კი დარწმუნებულნი უნდა იყვნენ მეთაურის განსჯაში. კომპეტენცია რეალისტური, განმეორებითი წვრთნითა და გულწრფელი უკუკავშირით ყალიბდება, რომ უნარები სტრესისა და უცნობი ვითარების დროსაც შენარჩუნდეს.",
+        "behaviours": [
+          "ასრულებს ინდივიდუალურ და კოლექტიურ ამოცანებს სტანდარტის შესაბამისად, მჭიდრო ზედამხედველობის გარეშე",
+          "იცნობს საკუთარი და გუნდის შესაძლებლობების საზღვრებს და ღიად საუბრობს მათზე",
+          "ეძებს უკუკავშირს და სწრაფად ასწორებს შეცდომებს",
+          "მიზანმიმართულად ემზადება ახალი ან იშვიათად შესრულებული ამოცანებისთვის"
+        ],
+        "training": [
+          "ძირითადი სავარჯიშოების გამეორება მზარდი ზეწოლისა და დროის შეზღუდვის პირობებში",
+          "სცენარებზე დაფუძნებული წვრთნები, რომლებიც გუნდს ჩვეული რუტინიდან გამოიყვანს",
+          "შემდგომი ანალიზი (AAR), რომელიც შესრულებას კონკრეტულ გაუმჯობესებებთან აკავშირებს"
+        ],
+        "seo_title": "კომპეტენცია: ამოცანით მართვის პირველი პრინციპი",
+        "seo_description": "რატომ არის ტაქტიკური და ტექნიკური კომპეტენცია ამოცანით მართვის საფუძველი, რომელი ქცევები ავლენს მას და როგორ ვავარჯიშებთ."
+      },
+      "ru": {
+        "title": "Компетентность",
+        "summary": "Тактическое и техническое мастерство, которое вызывает доверие командиров и подчинённых.",
+        "overview": "Управление по задачам опирается на людей, которым можно доверить самостоятельные действия. Это доверие начинается с компетентности: командир должен знать, что подчинённые выполнят задачу в соответствии со стандартом, а подчинённые должны быть уверены в суждениях командира. Компетентность формируется реалистичной, многократной подготовкой и честной обратной связью, чтобы навыки сохранялись под стрессом и в незнакомой обстановке.",
+        "behaviours": [
+          "Выполняет индивидуальные и коллективные задачи по стандарту без плотного контроля",
+          "Знает пределы своих возможностей и возможностей команды и открыто говорит о них",
+          "Ищет обратную связь и быстро исправляет ошибки",
+          "Целенаправленно готовится к новым или редко выполняемым задачам"
+        ],
+        "training": [
+          "Повторение базовых упражнений при нарастающем давлении и дефиците времени",
+          "Сценарные учения, выводящие команду за пределы привычных процедур",
+          "Разбор действий (AAR), связывающий результаты с конкретными улучшениями"
+        ],
+        "seo_title": "Компетентность: первый принцип управления по задачам",
+        "seo_description": "Почему тактическая и техническая компетентность — основа управления по задачам, в каком поведении она проявляется и как мы её тренируем."
+      }
+    }
+  },
+  {
+    "slug": "mutual-trust",
+    "sort_order": 2,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Mutual trust",
+        "summary": "Shared confidence between commanders, subordinates and partners, built through shared experience.",
+        "overview": "Trust is what allows a commander to give freedom of action and a subordinate to use it. It flows in both directions: leaders trust subordinates to act within the intent, and subordinates trust that leaders will support reasonable decisions, even imperfect ones. Trust cannot be ordered. It grows from shared hardship, reliable behaviour, honest communication and the way leaders respond to mistakes.",
+        "behaviours": [
+          "Keeps commitments and reports problems early rather than hiding them",
+          "Delegates real authority, not only tasks",
+          "Backs subordinates who acted in good faith within the intent",
+          "Communicates honestly, including bad news"
+        ],
+        "training": [
+          "Team exercises that require interdependence and shared risk",
+          "Structured feedback between leaders and subordinates",
+          "Case studies of operations where trust was built or lost"
+        ],
+        "seo_title": "Mutual Trust in Mission Command: Building Confidence Up and Down the Chain",
+        "seo_description": "How mutual trust between commanders and subordinates enables Mission Command, the behaviours that build it, and how we develop it in training."
+      },
+      "ka": {
+        "title": "ურთიერთნდობა",
+        "summary": "მეთაურებს, ქვემდგომებსა და პარტნიორებს შორის საერთო გამოცდილებით ჩამოყალიბებული ნდობა.",
+        "overview": "ნდობა მეთაურს მოქმედების თავისუფლების მინიჭების, ქვემდგომს კი მისი გამოყენების საშუალებას აძლევს. ის ორმხრივია: ლიდერი ენდობა, რომ ქვემდგომი განზრახვის ფარგლებში იმოქმედებს, ქვემდგომი კი ენდობა, რომ ლიდერი მხარს დაუჭერს გონივრულ გადაწყვეტილებებს, თუნდაც არასრულყოფილს. ნდობის ბრძანებით შექმნა შეუძლებელია. ის საერთო სირთულეებიდან, საიმედო ქცევიდან, გულწრფელი კომუნიკაციიდან და შეცდომებზე ლიდერის რეაქციიდან იზრდება.",
+        "behaviours": [
+          "იცავს დანაპირებს და პრობლემებს ადრე აცხადებს, ნაცვლად მათი დამალვისა",
+          "გადასცემს რეალურ უფლებამოსილებას და არა მხოლოდ ამოცანებს",
+          "მხარს უჭერს ქვემდგომებს, რომლებიც კეთილსინდისიერად მოქმედებდნენ განზრახვის ფარგლებში",
+          "გულწრფელად ურთიერთობს, ცუდი ამბების გადაცემისასაც"
+        ],
+        "training": [
+          "გუნდური წვრთნები, რომლებიც ურთიერთდამოკიდებულებასა და საერთო რისკს მოითხოვს",
+          "სტრუქტურირებული უკუკავშირი ლიდერებსა და ქვემდგომებს შორის",
+          "ოპერაციების ქეისები, სადაც ნდობა ჩამოყალიბდა ან დაიკარგა"
+        ],
+        "seo_title": "ურთიერთნდობა ამოცანით მართვაში: ნდობის აშენება სამეთაურო ჯაჭვში",
+        "seo_description": "როგორ უზრუნველყოფს მეთაურებსა და ქვემდგომებს შორის ურთიერთნდობა ამოცანით მართვას, რა ქცევები აშენებს მას და როგორ ვავითარებთ წვრთნაში."
+      },
+      "ru": {
+        "title": "Взаимное доверие",
+        "summary": "Уверенность друг в друге командиров, подчинённых и партнёров, основанная на общем опыте.",
+        "overview": "Доверие позволяет командиру предоставить свободу действий, а подчинённому — воспользоваться ею. Оно двустороннее: командир доверяет подчинённым действовать в рамках замысла, а подчинённые доверяют тому, что командир поддержит разумные решения, даже несовершенные. Доверие нельзя приказать. Оно вырастает из общих трудностей, надёжного поведения, честной коммуникации и того, как командир реагирует на ошибки.",
+        "behaviours": [
+          "Выполняет обещания и сообщает о проблемах заранее, а не скрывает их",
+          "Передаёт реальные полномочия, а не только задачи",
+          "Поддерживает подчинённых, которые добросовестно действовали в рамках замысла",
+          "Общается честно, в том числе когда новости плохие"
+        ],
+        "training": [
+          "Командные учения, требующие взаимозависимости и общего риска",
+          "Структурированная обратная связь между командирами и подчинёнными",
+          "Разбор операций, в которых доверие было построено или утрачено"
+        ],
+        "seo_title": "Взаимное доверие в управлении по задачам: доверие по всей цепи командования",
+        "seo_description": "Как взаимное доверие между командирами и подчинёнными делает возможным управление по задачам, какое поведение его формирует и как мы его развиваем."
+      }
+    }
+  },
+  {
+    "slug": "shared-understanding",
+    "sort_order": 3,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Shared understanding",
+        "summary": "A common picture of the situation, the mission and the problem to be solved.",
+        "overview": "Subordinates can only take sound initiative if they understand the situation and the problem the same way their commander does. Shared understanding is created deliberately: through clear briefings, open dialogue, back-briefs and rehearsals, and through continuous updates as the situation changes. It is not a one-off briefing but an ongoing conversation across the team.",
+        "behaviours": [
+          "Explains the wider context, not only the task",
+          "Checks understanding through back-briefs and questions",
+          "Shares new information quickly with those who need it",
+          "Raises differing interpretations openly before execution"
+        ],
+        "training": [
+          "Briefing and back-brief drills with structured checklists",
+          "Rehearsals that walk through the plan and likely changes",
+          "Exercises with incomplete or changing information"
+        ],
+        "seo_title": "Shared Understanding: Creating a Common Picture in Mission Command",
+        "seo_description": "How commanders and teams build shared understanding of the situation and the mission, and the drills we use to train it."
+      },
+      "ka": {
+        "title": "საერთო გაგება",
+        "summary": "ვითარების, ამოცანისა და გადასაჭრელი პრობლემის ერთიანი სურათი.",
+        "overview": "ქვემდგომს გონივრული ინიციატივის გამოჩენა მხოლოდ მაშინ შეუძლია, თუ ვითარებასა და პრობლემას ისევე ესმის, როგორც მის მეთაურს. საერთო გაგება მიზანმიმართულად იქმნება: მკაფიო ბრიფინგებით, ღია დიალოგით, უკუ-ბრიფინგებითა და რეპეტიციებით, ასევე ვითარების ცვლილებისას მუდმივი განახლებით. ეს არ არის ერთჯერადი ბრიფინგი, არამედ გუნდში მიმდინარე უწყვეტი საუბარი.",
+        "behaviours": [
+          "ხსნის ფართო კონტექსტს და არა მხოლოდ ამოცანას",
+          "ამოწმებს გაგებას უკუ-ბრიფინგებითა და შეკითხვებით",
+          "სწრაფად უზიარებს ახალ ინფორმაციას მათ, ვისაც ის სჭირდება",
+          "შესრულებამდე ღიად აყენებს განსხვავებულ ინტერპრეტაციებს"
+        ],
+        "training": [
+          "ბრიფინგისა და უკუ-ბრიფინგის სავარჯიშოები სტრუქტურირებული ჩეკლისტებით",
+          "რეპეტიციები, რომლებიც გეგმასა და მის სავარაუდო ცვლილებებს გადის",
+          "წვრთნები არასრული ან ცვალებადი ინფორმაციის პირობებში"
+        ],
+        "seo_title": "საერთო გაგება: ერთიანი სურათის შექმნა ამოცანით მართვაში",
+        "seo_description": "როგორ ქმნიან მეთაურები და გუნდები ვითარებისა და ამოცანის საერთო გაგებას და რომელი სავარჯიშოებით ვავარჯიშებთ მას."
+      },
+      "ru": {
+        "title": "Общее понимание",
+        "summary": "Единая картина обстановки, задачи и проблемы, которую предстоит решить.",
+        "overview": "Подчинённый может проявить разумную инициативу, только если понимает обстановку и проблему так же, как его командир. Общее понимание создаётся целенаправленно: чёткими брифингами, открытым диалогом, обратными докладами и репетициями, а также постоянным обновлением при изменении обстановки. Это не разовый брифинг, а непрерывный разговор внутри команды.",
+        "behaviours": [
+          "Объясняет более широкий контекст, а не только задачу",
+          "Проверяет понимание с помощью обратных докладов и вопросов",
+          "Быстро передаёт новую информацию тем, кому она нужна",
+          "Открыто обсуждает различные трактовки до начала выполнения"
+        ],
+        "training": [
+          "Упражнения по брифингу и обратному докладу со структурированными чек-листами",
+          "Репетиции, проходящие план и его вероятные изменения",
+          "Учения в условиях неполной или меняющейся информации"
+        ],
+        "seo_title": "Общее понимание: единая картина в управлении по задачам",
+        "seo_description": "Как командиры и команды формируют общее понимание обстановки и задачи и какими упражнениями мы это тренируем."
+      }
+    }
+  },
+  {
+    "slug": "commanders-intent",
+    "sort_order": 4,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Commander's intent",
+        "summary": "A clear, concise expression of the purpose and the desired end state.",
+        "overview": "Commander's intent is the anchor of Mission Command. It tells subordinates why the mission matters and what success looks like, so they can make the right decisions when the plan no longer fits. Good intent is short, written in plain language and focused on purpose, key tasks and end state rather than on detailed instructions. It is tested by asking whether a subordinate could still act correctly if every other part of the order were lost.",
+        "behaviours": [
+          "States the purpose and end state in a few clear sentences",
+          "Distinguishes key tasks from detailed instructions",
+          "Tests the intent against likely changes in the situation",
+          "Refers back to the intent when making decisions during execution"
+        ],
+        "training": [
+          "Writing and peer-reviewing intent statements for realistic scenarios",
+          "\"Lost order\" drills: acting on the intent alone",
+          "Comparing decisions made with and without a clear intent"
+        ],
+        "seo_title": "Commander's Intent: Purpose, Key Tasks and End State",
+        "seo_description": "What a good commander's intent contains, how to test it, and how we train leaders to write intent that subordinates can act on."
+      },
+      "ka": {
+        "title": "მეთაურის განზრახვა",
+        "summary": "მიზნისა და სასურველი საბოლოო მდგომარეობის მკაფიო და ლაკონიური გამოხატულება.",
+        "overview": "მეთაურის განზრახვა ამოცანით მართვის ღერძია. ის ქვემდგომებს ეუბნება, რატომ არის ამოცანა მნიშვნელოვანი და როგორ გამოიყურება წარმატება, რათა მათ სწორი გადაწყვეტილებები მიიღონ, როცა გეგმა ვითარებას აღარ შეესაბამება. კარგი განზრახვა მოკლეა, მარტივი ენით არის დაწერილი და ფოკუსირებულია მიზანზე, საკვანძო ამოცანებსა და საბოლოო მდგომარეობაზე და არა დეტალურ ინსტრუქციებზე. მისი შემოწმება ასე ხდება: შეძლებს თუ არა ქვემდგომი სწორად მოქმედებას, თუ ბრძანების ყველა სხვა ნაწილი დაიკარგება?",
+        "behaviours": [
+          "რამდენიმე მკაფიო წინადადებით აყალიბებს მიზანსა და საბოლოო მდგომარეობას",
+          "განასხვავებს საკვანძო ამოცანებს დეტალური ინსტრუქციებისგან",
+          "ამოწმებს განზრახვას ვითარების სავარაუდო ცვლილებების მიმართ",
+          "შესრულებისას გადაწყვეტილების მიღებისას განზრახვას უბრუნდება"
+        ],
+        "training": [
+          "განზრახვის ტექსტების წერა და ურთიერთშეფასება რეალისტური სცენარებისთვის",
+          "„დაკარგული ბრძანების“ სავარჯიშოები: მოქმედება მხოლოდ განზრახვის საფუძველზე",
+          "მკაფიო განზრახვით და მის გარეშე მიღებული გადაწყვეტილებების შედარება"
+        ],
+        "seo_title": "მეთაურის განზრახვა: მიზანი, საკვანძო ამოცანები და საბოლოო მდგომარეობა",
+        "seo_description": "რას შეიცავს კარგი მეთაურის განზრახვა, როგორ შევამოწმოთ ის და როგორ ვასწავლით ლიდერებს ისეთი განზრახვის დაწერას, რომლითაც ქვემდგომებს მოქმედება შეუძლიათ."
+      },
+      "ru": {
+        "title": "Замысел командира",
+        "summary": "Ясное и краткое выражение цели и желаемого конечного состояния.",
+        "overview": "Замысел командира — опора управления по задачам. Он объясняет подчинённым, почему задача важна и как выглядит успех, чтобы они могли принимать правильные решения, когда план перестаёт соответствовать обстановке. Хороший замысел краток, написан простым языком и сосредоточен на цели, ключевых задачах и конечном состоянии, а не на детальных инструкциях. Его проверяют вопросом: сможет ли подчинённый действовать правильно, если все остальные части приказа будут утеряны?",
+        "behaviours": [
+          "Формулирует цель и конечное состояние в нескольких ясных предложениях",
+          "Отличает ключевые задачи от детальных инструкций",
+          "Проверяет замысел на вероятные изменения обстановки",
+          "Возвращается к замыслу при принятии решений в ходе выполнения"
+        ],
+        "training": [
+          "Написание и взаимная оценка формулировок замысла для реалистичных сценариев",
+          "Упражнения «утерянный приказ»: действия только на основе замысла",
+          "Сравнение решений, принятых с чётким замыслом и без него"
+        ],
+        "seo_title": "Замысел командира: цель, ключевые задачи и конечное состояние",
+        "seo_description": "Что содержит хороший замысел командира, как его проверить и как мы учим командиров формулировать замысел, по которому подчинённые могут действовать."
+      }
+    }
+  },
+  {
+    "slug": "mission-orders",
+    "sort_order": 5,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Mission orders",
+        "summary": "Directives that state what to achieve and why, leaving the how to subordinates.",
+        "overview": "Mission orders focus on the result, not the method. They give subordinates the task, the purpose, the resources and the constraints, and then leave them the freedom to decide how to accomplish the mission. Detailed control is kept only where coordination truly requires it. This allows units to adapt quickly to the situation on the ground instead of waiting for new instructions.",
+        "behaviours": [
+          "States tasks with their purpose (\"in order to…\")",
+          "Limits constraints to what coordination and safety really require",
+          "Provides the resources needed for the task",
+          "Avoids prescribing methods subordinates are competent to choose"
+        ],
+        "training": [
+          "Rewriting detailed orders as mission orders",
+          "Exercises where subordinates choose and justify their own course of action",
+          "Reviewing orders for unnecessary constraints"
+        ],
+        "seo_title": "Mission Orders: What and Why, Not How",
+        "seo_description": "How mission orders give subordinates freedom of action within clear purpose and constraints, and how we train leaders to write them."
+      },
+      "ka": {
+        "title": "ამოცანაზე ორიენტირებული ბრძანებები",
+        "summary": "მითითებები, რომლებიც განსაზღვრავს, რა უნდა მიიღწეს და რატომ, ხოლო როგორ — ქვემდგომებს უტოვებს.",
+        "overview": "ამოცანაზე ორიენტირებული ბრძანებები შედეგზეა ფოკუსირებული და არა მეთოდზე. ისინი ქვემდგომებს აძლევს ამოცანას, მიზანს, რესურსებსა და შეზღუდვებს, ხოლო ამოცანის შესრულების გზის არჩევის თავისუფლებას მათვე უტოვებს. დეტალური კონტროლი მხოლოდ იქ რჩება, სადაც კოორდინაცია ამას ნამდვილად მოითხოვს. ეს ქვედანაყოფებს საშუალებას აძლევს, სწრაფად მოერგონ ადგილზე არსებულ ვითარებას და ახალ მითითებებს არ დაელოდონ.",
+        "behaviours": [
+          "ამოცანას მიზანთან ერთად აყალიბებს („იმისათვის, რომ…“)",
+          "შეზღუდვებს მხოლოდ იმით ზღუდავს, რასაც კოორდინაცია და უსაფრთხოება ნამდვილად მოითხოვს",
+          "უზრუნველყოფს ამოცანისთვის საჭირო რესურსებს",
+          "არ კარნახობს მეთოდებს, რომელთა არჩევაც ქვემდგომებს თავად შეუძლიათ"
+        ],
+        "training": [
+          "დეტალური ბრძანებების გადაწერა ამოცანაზე ორიენტირებულ ბრძანებებად",
+          "წვრთნები, სადაც ქვემდგომები თავად ირჩევენ და ასაბუთებენ მოქმედების გზას",
+          "ბრძანებების გადახედვა ზედმეტი შეზღუდვების აღმოსაჩენად"
+        ],
+        "seo_title": "ამოცანაზე ორიენტირებული ბრძანებები: რა და რატომ, და არა როგორ",
+        "seo_description": "როგორ აძლევს ამოცანაზე ორიენტირებული ბრძანებები ქვემდგომებს მოქმედების თავისუფლებას მკაფიო მიზნისა და შეზღუდვების ფარგლებში და როგორ ვასწავლით მათ დაწერას."
+      },
+      "ru": {
+        "title": "Приказы, основанные на задаче",
+        "summary": "Указания, определяющие, что и зачем нужно достичь, и оставляющие подчинённым выбор способа.",
+        "overview": "Приказы, основанные на задаче, сосредоточены на результате, а не на методе. Они дают подчинённым задачу, цель, ресурсы и ограничения, а свободу выбора способа выполнения оставляют им. Детальный контроль сохраняется только там, где этого действительно требует координация. Это позволяет подразделениям быстро адаптироваться к обстановке на месте, а не ждать новых указаний.",
+        "behaviours": [
+          "Формулирует задачи вместе с целью («для того чтобы…»)",
+          "Ограничивается теми рамками, которых действительно требуют координация и безопасность",
+          "Обеспечивает ресурсы, необходимые для выполнения задачи",
+          "Не предписывает методы, которые подчинённые способны выбрать сами"
+        ],
+        "training": [
+          "Переписывание детальных приказов в приказы, основанные на задаче",
+          "Учения, где подчинённые сами выбирают и обосновывают способ действий",
+          "Проверка приказов на избыточные ограничения"
+        ],
+        "seo_title": "Приказы, основанные на задаче: что и зачем, а не как",
+        "seo_description": "Как приказы, основанные на задаче, дают подчинённым свободу действий в рамках ясной цели и ограничений и как мы учим их составлять."
+      }
+    }
+  },
+  {
+    "slug": "disciplined-initiative",
+    "sort_order": 6,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Disciplined initiative",
+        "summary": "Action in the absence of orders, or when orders no longer fit, within the intent.",
+        "overview": "Disciplined initiative is the outcome Mission Command is designed to produce. When the situation changes and there is no time to ask, subordinates act to achieve the commander's intent rather than following a plan that no longer fits. The word \"disciplined\" matters: initiative stays within the intent, the constraints and the shared understanding, and the commander is informed as soon as possible.",
+        "behaviours": [
+          "Recognises when the plan no longer fits the situation",
+          "Acts to achieve the intent without waiting for new orders",
+          "Stays within the given constraints and informs higher command quickly",
+          "Takes ownership of the decision and its results"
+        ],
+        "training": [
+          "Scenarios with deliberate surprises and broken communications",
+          "Decision exercises that reward acting within the intent",
+          "After Action Reviews that examine both action and inaction"
+        ],
+        "seo_title": "Disciplined Initiative: Acting Within the Intent When the Plan Breaks",
+        "seo_description": "What disciplined initiative means in Mission Command, which behaviours show it, and how scenario-based training develops it."
+      },
+      "ka": {
+        "title": "დისციპლინირებული ინიციატივა",
+        "summary": "მოქმედება ბრძანების არარსებობისას ან როცა ბრძანება ვითარებას აღარ შეესაბამება, განზრახვის ფარგლებში.",
+        "overview": "დისციპლინირებული ინიციატივა არის ის შედეგი, რომლის მისაღწევადაც ამოცანით მართვა არსებობს. როცა ვითარება იცვლება და კითხვის დრო არ არის, ქვემდგომები მეთაურის განზრახვის მისაღწევად მოქმედებენ და არ მისდევენ გეგმას, რომელიც ვითარებას აღარ შეესაბამება. სიტყვა „დისციპლინირებული“ მნიშვნელოვანია: ინიციატივა რჩება განზრახვის, შეზღუდვებისა და საერთო გაგების ფარგლებში, ხოლო მეთაური რაც შეიძლება მალე ინფორმირდება.",
+        "behaviours": [
+          "ამოიცნობს, როცა გეგმა ვითარებას აღარ შეესაბამება",
+          "მოქმედებს განზრახვის მისაღწევად და ახალ ბრძანებას არ ელოდება",
+          "რჩება დადგენილი შეზღუდვების ფარგლებში და ზემდგომ სარდლობას სწრაფად აცნობებს",
+          "პასუხისმგებლობას იღებს გადაწყვეტილებასა და მის შედეგებზე"
+        ],
+        "training": [
+          "სცენარები განზრახ მოულოდნელობებითა და გაწყვეტილი კავშირით",
+          "გადაწყვეტილების მიღების სავარჯიშოები, რომლებიც განზრახვის ფარგლებში მოქმედებას აფასებს",
+          "შემდგომი ანალიზი (AAR), რომელიც როგორც მოქმედებას, ისე უმოქმედობას განიხილავს"
+        ],
+        "seo_title": "დისციპლინირებული ინიციატივა: მოქმედება განზრახვის ფარგლებში, როცა გეგმა ირღვევა",
+        "seo_description": "რას ნიშნავს დისციპლინირებული ინიციატივა ამოცანით მართვაში, რა ქცევები ავლენს მას და როგორ ავითარებს მას სცენარებზე დაფუძნებული წვრთნა."
+      },
+      "ru": {
+        "title": "Дисциплинированная инициатива",
+        "summary": "Действия при отсутствии приказа или когда приказ больше не соответствует обстановке, в рамках замысла.",
+        "overview": "Дисциплинированная инициатива — это результат, ради которого существует управление по задачам. Когда обстановка меняется и спросить некогда, подчинённые действуют ради достижения замысла командира, а не следуют плану, который больше не соответствует обстановке. Слово «дисциплинированная» важно: инициатива остаётся в рамках замысла, ограничений и общего понимания, а командир информируется как можно скорее.",
+        "behaviours": [
+          "Распознаёт момент, когда план перестаёт соответствовать обстановке",
+          "Действует ради достижения замысла, не дожидаясь новых приказов",
+          "Остаётся в заданных ограничениях и быстро докладывает вышестоящему командованию",
+          "Берёт ответственность за решение и его результаты"
+        ],
+        "training": [
+          "Сценарии с намеренными неожиданностями и потерей связи",
+          "Упражнения на принятие решений, поощряющие действия в рамках замысла",
+          "Разбор действий (AAR), рассматривающий как действия, так и бездействие"
+        ],
+        "seo_title": "Дисциплинированная инициатива: действия в рамках замысла, когда план нарушен",
+        "seo_description": "Что означает дисциплинированная инициатива в управлении по задачам, в каком поведении она проявляется и как её развивает сценарная подготовка."
+      }
+    }
+  },
+  {
+    "slug": "risk-acceptance",
+    "sort_order": 7,
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Risk acceptance",
+        "summary": "Deliberate, informed acceptance of prudent risk to seize and retain the initiative.",
+        "overview": "Every military decision carries uncertainty and risk. Mission Command asks leaders to accept prudent risk deliberately rather than avoid it at all costs, because excessive caution surrenders the initiative. Prudent risk is understood, weighed against the potential gain, communicated and mitigated where possible. Commanders set the level of risk subordinates may accept and support them when they act within it.",
+        "behaviours": [
+          "Identifies and weighs risks against the expected gain",
+          "Communicates which risks are accepted and why",
+          "Applies mitigation measures instead of avoiding action",
+          "Sets clear risk limits for subordinates and supports decisions within them"
+        ],
+        "training": [
+          "Risk-assessment tools applied in time-critical scenarios",
+          "Exercises where inaction carries its own cost",
+          "Discussion of historical decisions under uncertainty"
+        ],
+        "seo_title": "Risk Acceptance in Mission Command: Prudent Risk to Keep the Initiative",
+        "seo_description": "How leaders accept prudent, informed risk in Mission Command, the behaviours involved, and how we train risk decisions under uncertainty."
+      },
+      "ka": {
+        "title": "რისკის მიღება",
+        "summary": "გონივრული რისკის შეგნებული და ინფორმირებული მიღება ინიციატივის მოსაპოვებლად და შესანარჩუნებლად.",
+        "overview": "ყველა სამხედრო გადაწყვეტილებას თან ახლავს განუსაზღვრელობა და რისკი. ამოცანით მართვა ლიდერებს სთხოვს, გონივრული რისკი შეგნებულად მიიღონ და არა ნებისმიერ ფასად აარიდონ თავი, რადგან ზედმეტი სიფრთხილე ინიციატივის დათმობას ნიშნავს. გონივრული რისკი გააზრებულია, შეწონილია მოსალოდნელ სარგებელთან, კომუნიცირებულია და შესაძლებლობის ფარგლებში შემცირებული. მეთაური ადგენს რისკის დონეს, რომლის მიღებაც ქვემდგომებს შეუძლიათ, და მხარს უჭერს მათ, როცა ამ ფარგლებში მოქმედებენ.",
+        "behaviours": [
+          "ამოიცნობს რისკებს და მოსალოდნელ სარგებელთან წონის",
+          "აცხადებს, რომელი რისკებია მიღებული და რატომ",
+          "იყენებს რისკის შემცირების ზომებს, ნაცვლად მოქმედებაზე უარის თქმისა",
+          "ქვემდგომებისთვის ადგენს რისკის მკაფიო ზღვრებს და ამ ფარგლებში მიღებულ გადაწყვეტილებებს მხარს უჭერს"
+        ],
+        "training": [
+          "რისკის შეფასების ინსტრუმენტები დროში შეზღუდულ სცენარებში",
+          "წვრთნები, სადაც უმოქმედობასაც საკუთარი ფასი აქვს",
+          "განუსაზღვრელობის პირობებში მიღებული ისტორიული გადაწყვეტილებების განხილვა"
+        ],
+        "seo_title": "რისკის მიღება ამოცანით მართვაში: გონივრული რისკი ინიციატივის შესანარჩუნებლად",
+        "seo_description": "როგორ იღებენ ლიდერები გონივრულ, ინფორმირებულ რისკს ამოცანით მართვაში, რა ქცევები ახლავს ამას და როგორ ვავარჯიშებთ გადაწყვეტილებებს განუსაზღვრელობის პირობებში."
+      },
+      "ru": {
+        "title": "Принятие риска",
+        "summary": "Осознанное и обоснованное принятие разумного риска для захвата и удержания инициативы.",
+        "overview": "Каждое военное решение сопряжено с неопределённостью и риском. Управление по задачам требует от командиров осознанно принимать разумный риск, а не избегать его любой ценой, потому что чрезмерная осторожность означает отказ от инициативы. Разумный риск понят, соотнесён с возможной выгодой, доведён до подчинённых и по возможности снижен. Командир устанавливает уровень риска, который могут принимать подчинённые, и поддерживает их, когда они действуют в этих пределах.",
+        "behaviours": [
+          "Выявляет риски и соотносит их с ожидаемой выгодой",
+          "Сообщает, какие риски приняты и почему",
+          "Применяет меры снижения риска вместо отказа от действий",
+          "Устанавливает подчинённым чёткие пределы риска и поддерживает решения в этих пределах"
+        ],
+        "training": [
+          "Инструменты оценки риска в сценариях с дефицитом времени",
+          "Учения, в которых бездействие имеет свою цену",
+          "Разбор исторических решений, принятых в условиях неопределённости"
+        ],
+        "seo_title": "Принятие риска в управлении по задачам: разумный риск ради инициативы",
+        "seo_description": "Как командиры принимают разумный, обоснованный риск в управлении по задачам, какое поведение с этим связано и как мы тренируем решения в условиях неопределённости."
+      }
+    }
+  }
+]

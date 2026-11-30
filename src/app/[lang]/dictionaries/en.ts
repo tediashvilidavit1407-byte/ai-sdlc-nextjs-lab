@@ -9,6 +9,8 @@ const en = {
     tagline: "Resilience · Leadership · Mission Command",
   },
   nav: {
+    menu: "Menu",
+    home: "Home",
     programs: "Programs",
     principles: "Principles",
     approach: "Approach",
@@ -62,36 +64,30 @@ const en = {
     title: "The principles of Mission Command",
     subtitle:
       "Our Mission Command track is built around the seven principles recognised in modern allied doctrine, translated into observable behaviours that can be trained and assessed.",
-    items: [
-      {
-        title: "Competence",
-        text: "Tactical and technical proficiency that earns the confidence of leaders and subordinates.",
-      },
-      {
-        title: "Mutual trust",
-        text: "Shared confidence between commanders, subordinates and partners, built through shared experience.",
-      },
-      {
-        title: "Shared understanding",
-        text: "A common picture of the situation, the mission and the problem to be solved.",
-      },
-      {
-        title: "Commander's intent",
-        text: "A clear, concise expression of the purpose and the desired end state.",
-      },
-      {
-        title: "Mission orders",
-        text: "Directives that state what to achieve and why, leaving the how to subordinates.",
-      },
-      {
-        title: "Disciplined initiative",
-        text: "Action in the absence of orders, or when orders no longer fit, within the intent.",
-      },
-      {
-        title: "Risk acceptance",
-        text: "Deliberate, informed acceptance of prudent risk to seize and retain the initiative.",
-      },
-    ],
+  },
+  principlesPage: {
+    breadcrumb: "Principles",
+    allTitle: "The seven principles of Mission Command",
+    label: "Principle",
+    readMore: "Read more",
+    behaviours: "What it looks like in practice",
+    training: "How we train it",
+    otherPrinciples: "Other principles",
+    relatedProgram: "Trained in the program",
+  },
+  sectionMeta: {
+    approachDescription:
+      "Our training approach: needs assessment, scenario-based training, realistic exercises and After Action Reviews that make new skills last.",
+    formatsDescription:
+      "Training formats for military units and leaders: workshops, command and staff exercises, leader coaching and train-the-trainer programs.",
+    contactDescription:
+      "Request a military psychology, leadership or Mission Command program tailored to your unit's mission and objectives.",
+    learnMore: "Learn more",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "The page you are looking for does not exist or has been moved.",
+    home: "Back to the home page",
   },
   approach: {
     eyebrow: "Approach",
@@ -154,7 +150,15 @@ const en = {
     email: "Email",
     message: "Objectives and context",
     submit: "Send request",
-    note: "Online requests will be enabled soon.",
+    program: "Program (optional)",
+    programAny: "Not decided yet",
+    sending: "Sending…",
+    success: "Thank you. Your request has been received and we will contact you soon.",
+    errorFields: "Please check the highlighted fields.",
+    errorGeneric: "The request could not be sent. Please try again later.",
+    errorName: "Enter your full name.",
+    errorEmail: "Enter a valid email address.",
+    errorMessage: "Describe your objectives in at least 10 characters.",
   },
   auth: {
     login: "Log in",

@@ -1,35 +1,63 @@
 import Link from "next/link";
-import { Crosshair } from "lucide-react";
+import { Crosshair, Menu } from "lucide-react";
 import { Suspense } from "react";
 import { GuestButtons, HeaderAuth } from "@/components/site/header-auth";
 import { LanguageSwitcher } from "@/components/landing/language-switcher";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-/** Site-wide header shared by every page under /[lang]. */
+/** Site-wide header shared by every page under /[lang]. Every nav item is a real, indexable page. */
 export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
   const navItems = [
     { href: `/${lang}/programs`, label: t.nav.programs },
-    { href: `/${lang}#principles`, label: t.nav.principles },
-    { href: `/${lang}#approach`, label: t.nav.approach },
-    { href: `/${lang}#formats`, label: t.nav.formats },
-    { href: `/${lang}#contact`, label: t.nav.contact },
+    { href: `/${lang}/principles`, label: t.nav.principles },
+    { href: `/${lang}/approach`, label: t.nav.approach },
+    { href: `/${lang}/formats`, label: t.nav.formats },
+    { href: `/${lang}/contact`, label: t.nav.contact },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href={`/${lang}`} className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="grid size-8 place-items-center rounded-sm border border-brass/60 text-brass"
-          >
-            <Crosshair className="size-4" />
-          </span>
-          <span className="hidden font-heading text-sm leading-tight font-semibold sm:block">
-            {t.brand.name}
-          </span>
-        </Link>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <div className="flex items-center gap-2">
+          {/* Mobile menu: native <details>, works without JavaScript. */}
+          <details className="group relative lg:hidden">
+            <summary
+              aria-label={t.nav.menu}
+              className="grid size-9 cursor-pointer list-none place-items-center rounded-md border border-border text-foreground [&::-webkit-details-marker]:hidden"
+            >
+              <Menu className="size-4" aria-hidden="true" />
+            </summary>
+            <nav
+              aria-label={t.nav.menu}
+              className="absolute top-12 left-0 z-50 w-64 rounded-sm border border-border bg-card p-2 shadow-xl"
+            >
+              <ul>
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="block rounded-sm px-3 py-2.5 text-sm hover:bg-accent"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+          <Link href={`/${lang}`} className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid size-8 place-items-center rounded-sm border border-brass/60 text-brass"
+            >
+              <Crosshair className="size-4" />
+            </span>
+            <span className="hidden font-heading text-sm leading-tight font-semibold xl:block">
+              {t.brand.name}
+            </span>
+          </Link>
+        </div>
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
             <Link
@@ -41,7 +69,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher current={lang} label={t.nav.language} />
           <Suspense fallback={<GuestButtons lang={lang} t={t} />}>
             <HeaderAuth lang={lang} t={t} />

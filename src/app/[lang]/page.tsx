@@ -1,307 +1,263 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  ClipboardCheck,
-  Crosshair,
-  GraduationCap,
-  Map,
-  MessagesSquare,
-  RefreshCcw,
-  Target,
-  Users,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { TopoBackground } from "@/components/landing/topo-background";
 import { ProgramCard } from "@/components/programs/program-card";
-import { hasLocale } from "@/i18n/config";
+import { ApproachSteps } from "@/components/sections/approach-steps";
+import { Corners } from "@/components/sections/corners";
+import { AudienceCard, FormatsGrid } from "@/components/sections/formats-grid";
+import { PrinciplesGrid } from "@/components/sections/principles-grid";
+import { JsonLd } from "@/components/site/json-ld";
+import { hasLocale, type Locale } from "@/i18n/config";
+import { getPrinciples } from "@/lib/principles/queries";
 import { getPrograms } from "@/lib/programs/queries";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "./dictionaries";
 
-const approachIcons = [ClipboardCheck, GraduationCap, Map, RefreshCcw];
-const formatIcons = [Users, Target, MessagesSquare, Crosshair];
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const t = await getDictionary(lang);
+  return pageMetadata({ lang, path: "", title: t.meta.title, description: t.meta.description });
+}
 
+/** Landing page: an entry point. Each section is a summary that links to its own indexable page. */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, programs] = await Promise.all([getDictionary(lang), getPrograms(lang)]);
+  const [t, programs, principles] = await Promise.all([
+    getDictionary(lang),
+    getPrograms(lang),
+    getPrinciples(lang),
+  ]);
 
   return (
-    <>
-      <main id="main" className="flex-1">
-        {/* Hero */}
-        <section className="relative isolate overflow-hidden">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
-          <TopoBackground className="absolute inset-0 -z-10 h-full w-full text-olive" />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,oklch(0.8_0.105_82/0.14),transparent_55%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-background"
-          />
+    <main id="main" className="flex-1">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "EducationalOrganization",
+          name: t.brand.name,
+          description: t.meta.description,
+          url: `${SITE_URL}/${lang}`,
+          inLanguage: lang,
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: t.programPage.allTitle,
+            itemListElement: programs.map((p) => ({
+              "@type": "Course",
+              name: p.title,
+              url: `${SITE_URL}/${lang}/programs/${p.slug}`,
+            })),
+          },
+        }}
+      />
 
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-20 pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:pt-28 lg:pb-32">
-            <div>
-              <p className="caps inline-flex items-center gap-2 rounded-sm border border-brass/40 bg-brass/10 px-3 py-1.5 font-mono text-xs text-brass">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-brass" />
-                {t.hero.eyebrow}
-              </p>
-              <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl lg:[:lang(ka)_&]:text-[3.4rem]">
-                {t.hero.title}
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-                {t.hero.subtitle}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a
-                  href="#contact"
-                  className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-md px-5 text-base")}
-                >
-                  {t.hero.primary}
-                  <ArrowRight data-icon="inline-end" />
-                </a>
-                <a
-                  href="#programs"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-11 rounded-md px-5 text-base",
-                  )}
-                >
-                  {t.hero.secondary}
-                </a>
-              </div>
-            </div>
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
+        <TopoBackground className="absolute inset-0 -z-10 h-full w-full text-olive" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,oklch(0.8_0.105_82/0.14),transparent_55%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-background"
+        />
 
-            {/* Briefing card */}
-            <div className="relative">
-              <Corners />
-              <div className="rounded-sm border border-border bg-card/70 p-6 backdrop-blur-sm sm:p-8">
-                <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs text-muted-foreground">
-                  <span className="caps">{t.hero.briefingLabel}</span>
-                  <span aria-hidden="true">41°43′N 44°47′E</span>
-                </div>
-                <ol className="mt-2 divide-y divide-border">
-                  {t.hero.pillars.map((pillar) => (
-                    <li key={pillar.code} className="flex gap-5 py-5">
-                      <span className="font-mono text-sm text-brass">{pillar.code}</span>
-                      <div>
-                        <p className="font-heading text-lg font-semibold">{pillar.title}</p>
-                        <p className="mt-1 text-sm text-muted-foreground">{pillar.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Programs */}
-        <section id="programs" className="scroll-mt-20 py-24">
-          <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading
-              eyebrow={t.programs.eyebrow}
-              title={t.programs.title}
-              subtitle={t.programs.subtitle}
-            />
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {programs.map((program) => (
-                <ProgramCard
-                  key={program.slug}
-                  lang={lang}
-                  program={program}
-                  cta={t.programPage.viewProgram}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section
-          id="principles"
-          className="relative isolate scroll-mt-20 overflow-hidden border-y border-border bg-ink py-24"
-        >
-          <TopoBackground className="absolute inset-0 -z-10 h-full w-full text-olive/70" />
-          <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading
-              eyebrow={t.principles.eyebrow}
-              title={t.principles.title}
-              subtitle={t.principles.subtitle}
-            />
-            <ol className="mt-14 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {t.principles.items.map((item, i) => (
-                <li
-                  key={item.title}
-                  className={cn(
-                    "bg-background/95 p-6",
-                    i === t.principles.items.length - 1 && "sm:col-span-2 lg:col-span-1",
-                  )}
-                >
-                  <span className="font-mono text-xs text-brass">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 font-heading text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </li>
-              ))}
-              <li
-                aria-hidden="true"
-                className="hidden bg-brass/10 p-6 lg:flex lg:items-end lg:justify-end"
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-20 pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:pt-28 lg:pb-32">
+          <div>
+            <p className="caps inline-flex items-center gap-2 rounded-sm border border-brass/40 bg-brass/10 px-3 py-1.5 font-mono text-xs text-brass">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-brass" />
+              {t.hero.eyebrow}
+            </p>
+            <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl">
+              {t.hero.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
+              {t.hero.subtitle}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href={`/${lang}/contact`}
+                className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-md px-5 text-base")}
               >
-                <Crosshair className="size-10 text-brass/50" />
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        {/* Approach */}
-        <section id="approach" className="scroll-mt-20 py-24">
-          <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading eyebrow={t.approach.eyebrow} title={t.approach.title} />
-            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-              <span
-                aria-hidden="true"
-                className="absolute top-5 right-0 left-0 hidden border-t border-dashed border-brass/40 md:block"
-              />
-              {t.approach.steps.map((step, i) => {
-                const Icon = approachIcons[i];
-                return (
-                  <li key={step.title} className="relative">
-                    <span className="relative grid size-10 place-items-center rounded-full border border-brass/60 bg-background text-brass">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </span>
-                    <p className="mt-5 font-mono text-xs text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-1 font-heading text-xl font-semibold">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {step.text}
-                    </p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-
-        {/* Formats and audience */}
-        <section id="formats" className="scroll-mt-20 border-t border-border bg-card/40 py-24">
-          <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[1.4fr_1fr]">
-            <div>
-              <SectionHeading eyebrow={t.formats.eyebrow} title={t.formats.title} />
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                {t.formats.items.map((item, i) => {
-                  const Icon = formatIcons[i];
-                  return (
-                    <div key={item.title} className="rounded-sm border border-border bg-card p-6">
-                      <Icon className="size-5 text-brass" aria-hidden="true" />
-                      <h3 className="mt-4 font-heading text-lg font-semibold">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {item.text}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+                {t.hero.primary}
+                <ArrowRight data-icon="inline-end" />
+              </Link>
+              <Link
+                href={`/${lang}/programs`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-11 rounded-md px-5 text-base",
+                )}
+              >
+                {t.hero.secondary}
+              </Link>
             </div>
-            <aside className="relative self-start rounded-sm border border-brass/30 bg-olive/25 p-8">
-              <Corners />
-              <h3 className="caps font-mono text-xs text-brass">{t.formats.audienceTitle}</h3>
-              <ul className="mt-6 space-y-4">
-                {t.formats.audience.map((who) => (
-                  <li key={who} className="flex gap-3 text-base leading-snug">
-                    <ArrowRight className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
-                    {who}
+          </div>
+
+          {/* Briefing card: each pillar links to its program */}
+          <div className="relative">
+            <Corners />
+            <div className="rounded-sm border border-border bg-card/70 p-6 backdrop-blur-sm sm:p-8">
+              <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs text-muted-foreground">
+                <span className="caps">{t.hero.briefingLabel}</span>
+                <span aria-hidden="true">41°43′N 44°47′E</span>
+              </div>
+              <ol className="mt-2 divide-y divide-border">
+                {programs.map((program, i) => (
+                  <li key={program.slug}>
+                    <Link
+                      href={`/${lang}/programs/${program.slug}`}
+                      className="group flex gap-5 py-5"
+                    >
+                      <span className="font-mono text-sm text-brass">{program.code}</span>
+                      <div className="flex-1">
+                        <p className="font-heading text-lg font-semibold group-hover:text-brass">
+                          {program.title}
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {t.hero.pillars[i]?.text ?? program.lead}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="mt-1.5 size-4 shrink-0 text-brass opacity-0 transition-opacity group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </li>
                 ))}
-              </ul>
-            </aside>
+              </ol>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Contact */}
-        <section id="contact" className="relative isolate scroll-mt-20 overflow-hidden py-24">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
-            <SectionHeading
-              eyebrow={t.contact.eyebrow}
-              title={t.contact.title}
-              subtitle={t.contact.text}
+      {/* Programs */}
+      <Section
+        eyebrow={t.programs.eyebrow}
+        title={t.programs.title}
+        subtitle={t.programs.subtitle}
+        more={{ href: `/${lang}/programs`, label: t.programPage.allTitle }}
+      >
+        <div className="grid gap-6 lg:grid-cols-3">
+          {programs.map((program) => (
+            <ProgramCard
+              key={program.slug}
+              lang={lang}
+              program={program}
+              cta={t.programPage.viewProgram}
             />
-            {/* Placeholder form: submission is wired in a later phase (see intent.md). */}
-            <form className="grid gap-4 rounded-sm border border-border bg-card p-6 sm:p-8">
-              <Field id="name" label={t.contact.name} autoComplete="name" />
-              <Field id="organization" label={t.contact.organization} autoComplete="organization" />
-              <Field id="email" label={t.contact.email} type="email" autoComplete="email" />
-              <div className="grid gap-2">
-                <label htmlFor="message" className="text-sm font-medium">
-                  {t.contact.message}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  className="rounded-sm border border-input bg-background/60 px-3 py-2 text-sm outline-none focus-visible:border-brass focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </div>
-              <button
-                type="button"
-                aria-describedby="contact-note"
-                className={cn(buttonVariants({ size: "lg" }), "mt-2 h-11 rounded-md text-base")}
-              >
-                {t.contact.submit}
-              </button>
-              <p id="contact-note" className="text-xs text-muted-foreground">
-                {t.contact.note}
-              </p>
-            </form>
-          </div>
-        </section>
-      </main>
-    </>
+          ))}
+        </div>
+      </Section>
+
+      {/* Principles */}
+      <Section
+        tone="ink"
+        eyebrow={t.principles.eyebrow}
+        title={t.principles.title}
+        subtitle={t.principles.subtitle}
+        more={{ href: `/${lang}/principles`, label: t.principlesPage.allTitle }}
+      >
+        <PrinciplesGrid lang={lang} principles={principles} readMore={t.principlesPage.readMore} />
+      </Section>
+
+      {/* Approach */}
+      <Section
+        eyebrow={t.approach.eyebrow}
+        title={t.approach.title}
+        more={{ href: `/${lang}/approach`, label: t.sectionMeta.learnMore }}
+      >
+        <ApproachSteps steps={t.approach.steps} />
+      </Section>
+
+      {/* Formats and audience */}
+      <Section
+        tone="card"
+        eyebrow={t.formats.eyebrow}
+        title={t.formats.title}
+        more={{ href: `/${lang}/formats`, label: t.sectionMeta.learnMore }}
+      >
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+          <FormatsGrid items={t.formats.items} />
+          <AudienceCard title={t.formats.audienceTitle} audience={t.formats.audience} />
+        </div>
+      </Section>
+
+      {/* Contact call to action */}
+      <ContactCta lang={lang} t={t} />
+    </main>
   );
 }
 
-function Field({
-  id,
-  label,
-  type = "text",
-  autoComplete,
+function Section({
+  eyebrow,
+  title,
+  subtitle,
+  more,
+  tone,
+  children,
 }: {
-  id: string;
-  label: string;
-  type?: string;
-  autoComplete?: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  more: { href: string; label: string };
+  tone?: "ink" | "card";
+  children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-2">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        autoComplete={autoComplete}
-        className="h-10 rounded-sm border border-input bg-background/60 px-3 text-sm outline-none focus-visible:border-brass focus-visible:ring-2 focus-visible:ring-ring"
-      />
-    </div>
+    <section
+      className={cn(
+        "relative isolate overflow-hidden py-24",
+        tone === "ink" && "border-y border-border bg-ink",
+        tone === "card" && "border-t border-border bg-card/40",
+      )}
+    >
+      {tone === "ink" ? (
+        <TopoBackground className="absolute inset-0 -z-10 h-full w-full text-olive/70" />
+      ) : null}
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
+          <Link
+            href={more.href}
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brass hover:underline"
+          >
+            {more.label}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mt-14">{children}</div>
+      </div>
+    </section>
   );
 }
 
-/** Corner brackets, like a targeting reticle frame. */
-function Corners() {
-  const base = "pointer-events-none absolute size-4 border-brass";
+function ContactCta({ lang, t }: { lang: Locale; t: Awaited<ReturnType<typeof getDictionary>> }) {
   return (
-    <div aria-hidden="true">
-      <span className={cn(base, "-top-1.5 -left-1.5 border-t-2 border-l-2")} />
-      <span className={cn(base, "-top-1.5 -right-1.5 border-t-2 border-r-2")} />
-      <span className={cn(base, "-bottom-1.5 -left-1.5 border-b-2 border-l-2")} />
-      <span className={cn(base, "-right-1.5 -bottom-1.5 border-r-2 border-b-2")} />
-    </div>
+    <section className="relative isolate overflow-hidden py-24">
+      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:justify-between">
+        <SectionHeading
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          subtitle={t.contact.text}
+        />
+        <Link
+          href={`/${lang}/contact`}
+          className={cn(buttonVariants({ size: "lg" }), "h-11 shrink-0 rounded-md px-5 text-base")}
+        >
+          {t.nav.cta}
+          <ArrowRight data-icon="inline-end" />
+        </Link>
+      </div>
+    </section>
   );
 }

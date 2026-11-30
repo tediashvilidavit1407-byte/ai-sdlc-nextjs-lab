@@ -1,8 +1,20 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { localeLabels, locales, type Locale } from "@/i18n/config";
+import { hasLocale, localeLabels, locales, type Locale } from "@/i18n/config";
+
+/** Swaps the locale segment of the current path, so switching language keeps the page. */
+export function localizedPath(pathname: string, locale: Locale): string {
+  const parts = pathname.split("/");
+  if (parts[1] && hasLocale(parts[1])) parts[1] = locale;
+  else parts.splice(1, 0, locale);
+  return parts.join("/").replace(/\/$/, "") || `/${locale}`;
+}
 
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
+  const pathname = usePathname() ?? `/${current}`;
   return (
     <nav
       aria-label={label}
@@ -11,7 +23,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
       {locales.map((locale) => (
         <Link
           key={locale}
-          href={`/${locale}`}
+          href={localizedPath(pathname, locale)}
           hrefLang={locale}
           lang={locale}
           aria-current={locale === current ? "page" : undefined}

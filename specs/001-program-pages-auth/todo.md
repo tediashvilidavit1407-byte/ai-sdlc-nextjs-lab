@@ -4,7 +4,7 @@
 
 - [x] ADR-0002 და ADR-0003 → accepted
 - [x] `supabase/migrations/20261130120000_programs.sql`: ცხრილები, RLS, ინდექსები
-- [x] `supabase/seed/programs.json` + `scripts/seed-programs.mjs`: 3 პროგრამა × ka / en / ru, სრული შინაარსი
+- [x] `supabase/seed/programs.json` + `scripts/seed-content.mjs`: 3 პროგრამა × ka / en / ru, სრული შინაარსი
 - [x] `src/lib/programs/`: მონაცემთა ფენა, Zod სქემა, ტესტები
 - [x] `/[lang]/programs` და `/[lang]/programs/[slug]`: generateStaticParams, notFound, metadata
 - [x] Landing ბარათები პროგრამის გვერდების ბმულებად

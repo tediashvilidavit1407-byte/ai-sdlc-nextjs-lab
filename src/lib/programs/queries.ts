@@ -1,8 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { createClient } from "@supabase/supabase-js";
 import type { Locale } from "@/i18n/config";
-import { supabasePublicKey, supabaseUrl } from "@/lib/supabase/env";
+import { publicClient } from "@/lib/supabase/public";
 import seed from "../../../supabase/seed/programs.json";
 import { toProgram, type Program } from "./schema";
 
@@ -10,16 +9,9 @@ export const PROGRAMS_TAG = "programs";
 
 const SELECT = "slug, code, icon, sort_order, program_translations!inner(*)";
 
-/** Cookie-less client: program content is public, so pages stay statically renderable. */
-function publicClient() {
-  return createClient(supabaseUrl, supabasePublicKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-}
-
 /**
  * Fallback when the database is unreachable or not migrated yet: the same content
- * that `scripts/seed-programs.mjs` loads, so the site keeps working.
+ * that `scripts/seed-content.mjs` loads, so the site keeps working.
  */
 function seedPrograms(locale: Locale): Program[] {
   return seed

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProgramCard } from "@/components/programs/program-card";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { TopoBackground } from "@/components/landing/topo-background";
-import { hasLocale, locales } from "@/i18n/config";
+import { hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import { getPrograms } from "@/lib/programs/queries";
 import { getDictionary } from "../dictionaries";
 
@@ -13,14 +14,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = await getDictionary(lang);
-  return {
+  return pageMetadata({
+    lang,
+    path: "/programs",
     title: `${t.programPage.allTitle} | ${t.brand.name}`,
     description: t.programPage.allSubtitle,
-    alternates: {
-      canonical: `/${lang}/programs`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/programs`])),
-    },
-  };
+  });
 }
 
 export default async function ProgramsPage({ params }: PageProps<"/[lang]/programs">) {
