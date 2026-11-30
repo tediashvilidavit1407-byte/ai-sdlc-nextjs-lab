@@ -42,3 +42,5 @@ Owner: Davit. Communicate in Georgian.
 ## Things Claude gets wrong
 
 (When a mistake happens twice, add the correction here.)
+
+- Windows PowerShell 5.1 `Get-Content`/`Set-Content` without `-Encoding UTF8` corrupts Georgian text. Edit files with Node, the Edit tool, or Git Bash instead.
