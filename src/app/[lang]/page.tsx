@@ -13,6 +13,8 @@ import { AudienceCard, FormatsGrid } from "@/components/sections/formats-grid";
 import { PrinciplesGrid } from "@/components/sections/principles-grid";
 import { JsonLd } from "@/components/site/json-ld";
 import { hasLocale, type Locale } from "@/i18n/config";
+import { getPage } from "@/lib/pages/queries";
+import { itemsOf, type PageContent } from "@/lib/pages/schema";
 import { getPrinciples } from "@/lib/principles/queries";
 import { getProgramCards } from "@/lib/programs/queries";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
@@ -21,19 +23,32 @@ import { getDictionary } from "./dictionaries";
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = await getDictionary(lang);
-  return pageMetadata({ lang, path: "", title: t.meta.title, description: t.meta.description });
+  const home = await getPage(lang, "home");
+  return pageMetadata({
+    lang,
+    path: "",
+    title: home.seoTitle,
+    description: home.seoDescription,
+  });
 }
 
 /** Landing page: an entry point. Each section is a summary that links to its own indexable page. */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, programs, principles] = await Promise.all([
-    getDictionary(lang),
-    getProgramCards(lang),
-    getPrinciples(lang),
-  ]);
+  // All section texts come from the `pages` table; cards from `programs` / `principles`.
+  const [t, programs, principles, home, programsPage, principlesPage, approach, formats, contact] =
+    await Promise.all([
+      getDictionary(lang),
+      getProgramCards(lang),
+      getPrinciples(lang),
+      getPage(lang, "home"),
+      getPage(lang, "programs"),
+      getPage(lang, "principles"),
+      getPage(lang, "approach"),
+      getPage(lang, "formats"),
+      getPage(lang, "contact"),
+    ]);
 
   return (
     <main id="main" className="flex-1">
@@ -42,7 +57,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           name: t.brand.name,
-          description: t.meta.description,
+          description: home.seoDescription,
           url: `${SITE_URL}/${lang}`,
           inLanguage: lang,
           hasOfferCatalog: {
@@ -74,13 +89,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div>
             <p className="caps inline-flex items-center gap-2 rounded-sm border border-brass/40 bg-brass/10 px-3 py-1.5 font-mono text-xs text-brass">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-brass" />
-              {t.hero.eyebrow}
+              {home.eyebrow}
             </p>
             <h1 className="mt-6 font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl lg:text-6xl">
-              {t.hero.title}
+              {home.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-              {t.hero.subtitle}
+              {home.shortInfo}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
@@ -111,7 +126,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <span aria-hidden="true">41°43′N 44°47′E</span>
               </div>
               <ol className="mt-2 divide-y divide-border">
-                {programs.map((program, i) => (
+                {programs.map((program) => (
                   <li key={program.slug}>
                     <Link
                       href={`/${lang}/programs/${program.slug}`}
@@ -122,9 +137,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                         <p className="font-heading text-lg font-semibold group-hover:text-brass">
                           {program.title}
                         </p>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {t.hero.pillars[i]?.text ?? program.lead}
-                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">{program.lead}</p>
                       </div>
                       <ArrowRight
                         className="mt-1.5 size-4 shrink-0 text-brass opacity-0 transition-opacity group-hover:opacity-100"
@@ -141,9 +154,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Programs */}
       <Section
-        eyebrow={t.programs.eyebrow}
-        title={t.programs.title}
-        subtitle={t.programs.subtitle}
+        eyebrow={programsPage.eyebrow}
+        title={programsPage.title}
+        subtitle={programsPage.shortInfo}
         more={{ href: `/${lang}/programs`, label: t.programPage.allTitle }}
       >
         <div className="grid gap-6 lg:grid-cols-3">
@@ -161,9 +174,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* Principles */}
       <Section
         tone="ink"
-        eyebrow={t.principles.eyebrow}
-        title={t.principles.title}
-        subtitle={t.principles.subtitle}
+        eyebrow={principlesPage.eyebrow}
+        title={principlesPage.title}
+        subtitle={principlesPage.shortInfo}
         more={{ href: `/${lang}/principles`, label: t.principlesPage.allTitle }}
       >
         <PrinciplesGrid lang={lang} principles={principles} readMore={t.principlesPage.readMore} />
@@ -171,28 +184,28 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Approach */}
       <Section
-        eyebrow={t.approach.eyebrow}
-        title={t.approach.title}
+        eyebrow={approach.eyebrow}
+        title={approach.title}
         more={{ href: `/${lang}/approach`, label: t.sectionMeta.learnMore }}
       >
-        <ApproachSteps steps={t.approach.steps} />
+        <ApproachSteps steps={itemsOf(approach, "step")} />
       </Section>
 
       {/* Formats and audience */}
       <Section
         tone="card"
-        eyebrow={t.formats.eyebrow}
-        title={t.formats.title}
+        eyebrow={formats.eyebrow}
+        title={formats.title}
         more={{ href: `/${lang}/formats`, label: t.sectionMeta.learnMore }}
       >
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
-          <FormatsGrid items={t.formats.items} />
-          <AudienceCard title={t.formats.audienceTitle} audience={t.formats.audience} />
+          <FormatsGrid items={itemsOf(formats, "format")} />
+          <AudienceCard title={t.formats.audienceTitle} audience={itemsOf(formats, "audience")} />
         </div>
       </Section>
 
       {/* Contact call to action */}
-      <ContactCta lang={lang} t={t} />
+      <ContactCta lang={lang} t={t} page={contact} />
     </main>
   );
 }
@@ -240,16 +253,20 @@ function Section({
   );
 }
 
-function ContactCta({ lang, t }: { lang: Locale; t: Awaited<ReturnType<typeof getDictionary>> }) {
+function ContactCta({
+  lang,
+  t,
+  page,
+}: {
+  lang: Locale;
+  t: Awaited<ReturnType<typeof getDictionary>>;
+  page: PageContent;
+}) {
   return (
     <section className="relative isolate overflow-hidden py-24">
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:justify-between">
-        <SectionHeading
-          eyebrow={t.contact.eyebrow}
-          title={t.contact.title}
-          subtitle={t.contact.text}
-        />
+        <SectionHeading eyebrow={page.eyebrow} title={page.title} subtitle={page.shortInfo} />
         <Link
           href={`/${lang}/contact`}
           className={cn(buttonVariants({ size: "lg" }), "h-11 shrink-0 rounded-md px-5 text-base")}

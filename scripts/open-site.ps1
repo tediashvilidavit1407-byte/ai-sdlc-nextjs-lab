@@ -9,7 +9,7 @@ if (-not (Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction Silent
   Start-ScheduledTask -TaskName "ai-sdlc-dev-server"
 }
 
-$deadline = (Get-Date).AddSeconds(90)
+$deadline = (Get-Date).AddSeconds(240)
 while (-not (Test-Site) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 800 }
 
 if (Test-Site) {

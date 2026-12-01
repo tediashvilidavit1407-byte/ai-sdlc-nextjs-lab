@@ -14,7 +14,7 @@ Owner: Davit. Communicate in Georgian.
 ## Commands (pnpm)
 
 - `pnpm dev` start dev server in the current terminal (http://localhost:3000)
-- `pnpm dev:bg` start it via the on-demand Windows scheduled task `ai-sdlc-dev-server` (no triggers; independent of terminals and Claude sessions); `pnpm dev:stop` stops it. Log: `logs/dev-server.log`. Davit does not want it auto-started at sign-in.
+- `pnpm site:start` serves the site in **production mode** (fast) via the on-demand Windows scheduled task `ai-sdlc-dev-server` (no triggers; rebuilds automatically when `src/` or seed content changed). `pnpm site:stop` stops it. Log: `logs/dev-server.log`. Davit does not want it auto-started at sign-in. Use `pnpm dev` (port 3000 must be free) only while actively coding.
 - Desktop shortcut "სამხედრო ტრენინგების საიტი" runs `scripts/open-site.ps1` (starts the task if needed, waits, opens /ka). Icon: `scripts/make-icon.ps1` -> `scripts/site.ico`
 - Project lives at `D:\Projects\ai-sdlc-nextjs-lab` (outside OneDrive on purpose: sync churn in node_modules disrupts Turbopack)
 - `pnpm build` production build

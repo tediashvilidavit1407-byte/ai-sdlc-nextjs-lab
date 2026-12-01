@@ -1,0 +1,450 @@
+[
+  {
+    "slug": "home",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "ფსიქოლოგიური მომზადება სამხედრო პროფესიისთვის",
+        "title": "მომზადებული გონება. სანდო ლიდერები. გადამწყვეტი მოქმედება.",
+        "short_info": "მტკიცებულებებზე დაფუძნებული პროგრამები, რომლებიც აყალიბებს ფსიქოლოგიურ მზადყოფნას, აძლიერებს სამხედრო ლიდერობას და ამოცანით მართვის ფილოსოფიას პრაქტიკაში ნერგავს: ცალკეული ჯარისკაციდან სამეთაურო გუნდამდე.",
+        "seo_title": "სამხედრო ფსიქოლოგიის, ლიდერობისა და ამოცანით მართვის ტრენინგები",
+        "seo_description": "პროფესიული ფსიქოლოგიური ტრენინგები სამხედრო მოსამსახურეებისა და ლიდერებისთვის: ოპერატიული მდგრადობა, სამხედრო ლიდერობა და ამოცანით მართვა (Mission Command)."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Psychological training for the profession of arms",
+        "title": "Prepared minds. Trusted leaders. Decisive action.",
+        "short_info": "Evidence-based programs that build psychological readiness, strengthen military leadership and put the philosophy of Mission Command into practice, from the individual soldier to the command team.",
+        "seo_title": "Military Psychology, Leadership and Mission Command Training",
+        "seo_description": "Professional psychological training for military personnel and leaders: operational resilience, military leadership and Mission Command."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Психологическая подготовка для военной профессии",
+        "title": "Подготовленный разум. Надёжные лидеры. Решительные действия.",
+        "short_info": "Научно обоснованные программы, которые формируют психологическую готовность, укрепляют военное лидерство и воплощают философию управления по задачам на практике: от отдельного военнослужащего до командной группы.",
+        "seo_title": "Тренинги по военной психологии, лидерству и управлению по задачам",
+        "seo_description": "Профессиональные психологические тренинги для военнослужащих и командиров: оперативная устойчивость, военное лидерство и управление по задачам (Mission Command)."
+      }
+    },
+    "items": []
+  },
+  {
+    "slug": "programs",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "პროგრამები",
+        "title": "სამი სასწავლო მიმართულება, ერთი ინტეგრირებული შედეგი",
+        "short_info": "თითოეული მიმართულება დამოუკიდებელია და ამავდროულად ავსებს დანარჩენებს: მდგრადი პიროვნებები ქმნიან შეკრულ გუნდებს, შეკრული გუნდები კი ამოცანით მართვას შესაძლებელს ხდის.",
+        "seo_title": "სასწავლო პროგრამები | სამხედრო ფსიქოლოგიური ტრენინგები",
+        "seo_description": "სამი დამოუკიდებელი პროგრამა. თითოეული შეიძლება ჩატარდეს ცალკე ან გაერთიანდეს ინტეგრირებულ კურსად."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Programs",
+        "title": "Three training tracks, one integrated outcome",
+        "short_info": "Each track stands on its own and reinforces the others: resilient individuals make cohesive teams, and cohesive teams make Mission Command possible.",
+        "seo_title": "Training programs | Military Psychology Training",
+        "seo_description": "Three standalone programs. Each can be delivered on its own or combined into an integrated course."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Программы",
+        "title": "Три направления подготовки, один интегрированный результат",
+        "short_info": "Каждое направление самостоятельно и одновременно усиливает остальные: устойчивые личности создают сплочённые команды, а сплочённые команды делают возможным управление по задачам.",
+        "seo_title": "Учебные программы | Военно-психологические тренинги",
+        "seo_description": "Три самостоятельные программы. Каждую можно провести отдельно или объединить в интегрированный курс."
+      }
+    },
+    "items": []
+  },
+  {
+    "slug": "principles",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "დოქტრინა",
+        "title": "ამოცანით მართვის პრინციპები",
+        "short_info": "ამოცანით მართვის მიმართულება აგებულია თანამედროვე მოკავშირეთა დოქტრინაში აღიარებულ შვიდ პრინციპზე, რომლებიც გადატანილია დაკვირვებად ქცევებში, რათა მათი სწავლება და შეფასება შესაძლებელი იყოს.",
+        "seo_title": "ამოცანით მართვის შვიდი პრინციპი | სამხედრო ფსიქოლოგიური ტრენინგები",
+        "seo_description": "ამოცანით მართვის მიმართულება აგებულია თანამედროვე მოკავშირეთა დოქტრინაში აღიარებულ შვიდ პრინციპზე, რომლებიც გადატანილია დაკვირვებად ქცევებში, რათა მათი სწავლება და შეფასება შესაძლებელი იყოს."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Doctrine",
+        "title": "The principles of Mission Command",
+        "short_info": "Our Mission Command track is built around the seven principles recognised in modern allied doctrine, translated into observable behaviours that can be trained and assessed.",
+        "seo_title": "The seven principles of Mission Command | Military Psychology Training",
+        "seo_description": "Our Mission Command track is built around the seven principles recognised in modern allied doctrine, translated into observable behaviours that can be trained and assessed."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Доктрина",
+        "title": "Принципы управления по задачам",
+        "short_info": "Направление построено на семи принципах, признанных в современной союзнической доктрине и переведённых в наблюдаемые модели поведения, которые можно тренировать и оценивать.",
+        "seo_title": "Семь принципов управления по задачам | Военно-психологические тренинги",
+        "seo_description": "Направление построено на семи принципах, признанных в современной союзнической доктрине и переведённых в наблюдаемые модели поведения, которые можно тренировать и оценивать."
+      }
+    },
+    "items": []
+  },
+  {
+    "slug": "approach",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "მიდგომა",
+        "title": "შეფასებიდან მდგრად ქცევით ცვლილებამდე",
+        "short_info": "ჩვენი სწავლების მიდგომა: საჭიროებების შეფასება, სცენარებზე დაფუძნებული სწავლება, რეალისტური წვრთნები და შემდგომი ანალიზი (AAR), რომელიც ახალ უნარებს მდგრადს ხდის.",
+        "seo_title": "შეფასებიდან მდგრად ქცევით ცვლილებამდე | სამხედრო ფსიქოლოგიური ტრენინგები",
+        "seo_description": "ჩვენი სწავლების მიდგომა: საჭიროებების შეფასება, სცენარებზე დაფუძნებული სწავლება, რეალისტური წვრთნები და შემდგომი ანალიზი (AAR), რომელიც ახალ უნარებს მდგრადს ხდის."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Approach",
+        "title": "From assessment to lasting behaviour change",
+        "short_info": "Our training approach: needs assessment, scenario-based training, realistic exercises and After Action Reviews that make new skills last.",
+        "seo_title": "From assessment to lasting behaviour change | Military Psychology Training",
+        "seo_description": "Our training approach: needs assessment, scenario-based training, realistic exercises and After Action Reviews that make new skills last."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Подход",
+        "title": "От оценки к устойчивым изменениям поведения",
+        "short_info": "Наш подход к подготовке: оценка потребностей, сценарное обучение, реалистичные учения и разбор действий (AAR), которые закрепляют новые навыки.",
+        "seo_title": "От оценки к устойчивым изменениям поведения | Военно-психологические тренинги",
+        "seo_description": "Наш подход к подготовке: оценка потребностей, сценарное обучение, реалистичные учения и разбор действий (AAR), которые закрепляют новые навыки."
+      }
+    },
+    "items": [
+      {
+        "key": "assess",
+        "kind": "step",
+        "icon": "clipboard-check",
+        "sort_order": 1,
+        "translations": {
+          "ka": {
+            "title": "შეფასება",
+            "short_info": "საჭიროებების ანალიზი სამეთაურო გუნდთან ერთად: მისიის პროფილი, ქვედანაყოფის კონტექსტი და სასწავლო მიზნები."
+          },
+          "en": {
+            "title": "Assess",
+            "short_info": "Needs analysis with the command team: mission profile, unit context and training objectives."
+          },
+          "ru": {
+            "title": "Оценка",
+            "short_info": "Анализ потребностей вместе с командованием: профиль задач, контекст подразделения и цели подготовки."
+          }
+        }
+      },
+      {
+        "key": "train",
+        "kind": "step",
+        "icon": "graduation-cap",
+        "sort_order": 2,
+        "translations": {
+          "ka": {
+            "title": "სწავლება",
+            "short_info": "ინტერაქტიული, სცენარებზე დაფუძნებული სესიები, რომლებიც ფსიქოლოგიურ მეცნიერებას რეალურ ოპერატიულ სიტუაციებთან აკავშირებს."
+          },
+          "en": {
+            "title": "Train",
+            "short_info": "Interactive, scenario-based sessions that link psychological science to real operational situations."
+          },
+          "ru": {
+            "title": "Обучение",
+            "short_info": "Интерактивные занятия на основе сценариев, связывающие психологическую науку с реальными оперативными ситуациями."
+          }
+        }
+      },
+      {
+        "key": "exercise",
+        "kind": "step",
+        "icon": "map",
+        "sort_order": 3,
+        "translations": {
+          "ka": {
+            "title": "წვრთნა",
+            "short_info": "საშტაბო და საველე ორიენტაციის წვრთნები, სადაც უნარები რეალისტური ზეწოლის პირობებში გამოიყენება."
+          },
+          "en": {
+            "title": "Exercise",
+            "short_info": "Tabletop and field-oriented exercises where skills are applied under realistic pressure."
+          },
+          "ru": {
+            "title": "Учения",
+            "short_info": "Командно-штабные и полевые учения, где навыки применяются в условиях реалистичного давления."
+          }
+        }
+      },
+      {
+        "key": "review",
+        "kind": "step",
+        "icon": "refresh-ccw",
+        "sort_order": 4,
+        "translations": {
+          "ka": {
+            "title": "ანალიზი და შენარჩუნება",
+            "short_info": "შემდგომი ანალიზი (AAR), გაზომვადი შედეგები და ქვედანაყოფში უნარების შენარჩუნების გეგმა."
+          },
+          "en": {
+            "title": "Review and sustain",
+            "short_info": "After Action Reviews, measurable outcomes and a plan for sustaining the skills in the unit."
+          },
+          "ru": {
+            "title": "Разбор и закрепление",
+            "short_info": "Разбор действий (AAR), измеримые результаты и план поддержания навыков в подразделении."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "formats",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "ფორმატები",
+        "title": "ჩატარება თქვენი ქვედანაყოფის საჭიროებების შესაბამისად",
+        "short_info": "სასწავლო ფორმატები სამხედრო ქვედანაყოფებისა და ლიდერებისთვის: ვორქშოპები, სამეთაურო-საშტაბო წვრთნები, ლიდერთა ქოუჩინგი და ინსტრუქტორთა მომზადება.",
+        "seo_title": "ჩატარება თქვენი ქვედანაყოფის საჭიროებების შესაბამისად | სამხედრო ფსიქოლოგიური ტრენინგები",
+        "seo_description": "სასწავლო ფორმატები სამხედრო ქვედანაყოფებისა და ლიდერებისთვის: ვორქშოპები, სამეთაურო-საშტაბო წვრთნები, ლიდერთა ქოუჩინგი და ინსტრუქტორთა მომზადება."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Formats",
+        "title": "Delivered where it fits your unit",
+        "short_info": "Training formats for military units and leaders: workshops, command and staff exercises, leader coaching and train-the-trainer programs.",
+        "seo_title": "Delivered where it fits your unit | Military Psychology Training",
+        "seo_description": "Training formats for military units and leaders: workshops, command and staff exercises, leader coaching and train-the-trainer programs."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Форматы",
+        "title": "Проводим там, где это удобно вашему подразделению",
+        "short_info": "Форматы подготовки для воинских подразделений и командиров: воркшопы, командно-штабные учения, коучинг командиров и подготовка инструкторов.",
+        "seo_title": "Проводим там, где это удобно вашему подразделению | Военно-психологические тренинги",
+        "seo_description": "Форматы подготовки для воинских подразделений и командиров: воркшопы, командно-штабные учения, коучинг командиров и подготовка инструкторов."
+      }
+    },
+    "items": [
+      {
+        "key": "workshops",
+        "kind": "format",
+        "icon": "users",
+        "sort_order": 1,
+        "translations": {
+          "ka": {
+            "title": "ვორქშოპები",
+            "short_info": "ერთიდან სამდღიანი ინტენსიური პროგრამები ქვედანაყოფებისთვის, შტაბებისა და ლიდერთა ჯგუფებისთვის."
+          },
+          "en": {
+            "title": "Workshops",
+            "short_info": "One- to three-day intensive programs for units, staffs and leader cohorts."
+          },
+          "ru": {
+            "title": "Воркшопы",
+            "short_info": "Интенсивные программы от одного до трёх дней для подразделений, штабов и групп командиров."
+          }
+        }
+      },
+      {
+        "key": "command-staff-exercises",
+        "kind": "format",
+        "icon": "target",
+        "sort_order": 2,
+        "translations": {
+          "ka": {
+            "title": "სამეთაურო-საშტაბო წვრთნები",
+            "short_info": "სცენარებზე დაფუძნებული საშტაბო წვრთნები განზრახვის, ბრძანებებისა და გადაწყვეტილების მიღების აქცენტით."
+          },
+          "en": {
+            "title": "Command and staff exercises",
+            "short_info": "Scenario-driven tabletop exercises focused on intent, orders and decision-making."
+          },
+          "ru": {
+            "title": "Командно-штабные учения",
+            "short_info": "Сценарные штабные учения с акцентом на замысел, приказы и принятие решений."
+          }
+        }
+      },
+      {
+        "key": "leader-coaching",
+        "kind": "format",
+        "icon": "messages-square",
+        "sort_order": 3,
+        "translations": {
+          "ka": {
+            "title": "ლიდერთა ქოუჩინგი",
+            "short_info": "ინდივიდუალური და მცირე ჯგუფური ქოუჩინგი მეთაურებისა და საკვანძო ლიდერებისთვის."
+          },
+          "en": {
+            "title": "Leader coaching",
+            "short_info": "Individual and small-team coaching for commanders and key leaders."
+          },
+          "ru": {
+            "title": "Коучинг командиров",
+            "short_info": "Индивидуальный коучинг и работа с малыми группами для командиров и ключевых лидеров."
+          }
+        }
+      },
+      {
+        "key": "train-the-trainer",
+        "kind": "format",
+        "icon": "crosshair",
+        "sort_order": 4,
+        "translations": {
+          "ka": {
+            "title": "ინსტრუქტორთა მომზადება",
+            "short_info": "შიდა ინსტრუქტორების მომზადება პროგრამების დამოუკიდებლად ჩატარებისა და შენარჩუნებისთვის."
+          },
+          "en": {
+            "title": "Train the trainer",
+            "short_info": "Preparing in-house instructors to deliver and sustain the programs."
+          },
+          "ru": {
+            "title": "Подготовка инструкторов",
+            "short_info": "Подготовка собственных инструкторов для самостоятельного проведения и поддержания программ."
+          }
+        }
+      },
+      {
+        "key": "officers-ncos",
+        "kind": "audience",
+        "icon": null,
+        "sort_order": 5,
+        "translations": {
+          "ka": {
+            "title": "ოფიცრები და სერჟანტები",
+            "short_info": ""
+          },
+          "en": {
+            "title": "Officers and non-commissioned officers",
+            "short_info": ""
+          },
+          "ru": {
+            "title": "Офицеры и сержанты",
+            "short_info": ""
+          }
+        }
+      },
+      {
+        "key": "commanders-staff",
+        "kind": "audience",
+        "icon": null,
+        "sort_order": 6,
+        "translations": {
+          "ka": {
+            "title": "მეთაურები და შტაბის გუნდები",
+            "short_info": ""
+          },
+          "en": {
+            "title": "Commanders and staff teams",
+            "short_info": ""
+          },
+          "ru": {
+            "title": "Командиры и штабные команды",
+            "short_info": ""
+          }
+        }
+      },
+      {
+        "key": "cadets-instructors",
+        "kind": "audience",
+        "icon": null,
+        "sort_order": 7,
+        "translations": {
+          "ka": {
+            "title": "სამხედრო აკადემიის იუნკრები და ინსტრუქტორები",
+            "short_info": ""
+          },
+          "en": {
+            "title": "Military academy cadets and instructors",
+            "short_info": ""
+          },
+          "ru": {
+            "title": "Курсанты и преподаватели военных академий",
+            "short_info": ""
+          }
+        }
+      },
+      {
+        "key": "security-services",
+        "kind": "audience",
+        "icon": null,
+        "sort_order": 8,
+        "translations": {
+          "ka": {
+            "title": "უსაფრთხოების, თავდაცვისა და საგანგებო სამსახურები",
+            "short_info": ""
+          },
+          "en": {
+            "title": "Security, defence and emergency services",
+            "short_info": ""
+          },
+          "ru": {
+            "title": "Службы безопасности, обороны и экстренного реагирования",
+            "short_info": ""
+          }
+        }
+      },
+      {
+        "key": "high-stakes-leaders",
+        "kind": "audience",
+        "icon": null,
+        "sort_order": 9,
+        "translations": {
+          "ka": {
+            "title": "მაღალი პასუხისმგებლობის გარემოში მომუშავე ლიდერები",
+            "short_info": ""
+          },
+          "en": {
+            "title": "Leaders working in high-stakes environments",
+            "short_info": ""
+          },
+          "ru": {
+            "title": "Лидеры, работающие в условиях высокой ответственности",
+            "short_info": ""
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "contact",
+    "published": true,
+    "translations": {
+      "ka": {
+        "long_info": "",
+        "eyebrow": "კონტაქტი",
+        "title": "შევქმნათ პროგრამა თქვენი ქვედანაყოფისთვის",
+        "short_info": "მოგვიყევით თქვენი გუნდის, მისი ამოცანებისა და მიზნების შესახებ. შემოგთავაზებთ თქვენს კონტექსტზე მორგებულ სასწავლო პროგრამას.",
+        "seo_title": "შევქმნათ პროგრამა თქვენი ქვედანაყოფისთვის | სამხედრო ფსიქოლოგიური ტრენინგები",
+        "seo_description": "მოითხოვეთ სამხედრო ფსიქოლოგიის, ლიდერობის ან ამოცანით მართვის პროგრამა, მორგებული თქვენი ქვედანაყოფის ამოცანებსა და მიზნებზე."
+      },
+      "en": {
+        "long_info": "",
+        "eyebrow": "Contact",
+        "title": "Build a program for your unit",
+        "short_info": "Tell us about your team, its mission and your objectives. We will propose a training program tailored to your context.",
+        "seo_title": "Build a program for your unit | Military Psychology Training",
+        "seo_description": "Request a military psychology, leadership or Mission Command program tailored to your unit's mission and objectives."
+      },
+      "ru": {
+        "long_info": "",
+        "eyebrow": "Контакты",
+        "title": "Разработаем программу для вашего подразделения",
+        "short_info": "Расскажите о вашей команде, её задачах и целях. Мы предложим программу подготовки, адаптированную к вашему контексту.",
+        "seo_title": "Разработаем программу для вашего подразделения | Военно-психологические тренинги",
+        "seo_description": "Запросите программу по военной психологии, лидерству или управлению по задачам, адаптированную к задачам и целям вашего подразделения."
+      }
+    },
+    "items": []
+  }
+]

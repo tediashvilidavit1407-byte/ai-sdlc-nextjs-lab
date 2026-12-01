@@ -84,3 +84,16 @@ export async function getProgramSlugs(): Promise<string[]> {
   }
   return data.map((row) => row.slug);
 }
+
+/** All (program slug, module slug) pairs, for generateStaticParams of module pages. */
+export async function getModuleParams(): Promise<{ slug: string; module: string }[]> {
+  "use cache";
+  cacheTag(PROGRAMS_TAG);
+  cacheLife("hours");
+
+  const slugs = await getProgramSlugs();
+  const programs = await Promise.all(slugs.map((slug) => getProgramBySlug("en", slug)));
+  return programs.flatMap((p) =>
+    p ? p.modules.map((m) => ({ slug: p.slug, module: m.slug })) : [],
+  );
+}

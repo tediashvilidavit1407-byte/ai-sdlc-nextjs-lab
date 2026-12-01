@@ -20,22 +20,27 @@
         ],
         "modules": [
           {
+            "slug": "foundations-of-operational-stress",
             "title": "Foundations of operational stress",
             "text": "How stress affects the body and the mind, the stress continuum model, and the reactions most commonly seen in operational settings."
           },
           {
+            "slug": "performance-under-pressure",
             "title": "Performance under pressure",
             "text": "Tactical breathing, attention control, self-talk and mental rehearsal to keep skills available when stakes and stress are high."
           },
           {
+            "slug": "decision-making-in-uncertainty",
             "title": "Decision-making in uncertainty",
             "text": "Cognitive biases under stress, intuitive versus deliberate decisions, and simple structured tools that hold up in time-critical situations."
           },
           {
+            "slug": "recovery-and-reintegration",
             "title": "Recovery and reintegration",
             "text": "Sleep, recovery routines, post-mission decompression and the return to garrison and family life."
           },
           {
+            "slug": "peer-support-and-early-intervention",
             "title": "Peer support and early intervention",
             "text": "Recognising warning signs, holding a supportive conversation with a comrade, and using the right referral pathways."
           }
@@ -68,22 +73,27 @@
         ],
         "modules": [
           {
+            "slug": "foundations-of-operational-stress",
             "title": "ოპერატიული სტრესის საფუძვლები",
             "text": "როგორ მოქმედებს სტრესი სხეულსა და გონებაზე, სტრესის კონტინუუმის მოდელი და ოპერატიულ გარემოში ყველაზე ხშირი რეაქციები."
           },
           {
+            "slug": "performance-under-pressure",
             "title": "შესრულება ზეწოლის ქვეშ",
             "text": "ტაქტიკური სუნთქვა, ყურადღების კონტროლი, შინაგანი დიალოგი და გონებრივი რეპეტიცია, რომ უნარები მაღალი რისკისა და სტრესის დროსაც ხელმისაწვდომი დარჩეს."
           },
           {
+            "slug": "decision-making-in-uncertainty",
             "title": "გადაწყვეტილების მიღება განუსაზღვრელობაში",
             "text": "კოგნიტური მიკერძოებები სტრესის დროს, ინტუიციური და გააზრებული გადაწყვეტილებები და მარტივი სტრუქტურირებული ინსტრუმენტები დროში შეზღუდული ვითარებისთვის."
           },
           {
+            "slug": "recovery-and-reintegration",
             "title": "აღდგენა და რეინტეგრაცია",
             "text": "ძილი, აღდგენის რუტინები, მისიის შემდგომი დეკომპრესია და დაბრუნება მუდმივი დისლოკაციის ადგილსა და ოჯახურ ცხოვრებაში."
           },
           {
+            "slug": "peer-support-and-early-intervention",
             "title": "თანატოლთა მხარდაჭერა და ადრეული ჩარევა",
             "text": "საგანგაშო ნიშნების ამოცნობა, თანამებრძოლთან მხარდამჭერი საუბარი და სწორი გადამისამართების გზების გამოყენება."
           }
@@ -116,22 +126,27 @@
         ],
         "modules": [
           {
+            "slug": "foundations-of-operational-stress",
             "title": "Основы оперативного стресса",
             "text": "Как стресс влияет на тело и психику, модель континуума стресса и наиболее типичные реакции в оперативной обстановке."
           },
           {
+            "slug": "performance-under-pressure",
             "title": "Результативность под давлением",
             "text": "Тактическое дыхание, контроль внимания, внутренний диалог и мысленная репетиция, чтобы навыки оставались доступными при высоких ставках и стрессе."
           },
           {
+            "slug": "decision-making-in-uncertainty",
             "title": "Принятие решений в неопределённости",
             "text": "Когнитивные искажения под стрессом, интуитивные и обдуманные решения, простые структурированные инструменты для ситуаций с дефицитом времени."
           },
           {
+            "slug": "recovery-and-reintegration",
             "title": "Восстановление и реинтеграция",
             "text": "Сон, ритуалы восстановления, декомпрессия после задачи и возвращение к службе в пункте постоянной дислокации и к семейной жизни."
           },
           {
+            "slug": "peer-support-and-early-intervention",
             "title": "Взаимная поддержка и раннее вмешательство",
             "text": "Распознавание тревожных признаков, поддерживающий разговор с сослуживцем и использование правильных каналов направления к специалистам."
           }
@@ -173,22 +188,27 @@
         ],
         "modules": [
           {
+            "slug": "leader-identity-and-credibility",
             "title": "Leader identity and credibility",
             "text": "Values, character and competence: how leaders earn trust and why the example they set matters more than what they say."
           },
           {
+            "slug": "building-cohesion-and-trust",
             "title": "Building cohesion and trust",
             "text": "How teams form and perform, what drives morale, and how to integrate new members into a cohesive unit."
           },
           {
+            "slug": "ethical-leadership-and-moral-courage",
             "title": "Ethical leadership and moral courage",
             "text": "Working through realistic dilemmas, understanding moral injury, and shaping a healthy command climate."
           },
           {
+            "slug": "leading-in-crisis",
             "title": "Leading in crisis",
             "text": "Communicating under pressure, managing information overload and keeping the team focused on the mission."
           },
           {
+            "slug": "developing-others",
             "title": "Developing others",
             "text": "Coaching conversations, constructive feedback and running an After Action Review that drives learning."
           }
@@ -221,22 +241,27 @@
         ],
         "modules": [
           {
+            "slug": "leader-identity-and-credibility",
             "title": "ლიდერის იდენტობა და სანდოობა",
             "text": "ღირებულებები, ხასიათი და კომპეტენცია: როგორ იმსახურებს ლიდერი ნდობას და რატომ ნიშნავს მისი მაგალითი უფრო მეტს, ვიდრე სიტყვები."
           },
           {
+            "slug": "building-cohesion-and-trust",
             "title": "შეკრულობისა და ნდობის მშენებლობა",
             "text": "როგორ ყალიბდება და მუშაობს გუნდი, რა განსაზღვრავს მორალს და როგორ ჩავრთოთ ახალი წევრები შეკრულ ქვედანაყოფში."
           },
           {
+            "slug": "ethical-leadership-and-moral-courage",
             "title": "ეთიკური ლიდერობა და მორალური სიმამაცე",
             "text": "რეალისტური დილემების განხილვა, მორალური ტრავმის გაგება და ჯანსაღი სამეთაურო კლიმატის ჩამოყალიბება."
           },
           {
+            "slug": "leading-in-crisis",
             "title": "ლიდერობა კრიზისში",
             "text": "კომუნიკაცია ზეწოლის ქვეშ, ინფორმაციული გადატვირთვის მართვა და გუნდის ფოკუსის შენარჩუნება ამოცანაზე."
           },
           {
+            "slug": "developing-others",
             "title": "სხვების განვითარება",
             "text": "ქოუჩინგის საუბრები, კონსტრუქციული უკუკავშირი და შემდგომი ანალიზის (AAR) ჩატარება, რომელიც სწავლას უწყობს ხელს."
           }
@@ -269,22 +294,27 @@
         ],
         "modules": [
           {
+            "slug": "leader-identity-and-credibility",
             "title": "Идентичность и авторитет командира",
             "text": "Ценности, характер и компетентность: как командир завоёвывает доверие и почему его пример значит больше, чем слова."
           },
           {
+            "slug": "building-cohesion-and-trust",
             "title": "Сплочённость и доверие",
             "text": "Как формируется и работает команда, что определяет боевой дух и как включить новых военнослужащих в сплочённое подразделение."
           },
           {
+            "slug": "ethical-leadership-and-moral-courage",
             "title": "Этичное лидерство и моральное мужество",
             "text": "Разбор реалистичных дилемм, понимание моральной травмы и формирование здорового климата в подразделении."
           },
           {
+            "slug": "leading-in-crisis",
             "title": "Лидерство в кризисе",
             "text": "Коммуникация под давлением, управление информационной перегрузкой и удержание фокуса команды на задаче."
           },
           {
+            "slug": "developing-others",
             "title": "Развитие подчинённых",
             "text": "Коучинговые беседы, конструктивная обратная связь и проведение разбора действий (AAR), который ведёт к обучению."
           }
@@ -326,22 +356,27 @@
         ],
         "modules": [
           {
+            "slug": "philosophy-and-doctrine",
             "title": "Philosophy and doctrine",
             "text": "The origins of Mission Command, its principles in modern allied doctrine, and when centralised or decentralised control fits the situation."
           },
           {
+            "slug": "commanders-intent",
             "title": "Commander's intent",
             "text": "Purpose, key tasks and end state: writing intent that subordinates can act on, and testing it against changing situations."
           },
           {
+            "slug": "mission-orders-and-shared-understanding",
             "title": "Mission orders and shared understanding",
             "text": "Briefing techniques, back-briefs and rehearsals that make sure everyone sees the same problem and the same goal."
           },
           {
+            "slug": "disciplined-initiative-and-risk",
             "title": "Disciplined initiative and risk",
             "text": "Decision authority, acceptable risk, and acting with confidence when the plan no longer fits the situation."
           },
           {
+            "slug": "command-team-exercise",
             "title": "Command team exercise",
             "text": "A scenario-based command and staff exercise that brings all principles together, closed by a structured After Action Review."
           }
@@ -374,22 +409,27 @@
         ],
         "modules": [
           {
+            "slug": "philosophy-and-doctrine",
             "title": "ფილოსოფია და დოქტრინა",
             "text": "ამოცანით მართვის წარმოშობა, მისი პრინციპები თანამედროვე მოკავშირეთა დოქტრინაში და როდის შეესაბამება ვითარებას ცენტრალიზებული ან დეცენტრალიზებული მართვა."
           },
           {
+            "slug": "commanders-intent",
             "title": "მეთაურის განზრახვა",
             "text": "მიზანი, საკვანძო ამოცანები და საბოლოო მდგომარეობა: განზრახვის ისე ჩამოყალიბება, რომ ქვემდგომებმა მის მიხედვით იმოქმედონ, და მისი შემოწმება ცვალებად ვითარებაში."
           },
           {
+            "slug": "mission-orders-and-shared-understanding",
             "title": "ამოცანაზე ორიენტირებული ბრძანებები და საერთო გაგება",
             "text": "ბრიფინგის ტექნიკები, უკუ-ბრიფინგები და რეპეტიციები, რომლებიც უზრუნველყოფს, რომ ყველა ერთსა და იმავე პრობლემასა და მიზანს ხედავდეს."
           },
           {
+            "slug": "disciplined-initiative-and-risk",
             "title": "დისციპლინირებული ინიციატივა და რისკი",
             "text": "გადაწყვეტილების უფლებამოსილება, მისაღები რისკი და თავდაჯერებული მოქმედება, როცა გეგმა ვითარებას აღარ შეესაბამება."
           },
           {
+            "slug": "command-team-exercise",
             "title": "სამეთაურო გუნდის წვრთნა",
             "text": "სცენარზე დაფუძნებული სამეთაურო-საშტაბო წვრთნა, რომელიც ყველა პრინციპს აერთიანებს და სტრუქტურირებული შემდგომი ანალიზით (AAR) სრულდება."
           }
@@ -422,22 +462,27 @@
         ],
         "modules": [
           {
+            "slug": "philosophy-and-doctrine",
             "title": "Философия и доктрина",
             "text": "Происхождение управления по задачам, его принципы в современной союзнической доктрине и случаи, когда обстановке соответствует централизованное или децентрализованное управление."
           },
           {
+            "slug": "commanders-intent",
             "title": "Замысел командира",
             "text": "Цель, ключевые задачи и конечное состояние: как сформулировать замысел, по которому подчинённые смогут действовать, и как проверить его в меняющейся обстановке."
           },
           {
+            "slug": "mission-orders-and-shared-understanding",
             "title": "Приказы, основанные на задаче, и общее понимание",
             "text": "Техники брифинга, обратные доклады и репетиции, которые гарантируют, что все видят одну и ту же проблему и одну и ту же цель."
           },
           {
+            "slug": "disciplined-initiative-and-risk",
             "title": "Дисциплинированная инициатива и риск",
             "text": "Полномочия на принятие решений, допустимый риск и уверенные действия, когда план больше не соответствует обстановке."
           },
           {
+            "slug": "command-team-exercise",
             "title": "Учение командной группы",
             "text": "Сценарное командно-штабное учение, объединяющее все принципы и завершающееся структурированным разбором действий (AAR)."
           }

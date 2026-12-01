@@ -102,7 +102,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
               <ProgramIcon name={program.icon} className="size-7" />
             </span>
             <span className="font-mono text-sm text-brass">
-              {t.programs.eyebrow} {program.code}
+              {t.programPage.breadcrumb} {program.code}
             </span>
           </div>
           <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl lg:text-6xl">
@@ -120,15 +120,15 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
               {t.nav.cta}
               <ArrowRight data-icon="inline-end" />
             </Link>
-            <a
-              href="#modules"
+            <Link
+              href={`${path}/modules/${program.modules[0]?.slug ?? ""}`}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "h-11 rounded-md px-5 text-base",
               )}
             >
               {t.programPage.modules}
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
       </section>
 
       {/* Modules */}
-      <section id="modules" className="scroll-mt-20 border-y border-border bg-ink py-20">
+      <section className="border-y border-border bg-ink py-20">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-heading text-3xl font-semibold sm:text-4xl">
             {t.programPage.modules}
@@ -191,9 +191,9 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
           <ol className="mt-10 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-2">
             {program.modules.map((module, i) => (
               <li
-                key={module.title}
+                key={module.slug}
                 className={cn(
-                  "bg-background/95 p-7",
+                  "group relative bg-background/95 p-7 transition-colors focus-within:bg-card hover:bg-card",
                   i === program.modules.length - 1 &&
                     program.modules.length % 2 === 1 &&
                     "md:col-span-2",
@@ -202,8 +202,22 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
                 <span className="font-mono text-xs text-brass">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 font-heading text-xl font-semibold">{module.title}</h3>
+                <h3 className="mt-3 font-heading text-xl font-semibold">
+                  <Link
+                    href={`${path}/modules/${module.slug}`}
+                    className="outline-none group-hover:text-brass after:absolute after:inset-0 after:content-['']"
+                  >
+                    {module.title}
+                  </Link>
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{module.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brass">
+                  {t.principlesPage.readMore}
+                  <ArrowRight
+                    className="size-3.5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
               </li>
             ))}
           </ol>

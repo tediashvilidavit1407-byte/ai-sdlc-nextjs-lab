@@ -4,6 +4,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Georgian, Oswald } from "next/f
 import { hasLocale, locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { getPage } from "@/lib/pages/queries";
 import { SITE_URL } from "@/lib/seo";
 import { getDictionary } from "./dictionaries";
 import "../globals.css";
@@ -39,12 +40,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const dict = await getDictionary(lang);
+  const [dict, home] = await Promise.all([getDictionary(lang), getPage(lang, "home")]);
   // Defaults only; every page sets its own title, description, canonical and hreflang.
   return {
     metadataBase: new URL(SITE_URL),
-    title: dict.meta.title,
-    description: dict.meta.description,
+    title: home.seoTitle,
+    description: home.seoDescription,
     applicationName: dict.brand.name,
   };
 }

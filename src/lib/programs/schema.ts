@@ -22,11 +22,19 @@ export const programCardSchema = z.object({
   shortInfo: z.string(),
 });
 
+/** A module of a program; `slug` is unique within its program (URL: /programs/[slug]/modules/[module]). */
+export const moduleSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  title: z.string().min(1),
+  text: z.string(),
+});
+export type ProgramModule = z.infer<typeof moduleSchema>;
+
 /** Everything the detail page needs: card fields + long info. */
 export const programSchema = programCardSchema.extend({
   longInfo: z.string(),
   outcomes: z.array(z.string()),
-  modules: z.array(z.object({ title: z.string(), text: z.string() })),
+  modules: z.array(moduleSchema),
   format: z.object({
     duration: z.string(),
     group_size: z.string(),
@@ -79,7 +87,12 @@ export function toProgram(row: Row): Program | null {
     ...base(row, t),
     longInfo: t.long_info ?? t.overview,
     outcomes: t.outcomes,
-    modules: t.modules,
+    modules: Array.isArray(t.modules)
+      ? t.modules.map((m: Record<string, unknown>, i: number) => ({
+          slug: `module-${i + 1}`,
+          ...m,
+        }))
+      : t.modules,
     format: t.format,
     audience: t.audience,
     seoTitle: t.seo_title,
