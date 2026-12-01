@@ -13,8 +13,27 @@ export function localizedPath(pathname: string, locale: Locale): string {
   return parts.join("/").replace(/\/$/, "") || `/${locale}`;
 }
 
-export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
-  const pathname = usePathname() ?? `/${current}`;
+export function LanguageSwitcher(props: { current: Locale; label: string; static?: boolean }) {
+  return props.static ? (
+    <Switcher {...props} pathname={`/${props.current}`} />
+  ) : (
+    <LiveSwitcher {...props} />
+  );
+}
+
+function LiveSwitcher(props: { current: Locale; label: string }) {
+  return <Switcher {...props} pathname={usePathname() ?? `/${props.current}`} />;
+}
+
+function Switcher({
+  current,
+  label,
+  pathname,
+}: {
+  current: Locale;
+  label: string;
+  pathname: string;
+}) {
   return (
     <nav
       aria-label={label}

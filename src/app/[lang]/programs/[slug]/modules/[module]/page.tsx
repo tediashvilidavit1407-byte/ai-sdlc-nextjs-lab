@@ -23,9 +23,16 @@ const RELATED_PRINCIPLES: Record<string, string[]> = {
 };
 
 /** Called once per program (the parent [slug] segment supplies `slug`). */
-export async function generateStaticParams({ params }: { params: { slug: string } }) {
+export async function generateStaticParams({
+  params,
+}: {
+  params: { slug?: string } | Promise<{ slug?: string }>;
+}) {
+  const { slug } = await params;
   const all = await getModuleParams();
-  return all.filter((p) => p.slug === params.slug).map((p) => ({ module: p.module }));
+  const own = all.filter((p) => p.slug === slug).map((p) => ({ module: p.module }));
+  // Cache Components requires at least one result; unknown parents fall back to notFound().
+  return own.length > 0 ? own : [{ module: "__none__" }];
 }
 
 export async function generateMetadata({

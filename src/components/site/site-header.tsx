@@ -70,7 +70,10 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageSwitcher current={lang} label={t.nav.language} />
+          {/* usePathname() is URL data: keep it behind Suspense so shells stay static. */}
+          <Suspense fallback={<LanguageSwitcher current={lang} label={t.nav.language} static />}>
+            <LanguageSwitcher current={lang} label={t.nav.language} />
+          </Suspense>
           <Suspense fallback={<GuestButtons lang={lang} t={t} />}>
             <HeaderAuth lang={lang} t={t} />
           </Suspense>
