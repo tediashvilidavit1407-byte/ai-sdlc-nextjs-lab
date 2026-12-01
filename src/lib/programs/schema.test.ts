@@ -44,6 +44,17 @@ describe("program schema (short_info / long_info model)", () => {
     }
   });
 
+  it("still reads rows with the old column names (before the rename migration)", () => {
+    const { short_info, long_info, ...rest } = seed[2].translations.en;
+    const legacy = {
+      ...seed[2],
+      program_translations: [{ ...rest, summary: short_info, overview: long_info }],
+    };
+    const program = toProgram(legacy);
+    expect(program?.shortInfo).toBe(short_info);
+    expect(program?.longInfo).toBe(long_info);
+  });
+
   it("returns null when the translation is missing", () => {
     expect(toProgram({ ...row("mission-command", "en"), program_translations: [] })).toBeNull();
   });

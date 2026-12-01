@@ -58,7 +58,8 @@ function base(row: Row, t: Record<string, unknown>) {
     sortOrder: row.sort_order,
     title: t.title,
     lead: t.lead,
-    shortInfo: t.short_info,
+    // `?? t.summary` keeps pages working until the rename migration has run.
+    shortInfo: t.short_info ?? t.summary,
   };
 }
 
@@ -76,7 +77,7 @@ export function toProgram(row: Row): Program | null {
   if (!t) return null;
   const parsed = programSchema.safeParse({
     ...base(row, t),
-    longInfo: t.long_info,
+    longInfo: t.long_info ?? t.overview,
     outcomes: t.outcomes,
     modules: t.modules,
     format: t.format,
