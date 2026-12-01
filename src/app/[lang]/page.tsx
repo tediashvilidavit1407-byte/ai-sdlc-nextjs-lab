@@ -14,7 +14,7 @@ import { PrinciplesGrid } from "@/components/sections/principles-grid";
 import { JsonLd } from "@/components/site/json-ld";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getPrinciples } from "@/lib/principles/queries";
-import { getPrograms } from "@/lib/programs/queries";
+import { getProgramCards } from "@/lib/programs/queries";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "./dictionaries";
 
@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const [t, programs, principles] = await Promise.all([
     getDictionary(lang),
-    getPrograms(lang),
+    getProgramCards(lang),
     getPrinciples(lang),
   ]);
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import seed from "../../../supabase/seed/programs.json";
-import { toProgram } from "./schema";
+import { toProgram, toProgramCard } from "./schema";
 
 function row(slug: string, locale: string) {
   const p = seed.find((s) => s.slug === slug)!;
@@ -8,15 +8,32 @@ function row(slug: string, locale: string) {
   return { ...p, program_translations: [t as Record<string, unknown>] };
 }
 
-describe("program schema", () => {
-  it("maps every seeded program and locale to a valid Program", () => {
+describe("program schema (short_info / long_info model)", () => {
+  it("maps every seeded program and locale to a valid card and detail", () => {
     for (const p of seed) {
       for (const locale of ["ka", "en", "ru"]) {
-        const program = toProgram(row(p.slug, locale));
-        expect(program, `${p.slug}/${locale}`).not.toBeNull();
-        expect(program!.modules.length).toBeGreaterThan(0);
+        const card = toProgramCard(row(p.slug, locale));
+        const detail = toProgram(row(p.slug, locale));
+        expect(card, `${p.slug}/${locale} card`).not.toBeNull();
+        expect(detail, `${p.slug}/${locale} detail`).not.toBeNull();
+        expect(card!.shortInfo.length).toBeGreaterThan(0);
+        expect(detail!.longInfo.length).toBeGreaterThan(card!.shortInfo.length);
       }
     }
+  });
+
+  it("builds a card from the short columns only (what the list query selects)", () => {
+    const t = seed[0].translations.en;
+    const card = toProgramCard({
+      id: "1",
+      slug: seed[0].slug,
+      code: seed[0].code,
+      icon: seed[0].icon,
+      sort_order: seed[0].sort_order,
+      program_translations: [{ title: t.title, lead: t.lead, short_info: t.short_info }],
+    });
+    expect(card).toMatchObject({ id: "1", slug: "military-psychology", shortInfo: t.short_info });
+    expect(card).not.toHaveProperty("longInfo");
   });
 
   it("has unique slugs and the same number of modules in every language", () => {

@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
-import { getPrograms } from "@/lib/programs/queries";
+import { getProgramCards } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getDictionary } from "../dictionaries";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, programs] = await Promise.all([getDictionary(lang), getPrograms(lang)]);
+  const [t, programs] = await Promise.all([getDictionary(lang), getProgramCards(lang)]);
   const crumbs = [{ label: t.nav.home, href: `/${lang}` }, { label: t.nav.contact }];
 
   return (

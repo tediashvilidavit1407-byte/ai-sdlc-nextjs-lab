@@ -3,71 +3,75 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/config";
 import { publicClient } from "@/lib/supabase/public";
 import seed from "../../../supabase/seed/programs.json";
-import { toProgram, type Program } from "./schema";
+import { toProgram, toProgramCard, type Program, type ProgramCard } from "./schema";
 
 export const PROGRAMS_TAG = "programs";
 
-const SELECT = "slug, code, icon, sort_order, program_translations!inner(*)";
+/** Cards ask only for the short information (no long texts are transferred). */
+const CARD_SELECT =
+  "id, slug, code, icon, sort_order, program_translations!inner(title, lead, short_info)";
+/** The detail page asks for everything, including the long information. */
+const DETAIL_SELECT = "id, slug, code, icon, sort_order, program_translations!inner(*)";
 
 /**
  * Fallback when the database is unreachable or not migrated yet: the same content
  * that `scripts/seed-content.mjs` loads, so the site keeps working.
  */
-function seedPrograms(locale: Locale): Program[] {
+function seedRows(locale: Locale) {
   return seed
     .filter((p) => p.published)
-    .map((p) =>
-      toProgram({
-        ...p,
-        program_translations: [p.translations[locale] as Record<string, unknown>],
-      }),
-    )
-    .filter((p): p is Program => p !== null)
-    .sort((a, b) => a.sortOrder - b.sortOrder);
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((p) => ({
+      ...p,
+      program_translations: [p.translations[locale] as Record<string, unknown>],
+    }));
 }
 
 function warnFallback(reason: string) {
   console.warn(`[programs] Supabase unavailable (${reason}); serving bundled seed content.`);
 }
 
-/** All published programs for a locale, ordered for display. */
-export async function getPrograms(locale: Locale): Promise<Program[]> {
+/** Program cards (short info) for a locale, ordered for display. */
+export async function getProgramCards(locale: Locale): Promise<ProgramCard[]> {
   "use cache";
   cacheTag(PROGRAMS_TAG);
   cacheLife("hours");
 
   const { data, error } = await publicClient()
     .from("programs")
-    .select(SELECT)
+    .select(CARD_SELECT)
     .eq("program_translations.locale", locale)
     .order("sort_order");
   if (error || !data?.length) {
     warnFallback(error?.message ?? "no rows");
-    return seedPrograms(locale);
+    return seedRows(locale)
+      .map(toProgramCard)
+      .filter((p): p is ProgramCard => p !== null);
   }
-  return data.map(toProgram).filter((p): p is Program => p !== null);
+  return data.map(toProgramCard).filter((p): p is ProgramCard => p !== null);
 }
 
-/** One published program by slug, or null when it does not exist. */
-export async function getProgram(locale: Locale, slug: string): Promise<Program | null> {
+/** One program with its long info, looked up by its unique slug; null if it does not exist. */
+export async function getProgramBySlug(locale: Locale, slug: string): Promise<Program | null> {
   "use cache";
   cacheTag(PROGRAMS_TAG, `${PROGRAMS_TAG}:${slug}`);
   cacheLife("hours");
 
   const { data, error } = await publicClient()
     .from("programs")
-    .select(SELECT)
+    .select(DETAIL_SELECT)
     .eq("slug", slug)
     .eq("program_translations.locale", locale)
     .maybeSingle();
   if (error) {
     warnFallback(error.message);
-    return seedPrograms(locale).find((p) => p.slug === slug) ?? null;
+    const row = seedRows(locale).find((p) => p.slug === slug);
+    return row ? toProgram(row) : null;
   }
   return data ? toProgram(data) : null;
 }
 
-/** Slugs of all published programs (for generateStaticParams). */
+/** Slugs of all published programs (for generateStaticParams and the sitemap). */
 export async function getProgramSlugs(): Promise<string[]> {
   "use cache";
   cacheTag(PROGRAMS_TAG);
@@ -76,7 +80,7 @@ export async function getProgramSlugs(): Promise<string[]> {
   const { data, error } = await publicClient().from("programs").select("slug").order("sort_order");
   if (error || !data?.length) {
     warnFallback(error?.message ?? "no rows");
-    return seedPrograms("en").map((p) => p.slug);
+    return seedRows("en").map((p) => p.slug);
   }
   return data.map((row) => row.slug);
 }

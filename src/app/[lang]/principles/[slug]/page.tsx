@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
 import { getPrinciple, getPrinciples, getPrincipleSlugs } from "@/lib/principles/queries";
-import { getProgram } from "@/lib/programs/queries";
+import { getProgramBySlug } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "../../dictionaries";
 
@@ -44,7 +44,7 @@ export default async function PrinciplePage({ params }: PageProps<"/[lang]/princ
     getDictionary(lang),
     getPrinciple(lang, slug),
     getPrinciples(lang),
-    getProgram(lang, RELATED_PROGRAM),
+    getProgramBySlug(lang, RELATED_PROGRAM),
   ]);
   if (!principle) notFound();
 

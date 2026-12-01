@@ -9,8 +9,8 @@
       "en": {
         "title": "Military Psychology",
         "lead": "Psychological readiness and operational resilience",
-        "summary": "Practical tools for performing under pressure, managing combat and operational stress, and recovering effectively after demanding missions.",
-        "overview": "Operational environments place sustained demands on attention, judgement and emotional control. This program gives service members and leaders a shared, evidence-based language for stress and performance, and practical techniques they can apply before, during and after a mission. The focus is on prevention and readiness: recognising stress early, keeping performance under pressure, and recovering so that the unit stays effective over time.",
+        "short_info": "Practical tools for performing under pressure, managing combat and operational stress, and recovering effectively after demanding missions.",
+        "long_info": "Operational environments place sustained demands on attention, judgement and emotional control. This program gives service members and leaders a shared, evidence-based language for stress and performance, and practical techniques they can apply before, during and after a mission. The focus is on prevention and readiness: recognising stress early, keeping performance under pressure, and recovering so that the unit stays effective over time.",
         "outcomes": [
           "Explain the stress continuum and recognise early signs of stress in themselves and others",
           "Apply arousal-regulation and attention-control techniques under pressure",
@@ -57,8 +57,8 @@
       "ka": {
         "title": "სამხედრო ფსიქოლოგია",
         "lead": "ფსიქოლოგიური მზადყოფნა და ოპერატიული მდგრადობა",
-        "summary": "პრაქტიკული ინსტრუმენტები ზეწოლის ქვეშ ეფექტიანი მოქმედებისთვის, საბრძოლო და ოპერატიული სტრესის მართვისა და რთული მისიების შემდეგ სრულფასოვანი აღდგენისთვის.",
-        "overview": "ოპერატიული გარემო ხანგრძლივ დატვირთვას უქმნის ყურადღებას, განსჯასა და ემოციურ კონტროლს. პროგრამა სამხედრო მოსამსახურეებსა და ლიდერებს აძლევს სტრესისა და შესრულების შესახებ საერთო, მტკიცებულებებზე დაფუძნებულ ენას და პრაქტიკულ ტექნიკებს, რომლებიც მისიამდე, მისიის დროს და მის შემდეგ გამოიყენება. აქცენტი პრევენციასა და მზადყოფნაზეა: სტრესის ადრეული ამოცნობა, ზეწოლის ქვეშ შესრულების შენარჩუნება და აღდგენა, რათა ქვედანაყოფი დროში ეფექტიანი დარჩეს.",
+        "short_info": "პრაქტიკული ინსტრუმენტები ზეწოლის ქვეშ ეფექტიანი მოქმედებისთვის, საბრძოლო და ოპერატიული სტრესის მართვისა და რთული მისიების შემდეგ სრულფასოვანი აღდგენისთვის.",
+        "long_info": "ოპერატიული გარემო ხანგრძლივ დატვირთვას უქმნის ყურადღებას, განსჯასა და ემოციურ კონტროლს. პროგრამა სამხედრო მოსამსახურეებსა და ლიდერებს აძლევს სტრესისა და შესრულების შესახებ საერთო, მტკიცებულებებზე დაფუძნებულ ენას და პრაქტიკულ ტექნიკებს, რომლებიც მისიამდე, მისიის დროს და მის შემდეგ გამოიყენება. აქცენტი პრევენციასა და მზადყოფნაზეა: სტრესის ადრეული ამოცნობა, ზეწოლის ქვეშ შესრულების შენარჩუნება და აღდგენა, რათა ქვედანაყოფი დროში ეფექტიანი დარჩეს.",
         "outcomes": [
           "ხსნის სტრესის კონტინუუმს და ამოიცნობს სტრესის ადრეულ ნიშნებს საკუთარ თავსა და სხვებში",
           "იყენებს აგზნების რეგულაციისა და ყურადღების კონტროლის ტექნიკებს ზეწოლის ქვეშ",
@@ -105,8 +105,8 @@
       "ru": {
         "title": "Военная психология",
         "lead": "Психологическая готовность и оперативная устойчивость",
-        "summary": "Практические инструменты для эффективных действий под давлением, контроля боевого и оперативного стресса и полноценного восстановления после сложных задач.",
-        "overview": "Оперативная обстановка создаёт длительную нагрузку на внимание, суждение и эмоциональный контроль. Программа даёт военнослужащим и командирам общий, научно обоснованный язык для разговора о стрессе и результативности, а также практические техники, применимые до, во время и после выполнения задачи. Акцент сделан на профилактике и готовности: раннее распознавание стресса, сохранение результативности под давлением и восстановление, чтобы подразделение оставалось эффективным на длительной дистанции.",
+        "short_info": "Практические инструменты для эффективных действий под давлением, контроля боевого и оперативного стресса и полноценного восстановления после сложных задач.",
+        "long_info": "Оперативная обстановка создаёт длительную нагрузку на внимание, суждение и эмоциональный контроль. Программа даёт военнослужащим и командирам общий, научно обоснованный язык для разговора о стрессе и результативности, а также практические техники, применимые до, во время и после выполнения задачи. Акцент сделан на профилактике и готовности: раннее распознавание стресса, сохранение результативности под давлением и восстановление, чтобы подразделение оставалось эффективным на длительной дистанции.",
         "outcomes": [
           "Объяснять модель континуума стресса и распознавать ранние признаки стресса у себя и других",
           "Применять техники регуляции возбуждения и контроля внимания под давлением",
@@ -162,8 +162,8 @@
       "en": {
         "title": "Military Leadership",
         "lead": "Leading people in demanding and dangerous conditions",
-        "summary": "Leadership development grounded in military values and behavioural science, focused on the leader's influence on morale, cohesion and unit effectiveness.",
-        "overview": "In the military, leadership is measured by what a team achieves when conditions are hardest. This program develops leaders at every level who build trust, hold standards and keep their people oriented under pressure. It combines military values and the lessons of operational experience with findings from behavioural science, and turns them into concrete leader behaviours that can be practised, observed and given feedback on.",
+        "short_info": "Leadership development grounded in military values and behavioural science, focused on the leader's influence on morale, cohesion and unit effectiveness.",
+        "long_info": "In the military, leadership is measured by what a team achieves when conditions are hardest. This program develops leaders at every level who build trust, hold standards and keep their people oriented under pressure. It combines military values and the lessons of operational experience with findings from behavioural science, and turns them into concrete leader behaviours that can be practised, observed and given feedback on.",
         "outcomes": [
           "Lead by example and build credibility with subordinates, peers and superiors",
           "Strengthen unit cohesion, morale and mutual trust deliberately",
@@ -210,8 +210,8 @@
       "ka": {
         "title": "სამხედრო ლიდერობა",
         "lead": "ადამიანების ხელმძღვანელობა რთულ და საშიშ პირობებში",
-        "summary": "ლიდერობის განვითარება, რომელიც ეფუძნება სამხედრო ღირებულებებსა და ქცევით მეცნიერებებს და ფოკუსირებულია ლიდერის გავლენაზე მორალზე, შეკრულობასა და ქვედანაყოფის ეფექტიანობაზე.",
-        "overview": "სამხედრო საქმეში ლიდერობა იმით იზომება, რას აღწევს გუნდი ყველაზე რთულ პირობებში. პროგრამა ყველა დონეზე ავითარებს ლიდერებს, რომლებიც ნდობას აშენებენ, სტანდარტებს ინარჩუნებენ და ზეწოლის ქვეშაც ორიენტირებულს ტოვებენ თავიანთ ხალხს. ის აერთიანებს სამხედრო ღირებულებებს, ოპერატიული გამოცდილების გაკვეთილებსა და ქცევითი მეცნიერებების მიგნებებს და მათ კონკრეტულ ლიდერულ ქცევებად აქცევს, რომელთა ვარჯიში, დაკვირვება და შეფასება შესაძლებელია.",
+        "short_info": "ლიდერობის განვითარება, რომელიც ეფუძნება სამხედრო ღირებულებებსა და ქცევით მეცნიერებებს და ფოკუსირებულია ლიდერის გავლენაზე მორალზე, შეკრულობასა და ქვედანაყოფის ეფექტიანობაზე.",
+        "long_info": "სამხედრო საქმეში ლიდერობა იმით იზომება, რას აღწევს გუნდი ყველაზე რთულ პირობებში. პროგრამა ყველა დონეზე ავითარებს ლიდერებს, რომლებიც ნდობას აშენებენ, სტანდარტებს ინარჩუნებენ და ზეწოლის ქვეშაც ორიენტირებულს ტოვებენ თავიანთ ხალხს. ის აერთიანებს სამხედრო ღირებულებებს, ოპერატიული გამოცდილების გაკვეთილებსა და ქცევითი მეცნიერებების მიგნებებს და მათ კონკრეტულ ლიდერულ ქცევებად აქცევს, რომელთა ვარჯიში, დაკვირვება და შეფასება შესაძლებელია.",
         "outcomes": [
           "ხელმძღვანელობს პირადი მაგალითით და იმსახურებს ქვემდგომების, თანატოლებისა და ზემდგომების ნდობას",
           "მიზანმიმართულად აძლიერებს ქვედანაყოფის შეკრულობას, მორალსა და ურთიერთნდობას",
@@ -258,8 +258,8 @@
       "ru": {
         "title": "Военное лидерство",
         "lead": "Руководство людьми в сложных и опасных условиях",
-        "summary": "Развитие лидерства на основе воинских ценностей и поведенческих наук с фокусом на влияние командира на боевой дух, сплочённость и эффективность подразделения.",
-        "overview": "В военном деле лидерство измеряется тем, чего добивается команда в самых тяжёлых условиях. Программа развивает командиров всех уровней, которые выстраивают доверие, поддерживают стандарты и сохраняют ориентацию своих людей под давлением. Она объединяет воинские ценности, уроки оперативного опыта и данные поведенческих наук и превращает их в конкретные модели поведения командира, которые можно отрабатывать, наблюдать и оценивать.",
+        "short_info": "Развитие лидерства на основе воинских ценностей и поведенческих наук с фокусом на влияние командира на боевой дух, сплочённость и эффективность подразделения.",
+        "long_info": "В военном деле лидерство измеряется тем, чего добивается команда в самых тяжёлых условиях. Программа развивает командиров всех уровней, которые выстраивают доверие, поддерживают стандарты и сохраняют ориентацию своих людей под давлением. Она объединяет воинские ценности, уроки оперативного опыта и данные поведенческих наук и превращает их в конкретные модели поведения командира, которые можно отрабатывать, наблюдать и оценивать.",
         "outcomes": [
           "Руководить личным примером и завоёвывать доверие подчинённых, коллег и начальников",
           "Целенаправленно укреплять сплочённость, боевой дух и взаимное доверие в подразделении",
@@ -315,8 +315,8 @@
       "en": {
         "title": "Mission Command",
         "lead": "Decentralised execution built on intent and trust",
-        "summary": "The philosophy and practice of command that empowers subordinates to act decisively within the commander's intent when the situation changes.",
-        "overview": "No plan survives contact unchanged. Mission Command is the approach that lets units keep the initiative when it does not: commanders explain what must be achieved and why, and trusted subordinates decide how, adapting as the situation develops. This program moves Mission Command from doctrine to daily practice. Participants learn to write and test commander's intent, issue mission orders, build shared understanding, and develop disciplined initiative across the command team.",
+        "short_info": "The philosophy and practice of command that empowers subordinates to act decisively within the commander's intent when the situation changes.",
+        "long_info": "No plan survives contact unchanged. Mission Command is the approach that lets units keep the initiative when it does not: commanders explain what must be achieved and why, and trusted subordinates decide how, adapting as the situation develops. This program moves Mission Command from doctrine to daily practice. Participants learn to write and test commander's intent, issue mission orders, build shared understanding, and develop disciplined initiative across the command team.",
         "outcomes": [
           "Explain the philosophy and the seven principles of Mission Command",
           "Formulate a clear commander's intent with purpose, key tasks and end state",
@@ -363,8 +363,8 @@
       "ka": {
         "title": "ამოცანით მართვა",
         "lead": "დეცენტრალიზებული შესრულება განზრახვისა და ნდობის საფუძველზე",
-        "summary": "მართვის ფილოსოფია და პრაქტიკა, რომელიც ქვემდგომებს შესაძლებლობას აძლევს, ვითარების ცვლილებისას გადამწყვეტად იმოქმედონ მეთაურის განზრახვის ფარგლებში.",
-        "overview": "არცერთი გეგმა არ რჩება უცვლელი მოწინააღმდეგესთან შეხვედრის შემდეგ. ამოცანით მართვა (Mission Command) არის მიდგომა, რომელიც ასეთ დროს ქვედანაყოფებს ინიციატივის შენარჩუნების საშუალებას აძლევს: მეთაური განმარტავს, რა უნდა მიიღწეს და რატომ, ხოლო სანდო ქვემდგომები წყვეტენ, როგორ, და ვითარების განვითარებას ერგებიან. პროგრამა ამოცანით მართვას დოქტრინიდან ყოველდღიურ პრაქტიკაში გადაიტანს. მონაწილეები სწავლობენ მეთაურის განზრახვის ჩამოყალიბებასა და შემოწმებას, ამოცანაზე ორიენტირებული ბრძანებების გაცემას, საერთო გაგების შექმნას და დისციპლინირებული ინიციატივის განვითარებას მთელ სამეთაურო გუნდში.",
+        "short_info": "მართვის ფილოსოფია და პრაქტიკა, რომელიც ქვემდგომებს შესაძლებლობას აძლევს, ვითარების ცვლილებისას გადამწყვეტად იმოქმედონ მეთაურის განზრახვის ფარგლებში.",
+        "long_info": "არცერთი გეგმა არ რჩება უცვლელი მოწინააღმდეგესთან შეხვედრის შემდეგ. ამოცანით მართვა (Mission Command) არის მიდგომა, რომელიც ასეთ დროს ქვედანაყოფებს ინიციატივის შენარჩუნების საშუალებას აძლევს: მეთაური განმარტავს, რა უნდა მიიღწეს და რატომ, ხოლო სანდო ქვემდგომები წყვეტენ, როგორ, და ვითარების განვითარებას ერგებიან. პროგრამა ამოცანით მართვას დოქტრინიდან ყოველდღიურ პრაქტიკაში გადაიტანს. მონაწილეები სწავლობენ მეთაურის განზრახვის ჩამოყალიბებასა და შემოწმებას, ამოცანაზე ორიენტირებული ბრძანებების გაცემას, საერთო გაგების შექმნას და დისციპლინირებული ინიციატივის განვითარებას მთელ სამეთაურო გუნდში.",
         "outcomes": [
           "ხსნის ამოცანით მართვის ფილოსოფიასა და შვიდ პრინციპს",
           "აყალიბებს მეთაურის მკაფიო განზრახვას: მიზანი, საკვანძო ამოცანები და საბოლოო მდგომარეობა",
@@ -411,8 +411,8 @@
       "ru": {
         "title": "Управление по задачам",
         "lead": "Децентрализованное исполнение на основе замысла и доверия",
-        "summary": "Философия и практика управления, которая позволяет подчинённым действовать решительно в рамках замысла командира при изменении обстановки.",
-        "overview": "Ни один план не остаётся неизменным после соприкосновения с противником. Управление по задачам (Mission Command) — это подход, который позволяет подразделениям сохранять инициативу именно в такие моменты: командир объясняет, чего нужно достичь и зачем, а подчинённые, которым он доверяет, решают, как, и адаптируются к развитию обстановки. Программа переводит управление по задачам из доктрины в повседневную практику. Участники учатся формулировать и проверять замысел командира, отдавать приказы, основанные на задаче, формировать общее понимание и развивать дисциплинированную инициативу во всей командной группе.",
+        "short_info": "Философия и практика управления, которая позволяет подчинённым действовать решительно в рамках замысла командира при изменении обстановки.",
+        "long_info": "Ни один план не остаётся неизменным после соприкосновения с противником. Управление по задачам (Mission Command) — это подход, который позволяет подразделениям сохранять инициативу именно в такие моменты: командир объясняет, чего нужно достичь и зачем, а подчинённые, которым он доверяет, решают, как, и адаптируются к развитию обстановки. Программа переводит управление по задачам из доктрины в повседневную практику. Участники учатся формулировать и проверять замысел командира, отдавать приказы, основанные на задаче, формировать общее понимание и развивать дисциплинированную инициативу во всей командной группе.",
         "outcomes": [
           "Объяснять философию и семь принципов управления по задачам",
           "Формулировать чёткий замысел командира: цель, ключевые задачи и конечное состояние",

@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Breadcrumbs } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
-import { getProgram, getProgramSlugs, getPrograms } from "@/lib/programs/queries";
+import { getProgramBySlug, getProgramCards, getProgramSlugs } from "@/lib/programs/queries";
 import { getDictionary } from "../../dictionaries";
 
 /** Pre-render every published program for each locale (the [lang] layout supplies `lang`). */
@@ -25,7 +25,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/programs/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const program = await getProgram(lang, slug);
+  const program = await getProgramBySlug(lang, slug);
   if (!program) return {};
   return pageMetadata({
     lang,
@@ -42,8 +42,8 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
 
   const [t, program, all] = await Promise.all([
     getDictionary(lang),
-    getProgram(lang, slug),
-    getPrograms(lang),
+    getProgramBySlug(lang, slug),
+    getProgramCards(lang),
   ]);
   if (!program) notFound();
 
@@ -110,7 +110,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
           </h1>
           <p className="mt-4 text-xl font-medium text-brass">{program.lead}</p>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            {program.summary}
+            {program.shortInfo}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
@@ -138,7 +138,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.5fr_1fr]">
           <div>
             <h2 className="caps font-mono text-xs text-brass">{t.programPage.overview}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-pretty">{program.overview}</p>
+            <p className="mt-5 text-lg leading-relaxed text-pretty">{program.longInfo}</p>
 
             <h2 className="caps mt-14 font-mono text-xs text-brass">{t.programPage.outcomes}</h2>
             <p className="mt-5 text-muted-foreground">{t.programPage.outcomesLead}</p>
@@ -239,13 +239,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
             <h2 className="font-heading text-2xl font-semibold">{t.programPage.otherPrograms}</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {others.map((p) => (
-                <ProgramCard
-                  key={p.slug}
-                  lang={lang}
-                  program={p}
-                  cta={t.programPage.viewProgram}
-                  showPoints={false}
-                />
+                <ProgramCard key={p.slug} lang={lang} program={p} cta={t.programPage.viewProgram} />
               ))}
             </div>
           </div>

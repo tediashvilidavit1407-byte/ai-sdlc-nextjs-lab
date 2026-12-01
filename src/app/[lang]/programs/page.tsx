@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/landing/section-heading";
 import { TopoBackground } from "@/components/landing/topo-background";
 import { hasLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
-import { getPrograms } from "@/lib/programs/queries";
+import { getProgramCards } from "@/lib/programs/queries";
 import { getDictionary } from "../dictionaries";
 
 export async function generateMetadata({
@@ -25,7 +25,7 @@ export async function generateMetadata({
 export default async function ProgramsPage({ params }: PageProps<"/[lang]/programs">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, programs] = await Promise.all([getDictionary(lang), getPrograms(lang)]);
+  const [t, programs] = await Promise.all([getDictionary(lang), getProgramCards(lang)]);
 
   return (
     <main id="main" className="flex-1">

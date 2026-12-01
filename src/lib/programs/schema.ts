@@ -1,17 +1,30 @@
 import { z } from "zod";
 
 export const programIconNames = ["brain", "shield", "compass"] as const;
+export type ProgramIcon = (typeof programIconNames)[number];
 
-/** One row of `programs` joined with its translation for one locale. */
-export const programSchema = z.object({
+/**
+ * Data model (see specs/003-programs-short-long-info):
+ * - `programs`: one row per program; unique `id` and unique `slug`.
+ * - `program_translations`: one row per program and language with
+ *   `short_info` (card) and `long_info` (detail page) columns.
+ */
+
+/** What a program card needs: identity + short info only. */
+export const programCardSchema = z.object({
+  id: z.string(),
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   code: z.string(),
   icon: z.enum(programIconNames).catch("compass"),
   sortOrder: z.number().int(),
   title: z.string().min(1),
   lead: z.string(),
-  summary: z.string(),
-  overview: z.string(),
+  shortInfo: z.string(),
+});
+
+/** Everything the detail page needs: card fields + long info. */
+export const programSchema = programCardSchema.extend({
+  longInfo: z.string(),
   outcomes: z.array(z.string()),
   modules: z.array(z.object({ title: z.string(), text: z.string() })),
   format: z.object({
@@ -24,28 +37,46 @@ export const programSchema = z.object({
   seoDescription: z.string(),
 });
 
+export type ProgramCard = z.infer<typeof programCardSchema>;
 export type Program = z.infer<typeof programSchema>;
-export type ProgramIcon = (typeof programIconNames)[number];
 
-/** Maps a Supabase row (programs + one program_translations row) to a validated Program. */
-export function toProgram(row: {
+type Row = {
+  id?: string;
   slug: string;
   code: string;
   icon: string;
   sort_order: number;
   program_translations: Array<Record<string, unknown>>;
-}): Program | null {
-  const t = row.program_translations[0];
-  if (!t) return null;
-  const parsed = programSchema.safeParse({
+};
+
+function base(row: Row, t: Record<string, unknown>) {
+  return {
+    id: row.id ?? row.slug,
     slug: row.slug,
     code: row.code,
     icon: row.icon,
     sortOrder: row.sort_order,
     title: t.title,
     lead: t.lead,
-    summary: t.summary,
-    overview: t.overview,
+    shortInfo: t.short_info,
+  };
+}
+
+/** Maps a list row (programs + short translation columns) to a validated card. */
+export function toProgramCard(row: Row): ProgramCard | null {
+  const t = row.program_translations[0];
+  if (!t) return null;
+  const parsed = programCardSchema.safeParse(base(row, t));
+  return parsed.success ? parsed.data : null;
+}
+
+/** Maps a detail row (programs + all translation columns) to a validated program. */
+export function toProgram(row: Row): Program | null {
+  const t = row.program_translations[0];
+  if (!t) return null;
+  const parsed = programSchema.safeParse({
+    ...base(row, t),
+    longInfo: t.long_info,
     outcomes: t.outcomes,
     modules: t.modules,
     format: t.format,
