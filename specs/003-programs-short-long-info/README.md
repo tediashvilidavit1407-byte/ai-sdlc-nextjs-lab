@@ -39,4 +39,4 @@ Programs გვერდი და Program Card ბაზაზე დაფუ�
 - [x] `ProgramCard` კომპონენტი: მხოლოდ short info
 - [x] API: `/api/programs?lang=ka`, `/api/programs/[slug]?lang=ka`
 - [x] ტესტები (20), build
-- [ ] მიგრაციის გაშვება Supabase-ში (Supabase-ის სესია Chrome-ში ამოიწურა; საჭიროა Davit-ის შესვლა)
+- [x] მიგრაცია გაშვებულია Supabase-ში (2026-12-01); შემოწმდა API და გვერდები ბაზიდან
