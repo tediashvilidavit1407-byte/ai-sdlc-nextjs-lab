@@ -1,8 +1,4 @@
 const en = {
-  brand: {
-    name: "Military Psychology Training",
-    tagline: "Resilience · Leadership · Mission Command",
-  },
   nav: {
     menu: "Menu",
     home: "Home",
@@ -120,6 +116,21 @@ const en = {
     accountWelcome: "Welcome",
     accountEmail: "Email",
     accountSince: "Member since",
+  },
+  format: {
+    byArrangement: "By arrangement",
+    days: { one: "{n} day", other: "{n} days" } as Record<string, string>,
+    participants: "{min}–{max} participants",
+    participantsUpTo: "Up to {max} participants",
+    modes: { onsite: "On-site", online: "Online", blended: "Blended" } as Record<string, string>,
+  },
+  blocks: {
+    trainers: "Trainers",
+    sessions: "Upcoming sessions",
+    seats: "{n} seats",
+    sessionFull: "Fully booked",
+    testimonials: "What participants say",
+    faq: "Frequently asked questions",
   },
   footer: {
     rights: "All rights reserved.",

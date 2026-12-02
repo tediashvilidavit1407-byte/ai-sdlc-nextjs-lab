@@ -18,6 +18,7 @@ import { itemsOf, type PageContent } from "@/lib/pages/schema";
 import { getPrinciples } from "@/lib/principles/queries";
 import { getProgramCards } from "@/lib/programs/queries";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary } from "./dictionaries";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -37,18 +38,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   // All section texts come from the `pages` table; cards from `programs` / `principles`.
-  const [t, programs, principles, home, programsPage, principlesPage, approach, formats, contact] =
-    await Promise.all([
-      getDictionary(lang),
-      getProgramCards(lang),
-      getPrinciples(lang),
-      getPage(lang, "home"),
-      getPage(lang, "programs"),
-      getPage(lang, "principles"),
-      getPage(lang, "approach"),
-      getPage(lang, "formats"),
-      getPage(lang, "contact"),
-    ]);
+  const [
+    t,
+    programs,
+    principles,
+    home,
+    programsPage,
+    principlesPage,
+    approach,
+    formats,
+    contact,
+    site,
+  ] = await Promise.all([
+    getDictionary(lang),
+    getProgramCards(lang),
+    getPrinciples(lang),
+    getPage(lang, "home"),
+    getPage(lang, "programs"),
+    getPage(lang, "principles"),
+    getPage(lang, "approach"),
+    getPage(lang, "formats"),
+    getPage(lang, "contact"),
+    getSiteSettings(lang),
+  ]);
 
   return (
     <main id="main" className="flex-1">
@@ -56,7 +68,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         data={{
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
-          name: t.brand.name,
+          name: site.brandName,
           description: home.seoDescription,
           url: `${SITE_URL}/${lang}`,
           inLanguage: lang,
@@ -123,7 +135,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="rounded-sm border border-border bg-card/70 p-6 backdrop-blur-sm sm:p-8">
               <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs text-muted-foreground">
                 <span className="caps">{t.hero.briefingLabel}</span>
-                <span aria-hidden="true">41°43′N 44°47′E</span>
+                {site.coordinates ? <span aria-hidden="true">{site.coordinates}</span> : null}
               </div>
               <ol className="mt-2 divide-y divide-border">
                 {programs.map((program) => (

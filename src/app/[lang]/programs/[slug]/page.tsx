@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarClock, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarClock, MapPin, MonitorSmartphone, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { TopoBackground } from "@/components/landing/topo-background";
@@ -11,7 +11,15 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Breadcrumbs } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
+import {
+  SessionsBlock,
+  TestimonialsBlock,
+  TrainersBlock,
+} from "@/components/sections/people-blocks";
+import { getProgramTrainers, getTestimonials, getUpcomingSessions } from "@/lib/people/queries";
+import { formatRows as describeFormat } from "@/lib/programs/format";
 import { getProgramBySlug, getProgramCards, getProgramSlugs } from "@/lib/programs/queries";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary } from "../../dictionaries";
 
 /** Pre-render every published program for each locale (the [lang] layout supplies `lang`). */
@@ -40,10 +48,14 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const [t, program, all] = await Promise.all([
+  const [t, program, all, site, trainers, sessions, testimonials] = await Promise.all([
     getDictionary(lang),
     getProgramBySlug(lang, slug),
     getProgramCards(lang),
+    getSiteSettings(lang),
+    getProgramTrainers(lang, slug),
+    getUpcomingSessions(lang, slug),
+    getTestimonials(lang, slug),
   ]);
   if (!program) notFound();
 
@@ -54,10 +66,13 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
     { label: t.programPage.breadcrumb, href: `/${lang}/programs` },
     { label: program.title },
   ];
+  // Structured format columns (programs.duration_days, group_size_*, course_mode) + delivery_info.
+  const f = describeFormat(lang, program.format, t.format);
   const formatRows = [
-    { icon: CalendarClock, label: t.programPage.duration, value: program.format.duration },
-    { icon: Users, label: t.programPage.groupSize, value: program.format.group_size },
-    { icon: MapPin, label: t.programPage.delivery, value: program.format.delivery },
+    { icon: CalendarClock, label: t.programPage.duration, value: f.duration },
+    { icon: Users, label: t.programPage.groupSize, value: f.groupSize },
+    { icon: MonitorSmartphone, label: t.programPage.format, value: f.mode },
+    { icon: MapPin, label: t.programPage.delivery, value: f.delivery },
   ];
 
   return (
@@ -73,14 +88,34 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
             inLanguage: lang,
             url: `${SITE_URL}${path}`,
             teaches: program.outcomes,
+            ...(program.format.durationDays
+              ? { timeRequired: `P${program.format.durationDays}D` }
+              : {}),
+            // Google Course info: one CourseInstance per published session (table `sessions`).
+            ...(sessions.length > 0
+              ? {
+                  hasCourseInstance: sessions.map((s) => ({
+                    "@type": "CourseInstance",
+                    courseMode:
+                      s.courseMode === "online"
+                        ? "Online"
+                        : s.courseMode === "blended"
+                          ? "Blended"
+                          : "Onsite",
+                    location: s.city,
+                    startDate: s.startsOn,
+                    ...(s.endsOn ? { endDate: s.endsOn } : {}),
+                  })),
+                }
+              : {}),
             syllabusSections: program.modules.map((m) => ({
               "@type": "Syllabus",
               name: m.title,
-              description: m.text,
+              description: m.shortInfo,
             })),
             provider: {
               "@type": "EducationalOrganization",
-              name: t.brand.name,
+              name: site.brandName,
               url: `${SITE_URL}/${lang}`,
             },
           },
@@ -210,7 +245,9 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
                     {module.title}
                   </Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{module.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {module.shortInfo}
+                </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brass">
                   {t.principlesPage.readMore}
                   <ArrowRight
@@ -245,6 +282,14 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
           </Link>
         </div>
       </section>
+
+      <TrainersBlock title={t.blocks.trainers} trainers={trainers} />
+      <SessionsBlock
+        lang={lang}
+        texts={{ ...t.blocks, modes: t.format.modes }}
+        sessions={sessions}
+      />
+      <TestimonialsBlock title={t.blocks.testimonials} items={testimonials} />
 
       {/* Other programs */}
       {others.length > 0 ? (

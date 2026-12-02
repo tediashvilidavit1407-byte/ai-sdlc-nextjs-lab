@@ -7,13 +7,16 @@ import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
-import { getPrinciple, getPrinciples, getPrincipleSlugs } from "@/lib/principles/queries";
+import {
+  getPrinciple,
+  getPrincipleProgramSlugs,
+  getPrinciples,
+  getPrincipleSlugs,
+} from "@/lib/principles/queries";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getProgramBySlug } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "../../dictionaries";
-
-/** The program in which the principles are trained. */
-const RELATED_PROGRAM = "mission-command";
 
 export async function generateStaticParams() {
   const slugs = await getPrincipleSlugs();
@@ -40,12 +43,15 @@ export default async function PrinciplePage({ params }: PageProps<"/[lang]/princ
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const [t, principle, all, program] = await Promise.all([
+  const [t, principle, all, site, programSlugs] = await Promise.all([
     getDictionary(lang),
     getPrinciple(lang, slug),
     getPrinciples(lang),
-    getProgramBySlug(lang, RELATED_PROGRAM),
+    getSiteSettings(lang),
+    getPrincipleProgramSlugs(slug),
   ]);
+  // Related program comes from the `principle_programs` relation table.
+  const program = programSlugs[0] ? await getProgramBySlug(lang, programSlugs[0]) : null;
   if (!principle) notFound();
 
   const index = all.findIndex((p) => p.slug === principle.slug);
@@ -69,7 +75,7 @@ export default async function PrinciplePage({ params }: PageProps<"/[lang]/princ
             description: principle.seoDescription,
             inLanguage: lang,
             url: `${SITE_URL}${path}`,
-            isPartOf: { "@type": "WebSite", name: t.brand.name, url: `${SITE_URL}/${lang}` },
+            isPartOf: { "@type": "WebSite", name: site.brandName, url: `${SITE_URL}/${lang}` },
           },
         ]}
       />

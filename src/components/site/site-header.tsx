@@ -7,7 +7,15 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 /** Site-wide header shared by every page under /[lang]. Every nav item is a real, indexable page. */
-export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
+export function SiteHeader({
+  lang,
+  t,
+  brandName,
+}: {
+  lang: Locale;
+  t: Dictionary;
+  brandName: string;
+}) {
   const navItems = [
     { href: `/${lang}/programs`, label: t.nav.programs },
     { href: `/${lang}/principles`, label: t.nav.principles },
@@ -54,7 +62,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
               <Crosshair className="size-4" />
             </span>
             <span className="hidden font-heading text-sm leading-tight font-semibold xl:block">
-              {t.brand.name}
+              {brandName}
             </span>
           </Link>
         </div>

@@ -1,10 +1,6 @@
 import type { Dictionary } from "./en";
 
 const ka: Dictionary = {
-  brand: {
-    name: "სამხედრო ფსიქოლოგიური ტრენინგები",
-    tagline: "მდგრადობა · ლიდერობა · ამოცანით მართვა",
-  },
   nav: {
     menu: "მენიუ",
     home: "მთავარი",
@@ -123,6 +119,21 @@ const ka: Dictionary = {
     accountWelcome: "მოგესალმებით",
     accountEmail: "ელ-ფოსტა",
     accountSince: "რეგისტრაციის თარიღი",
+  },
+  format: {
+    byArrangement: "შეთანხმებით",
+    days: { other: "{n} დღე" },
+    participants: "{min}–{max} მონაწილე",
+    participantsUpTo: "მაქსიმუმ {max} მონაწილე",
+    modes: { onsite: "ადგილზე", online: "ონლაინ", blended: "შერეული" },
+  },
+  blocks: {
+    trainers: "ტრენერები",
+    sessions: "უახლოესი ნაკადები",
+    seats: "{n} ადგილი",
+    sessionFull: "ადგილები შევსებულია",
+    testimonials: "მონაწილეთა შეფასებები",
+    faq: "ხშირად დასმული კითხვები",
   },
   footer: {
     rights: "ყველა უფლება დაცულია.",

@@ -1,10 +1,6 @@
 import type { Dictionary } from "./en";
 
 const ru: Dictionary = {
-  brand: {
-    name: "Военно-психологические тренинги",
-    tagline: "Устойчивость · Лидерство · Управление по задачам",
-  },
   nav: {
     menu: "Меню",
     home: "Главная",
@@ -123,6 +119,21 @@ const ru: Dictionary = {
     accountWelcome: "Добро пожаловать",
     accountEmail: "Электронная почта",
     accountSince: "Дата регистрации",
+  },
+  format: {
+    byArrangement: "По согласованию",
+    days: { one: "{n} день", few: "{n} дня", many: "{n} дней", other: "{n} дня" },
+    participants: "{min}–{max} участников",
+    participantsUpTo: "До {max} участников",
+    modes: { onsite: "Очно", online: "Онлайн", blended: "Смешанный формат" },
+  },
+  blocks: {
+    trainers: "Тренеры",
+    sessions: "Ближайшие потоки",
+    seats: "Мест: {n}",
+    sessionFull: "Мест нет",
+    testimonials: "Отзывы участников",
+    faq: "Частые вопросы",
   },
   footer: {
     rights: "Все права защищены.",

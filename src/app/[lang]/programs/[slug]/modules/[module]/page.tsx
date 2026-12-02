@@ -9,18 +9,9 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
 import { getPrinciples } from "@/lib/principles/queries";
-import { getModuleParams, getProgramBySlug } from "@/lib/programs/queries";
+import { getModuleParams, getModulePrincipleSlugs, getProgramBySlug } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "../../../../dictionaries";
-
-/** Mission Command principles that a module trains (module slug -> principle slugs). */
-const RELATED_PRINCIPLES: Record<string, string[]> = {
-  "philosophy-and-doctrine": ["competence", "mutual-trust"],
-  "commanders-intent": ["commanders-intent"],
-  "mission-orders-and-shared-understanding": ["mission-orders", "shared-understanding"],
-  "disciplined-initiative-and-risk": ["disciplined-initiative", "risk-acceptance"],
-  "building-cohesion-and-trust": ["mutual-trust"],
-};
 
 /** Called once per program (the parent [slug] segment supplies `slug`). */
 export async function generateStaticParams({
@@ -48,7 +39,7 @@ export async function generateMetadata({
     lang,
     path: `/programs/${slug}/modules/${moduleSlug}`,
     title: `${mod.title} | ${program.title}`,
-    description: mod.text,
+    description: mod.shortInfo,
     type: "article",
   });
 }
@@ -59,10 +50,11 @@ export default async function ModulePage({
   const { lang, slug, module: moduleSlug } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const [t, program, principles] = await Promise.all([
+  const [t, program, principles, relatedSlugs] = await Promise.all([
     getDictionary(lang),
     getProgramBySlug(lang, slug),
     getPrinciples(lang),
+    getModulePrincipleSlugs(slug, moduleSlug),
   ]);
   const index = program?.modules.findIndex((m) => m.slug === moduleSlug) ?? -1;
   if (!program || index < 0) notFound();
@@ -70,7 +62,8 @@ export default async function ModulePage({
   const mod = program.modules[index];
   const prev = program.modules[index - 1];
   const next = program.modules[index + 1];
-  const related = (RELATED_PRINCIPLES[mod.slug] ?? [])
+  // Related principles come from the `module_principles` relation table.
+  const related = relatedSlugs
     .map((s) => principles.find((p) => p.slug === s))
     .filter((p) => p !== undefined);
   const base = `/${lang}/programs/${program.slug}`;
@@ -92,7 +85,7 @@ export default async function ModulePage({
             "@context": "https://schema.org",
             "@type": "Syllabus",
             name: mod.title,
-            description: mod.text,
+            description: mod.shortInfo,
             inLanguage: lang,
             url: `${SITE_URL}${path}`,
             isPartOf: { "@type": "Course", name: program.title, url: `${SITE_URL}${base}` },
@@ -113,7 +106,7 @@ export default async function ModulePage({
           </div>
         }
         title={mod.title}
-        lead={mod.text}
+        lead={mod.shortInfo}
       />
 
       <section className="py-16">
@@ -146,9 +139,12 @@ export default async function ModulePage({
                   ))}
                 </ul>
               </>
-            ) : (
+            ) : null}
+            {mod.longInfo ? (
+              <p className="mt-10 text-lg leading-relaxed text-pretty">{mod.longInfo}</p>
+            ) : related.length === 0 ? (
               <p className="text-lg leading-relaxed text-pretty">{program.longInfo}</p>
-            )}
+            ) : null}
 
             {/* Previous / next module */}
             <nav

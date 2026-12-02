@@ -77,3 +77,26 @@ export async function getPrincipleSlugs(): Promise<string[]> {
   }
   return data.map((row) => row.slug);
 }
+
+/** Slugs of programs in which a principle is trained (relation table `principle_programs`). */
+export async function getPrincipleProgramSlugs(slug: string): Promise<string[]> {
+  "use cache";
+  cacheTag(PRINCIPLES_TAG, `${PRINCIPLES_TAG}:${slug}`, "programs");
+  cacheLife("hours");
+
+  const { data, error } = await publicClient()
+    .from("principles")
+    .select("slug, principle_programs(programs(slug))")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) {
+    warnFallback(error.message);
+    return (
+      (seed.find((p) => p.slug === slug) as { programs?: string[] } | undefined)?.programs ?? []
+    );
+  }
+  const links = (data?.principle_programs ?? []) as unknown as {
+    programs: { slug: string } | null;
+  }[];
+  return links.map((l) => l.programs?.slug).filter((s): s is string => Boolean(s));
+}

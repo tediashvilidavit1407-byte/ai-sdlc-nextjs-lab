@@ -5,6 +5,7 @@ import { hasLocale, locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getPage } from "@/lib/pages/queries";
+import { currentYear, getSiteSettings } from "@/lib/site/settings";
 import { SITE_URL } from "@/lib/seo";
 import { getDictionary } from "./dictionaries";
 import "../globals.css";
@@ -40,20 +41,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const [dict, home] = await Promise.all([getDictionary(lang), getPage(lang, "home")]);
+  const [home, site] = await Promise.all([getPage(lang, "home"), getSiteSettings(lang)]);
   // Defaults only; every page sets its own title, description, canonical and hreflang.
   return {
     metadataBase: new URL(SITE_URL),
     title: home.seoTitle,
     description: home.seoDescription,
-    applicationName: dict.brand.name,
+    applicationName: site.brandName,
   };
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const t = await getDictionary(lang);
+  const [t, site, year] = await Promise.all([
+    getDictionary(lang),
+    getSiteSettings(lang),
+    currentYear(),
+  ]);
 
   return (
     <html
@@ -68,9 +73,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         >
           {t.nav.skip}
         </a>
-        <SiteHeader lang={lang} t={t} />
+        <SiteHeader lang={lang} t={t} brandName={site.brandName} />
         {children}
-        <SiteFooter t={t} />
+        <SiteFooter t={t} site={site} year={year} />
       </body>
     </html>
   );

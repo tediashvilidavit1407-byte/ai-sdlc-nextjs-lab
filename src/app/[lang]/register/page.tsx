@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AuthForm } from "@/components/auth/auth-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { hasLocale } from "@/i18n/config";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary } from "../dictionaries";
 
 export async function generateMetadata({
@@ -11,8 +12,8 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/register">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = await getDictionary(lang);
-  return { title: `${t.auth.registerTitle} | ${t.brand.name}`, robots: { index: false } };
+  const [t, site] = await Promise.all([getDictionary(lang), getSiteSettings(lang)]);
+  return { title: `${t.auth.registerTitle} | ${site.brandName}`, robots: { index: false } };
 }
 
 export default async function RegisterPage({ params }: PageProps<"/[lang]/register">) {

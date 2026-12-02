@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact/contact-form";
+import { FaqBlock } from "@/components/sections/people-blocks";
+import { getFaqs } from "@/lib/people/queries";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
@@ -27,10 +29,11 @@ export async function generateMetadata({
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, page, programs] = await Promise.all([
+  const [t, page, programs, faqs] = await Promise.all([
     getDictionary(lang),
     getPage(lang, "contact"),
     getProgramCards(lang),
+    getFaqs(lang),
   ]);
   const crumbs = [{ label: t.nav.home, href: `/${lang}` }, { label: t.nav.contact }];
 
@@ -52,6 +55,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           />
         </div>
       </section>
+      <FaqBlock title={t.blocks.faq} faqs={faqs} />
     </main>
   );
 }

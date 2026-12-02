@@ -1,0 +1,23 @@
+{
+  "email": null,
+  "phone": null,
+  "coordinates": "41°43′N 44°47′E",
+  "socials": {},
+  "translations": {
+    "ka": {
+      "brand_name": "სამხედრო ფსიქოლოგიური ტრენინგები",
+      "tagline": "მდგრადობა · ლიდერობა · ამოცანით მართვა",
+      "address": null
+    },
+    "en": {
+      "brand_name": "Military Psychology Training",
+      "tagline": "Resilience · Leadership · Mission Command",
+      "address": null
+    },
+    "ru": {
+      "brand_name": "Военно-психологические тренинги",
+      "tagline": "Устойчивость · Лидерство · Управление по задачам",
+      "address": null
+    }
+  }
+}

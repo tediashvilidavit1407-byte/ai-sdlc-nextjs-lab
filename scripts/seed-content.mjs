@@ -1,14 +1,8 @@
-// Upserts site content (programs, principles) from supabase/seed/*.json into Supabase.
-// Usage: node --env-file=.env.local scripts/seed-content.mjs [programs|principles|pages]
+// Upserts site content from supabase/seed/*.json into Supabase.
+// Usage: node --env-file=.env.local scripts/seed-content.mjs [programs|principles|pages|site_settings]
 // Uses the service role key (server-side only); never print it.
 import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-
-const collections = {
-  programs: { table: "programs", translations: "program_translations", fk: "program_id" },
-  principles: { table: "principles", translations: "principle_translations", fk: "principle_id" },
-  pages: { table: "pages", translations: "page_translations", fk: "page_id" },
-};
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -16,59 +10,152 @@ if (!url || !serviceKey) {
   console.error("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local");
   process.exit(1);
 }
-
-const supabase = createClient(url, serviceKey, {
+const db = createClient(url, serviceKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const requested = process.argv[2] ? [process.argv[2]] : Object.keys(collections);
-
-for (const name of requested) {
-  const cfg = collections[name];
-  if (!cfg) throw new Error(`Unknown collection "${name}"`);
-  const items = JSON.parse(
+async function load(name) {
+  return JSON.parse(
     await readFile(new URL(`../supabase/seed/${name}.json`, import.meta.url), "utf8"),
   );
+}
 
-  for (const { translations, items: children = [], ...item } of items) {
-    const { data, error } = await supabase
-      .from(cfg.table)
-      .upsert(item, { onConflict: "slug" })
-      .select("id")
-      .single();
-    if (error) throw new Error(`${cfg.table}/${item.slug}: ${error.message}`);
+/** Upsert one parent row, returning its id. */
+async function upsertRow(table, row, onConflict) {
+  const { data, error } = await db.from(table).upsert(row, { onConflict }).select("id").single();
+  if (error) throw new Error(`${table}: ${error.message}`);
+  return data.id;
+}
 
-    const rows = Object.entries(translations).map(([locale, t]) => ({
-      [cfg.fk]: data.id,
-      locale,
-      ...t,
-    }));
-    const { error: tError } = await supabase
-      .from(cfg.translations)
-      .upsert(rows, { onConflict: `${cfg.fk},locale` });
-    if (tError) throw new Error(`${cfg.translations}/${item.slug}: ${tError.message}`);
+/** Upsert the per-language rows of a parent. */
+async function upsertTranslations(table, fk, id, translations) {
+  const rows = Object.entries(translations).map(([locale, t]) => ({ [fk]: id, locale, ...t }));
+  const { error } = await db.from(table).upsert(rows, { onConflict: `${fk},locale` });
+  if (error) throw new Error(`${table}: ${error.message}`);
+}
 
-    // Child rows (pages only): page_items + page_item_translations.
-    for (const { translations: itemTranslations, ...child } of children) {
-      const { data: row, error: iError } = await supabase
-        .from("page_items")
-        .upsert({ ...child, page_id: data.id }, { onConflict: "page_id,key" })
-        .select("id")
-        .single();
-      if (iError) throw new Error(`page_items/${item.slug}/${child.key}: ${iError.message}`);
-      const itRows = Object.entries(itemTranslations).map(([locale, t]) => ({
-        item_id: row.id,
-        locale,
-        ...t,
-      }));
-      const { error: itError } = await supabase
-        .from("page_item_translations")
-        .upsert(itRows, { onConflict: "item_id,locale" });
-      if (itError) throw new Error(`page_item_translations/${child.key}: ${itError.message}`);
-    }
-
-    console.log(
-      `✓ ${name}/${item.slug} (${rows.length} locales${children.length ? `, ${children.length} items` : ""})`,
-    );
+/** Child collection of a program (modules, outcomes, audiences). */
+async function upsertChildren(programId, items, cfg) {
+  // `principles` are relation links, written by the "relations" seeder.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  for (const { translations, principles: _links, ...child } of items) {
+    const id = await upsertRow(cfg.table, { ...child, program_id: programId }, cfg.conflict);
+    await upsertTranslations(cfg.translations, cfg.fk, id, translations);
   }
+}
+
+const seeders = {
+  async programs() {
+    for (const {
+      translations,
+      modules = [],
+      outcomes = [],
+      audiences = [],
+      ...program
+    } of await load("programs")) {
+      const id = await upsertRow("programs", program, "slug");
+      await upsertTranslations("program_translations", "program_id", id, translations);
+      await upsertChildren(id, modules, {
+        table: "program_modules",
+        conflict: "program_id,slug",
+        translations: "program_module_translations",
+        fk: "module_id",
+      });
+      await upsertChildren(id, outcomes, {
+        table: "program_outcomes",
+        conflict: "program_id,sort_order",
+        translations: "program_outcome_translations",
+        fk: "outcome_id",
+      });
+      await upsertChildren(id, audiences, {
+        table: "program_audiences",
+        conflict: "program_id,sort_order",
+        translations: "program_audience_translations",
+        fk: "audience_id",
+      });
+      console.log(
+        `✓ programs/${program.slug} (${modules.length} modules, ${outcomes.length} outcomes, ${audiences.length} audiences)`,
+      );
+    }
+  },
+
+  async principles() {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    for (const { translations, programs: _links, ...principle } of await load("principles")) {
+      const id = await upsertRow("principles", principle, "slug");
+      await upsertTranslations("principle_translations", "principle_id", id, translations);
+      console.log(`✓ principles/${principle.slug}`);
+    }
+  },
+
+  async pages() {
+    for (const { translations, items = [], ...page } of await load("pages")) {
+      const id = await upsertRow("pages", page, "slug");
+      await upsertTranslations("page_translations", "page_id", id, translations);
+      for (const { translations: itemTranslations, ...item } of items) {
+        const itemId = await upsertRow("page_items", { ...item, page_id: id }, "page_id,key");
+        await upsertTranslations("page_item_translations", "item_id", itemId, itemTranslations);
+      }
+      console.log(`✓ pages/${page.slug} (${items.length} items)`);
+    }
+  },
+
+  /** Relation tables (run after programs and principles exist). */
+  async relations() {
+    const id = async (table, slug) => {
+      const { data, error } = await db.from(table).select("id").eq("slug", slug).single();
+      if (error) throw new Error(`${table}/${slug}: ${error.message}`);
+      return data.id;
+    };
+    let count = 0;
+    for (const program of await load("programs")) {
+      const programId = await id("programs", program.slug);
+      for (const m of program.modules) {
+        for (const principleSlug of m.principles ?? []) {
+          const { data: mod } = await db
+            .from("program_modules")
+            .select("id")
+            .eq("program_id", programId)
+            .eq("slug", m.slug)
+            .single();
+          const { error } = await db
+            .from("module_principles")
+            .upsert({ module_id: mod.id, principle_id: await id("principles", principleSlug) });
+          if (error) throw new Error(`module_principles: ${error.message}`);
+          count++;
+        }
+      }
+    }
+    for (const principle of await load("principles")) {
+      for (const programSlug of principle.programs ?? []) {
+        const { error } = await db.from("principle_programs").upsert({
+          principle_id: await id("principles", principle.slug),
+          program_id: await id("programs", programSlug),
+        });
+        if (error) throw new Error(`principle_programs: ${error.message}`);
+        count++;
+      }
+    }
+    console.log(`✓ relations (${count} links)`);
+  },
+
+  async site_settings() {
+    const { translations, ...settings } = await load("site_settings");
+    const { error } = await db
+      .from("site_settings")
+      .upsert({ id: true, ...settings }, { onConflict: "id" });
+    if (error) throw new Error(`site_settings: ${error.message}`);
+    const rows = Object.entries(translations).map(([locale, t]) => ({ locale, ...t }));
+    const { error: tError } = await db
+      .from("site_settings_translations")
+      .upsert(rows, { onConflict: "locale" });
+    if (tError) throw new Error(`site_settings_translations: ${tError.message}`);
+    console.log(`✓ site_settings (${rows.length} locales)`);
+  },
+};
+
+const requested = process.argv[2] ? [process.argv[2]] : Object.keys(seeders);
+for (const name of requested) {
+  if (!seeders[name]) throw new Error(`Unknown collection "${name}"`);
+  await seeders[name]();
 }

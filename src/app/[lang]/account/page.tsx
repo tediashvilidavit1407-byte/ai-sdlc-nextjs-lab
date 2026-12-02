@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { signOut } from "@/lib/auth/actions";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary, type Dictionary } from "../dictionaries";
 
 export async function generateMetadata({
@@ -14,8 +15,8 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/account">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = await getDictionary(lang);
-  return { title: `${t.auth.accountTitle} | ${t.brand.name}`, robots: { index: false } };
+  const [t, site] = await Promise.all([getDictionary(lang), getSiteSettings(lang)]);
+  return { title: `${t.auth.accountTitle} | ${site.brandName}`, robots: { index: false } };
 }
 
 export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
