@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarClock, MapPin, MonitorSmartphone, Users } from "lucide-react";
+import { ArrowRight, CalendarClock, MonitorSmartphone, Users } from "lucide-react";
+import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { TopoBackground } from "@/components/landing/topo-background";
@@ -18,7 +19,16 @@ import {
 } from "@/components/sections/people-blocks";
 import { getProgramTrainers, getTestimonials, getUpcomingSessions } from "@/lib/people/queries";
 import { formatRows as describeFormat } from "@/lib/programs/format";
-import { getProgramBySlug, getProgramCards, getProgramSlugs } from "@/lib/programs/queries";
+import {
+  MembersContentSkeleton,
+  ProgramMembersContent,
+} from "@/components/programs/program-members";
+import {
+  getModuleParams,
+  getProgramCards,
+  getProgramSlugs,
+  getProgramTeaser,
+} from "@/lib/programs/queries";
 import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary } from "../../dictionaries";
 
@@ -33,7 +43,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/programs/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const program = await getProgramBySlug(lang, slug);
+  const program = await getProgramTeaser(lang, slug);
   if (!program) return {};
   return pageMetadata({
     lang,
@@ -50,7 +60,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
 
   const [t, program, all, site, trainers, sessions, testimonials] = await Promise.all([
     getDictionary(lang),
-    getProgramBySlug(lang, slug),
+    getProgramTeaser(lang, slug),
     getProgramCards(lang),
     getSiteSettings(lang),
     getProgramTrainers(lang, slug),
@@ -66,13 +76,13 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
     { label: t.programPage.breadcrumb, href: `/${lang}/programs` },
     { label: program.title },
   ];
-  // Structured format columns (programs.duration_days, group_size_*, course_mode) + delivery_info.
-  const f = describeFormat(lang, program.format, t.format);
+  // Public format columns (programs.duration_days, group_size_*, course_mode).
+  const f = describeFormat(lang, { ...program.format, delivery: "" }, t.format);
+  const firstModule = getModuleParams().find((m) => m.slug === slug)?.module;
   const formatRows = [
     { icon: CalendarClock, label: t.programPage.duration, value: f.duration },
     { icon: Users, label: t.programPage.groupSize, value: f.groupSize },
     { icon: MonitorSmartphone, label: t.programPage.format, value: f.mode },
-    { icon: MapPin, label: t.programPage.delivery, value: f.delivery },
   ];
 
   return (
@@ -87,7 +97,6 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
             description: program.seoDescription,
             inLanguage: lang,
             url: `${SITE_URL}${path}`,
-            teaches: program.outcomes,
             ...(program.format.durationDays
               ? { timeRequired: `P${program.format.durationDays}D` }
               : {}),
@@ -108,11 +117,6 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
                   })),
                 }
               : {}),
-            syllabusSections: program.modules.map((m) => ({
-              "@type": "Syllabus",
-              name: m.title,
-              description: m.shortInfo,
-            })),
             provider: {
               "@type": "EducationalOrganization",
               name: site.brandName,
@@ -156,7 +160,7 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
               <ArrowRight data-icon="inline-end" />
             </Link>
             <Link
-              href={`${path}/modules/${program.modules[0]?.slug ?? ""}`}
+              href={firstModule ? `${path}/modules/${firstModule}` : `${path}#modules`}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "h-11 rounded-md px-5 text-base",
@@ -168,98 +172,25 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
         </div>
       </section>
 
-      {/* Overview + format */}
-      <section className="py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h2 className="caps font-mono text-xs text-brass">{t.programPage.overview}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-pretty">{program.longInfo}</p>
-
-            <h2 className="caps mt-14 font-mono text-xs text-brass">{t.programPage.outcomes}</h2>
-            <p className="mt-5 text-muted-foreground">{t.programPage.outcomesLead}</p>
-            <ul className="mt-5 space-y-4">
-              {program.outcomes.map((outcome) => (
-                <li key={outcome} className="flex gap-3 leading-snug">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-brass" />
-                  {outcome}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <aside className="space-y-6 self-start">
-            <div className="rounded-sm border border-border bg-card p-6">
-              <h2 className="caps font-mono text-xs text-brass">{t.programPage.format}</h2>
-              <dl className="mt-5 space-y-5">
-                {formatRows.map(({ icon: Icon, label, value }) => (
-                  <div key={label} className="flex gap-3">
-                    <Icon className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
-                    <div>
-                      <dt className="text-xs text-muted-foreground">{label}</dt>
-                      <dd className="mt-0.5 text-sm font-medium">{value}</dd>
-                    </div>
-                  </div>
-                ))}
-              </dl>
+      {/* Public format summary */}
+      <section className="border-b border-border">
+        <dl className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-3">
+          {formatRows.map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex gap-3">
+              <Icon className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
+              <div>
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="mt-0.5 text-sm font-medium">{value}</dd>
+              </div>
             </div>
-            <div className="rounded-sm border border-brass/30 bg-olive/25 p-6">
-              <h2 className="caps font-mono text-xs text-brass">{t.programPage.audience}</h2>
-              <ul className="mt-5 space-y-3">
-                {program.audience.map((who) => (
-                  <li key={who} className="flex gap-3 text-sm leading-snug">
-                    <ArrowRight className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
-                    {who}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Modules */}
-      <section className="border-y border-border bg-ink py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-heading text-3xl font-semibold sm:text-4xl">
-            {t.programPage.modules}
-          </h2>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-2">
-            {program.modules.map((module, i) => (
-              <li
-                key={module.slug}
-                className={cn(
-                  "group relative bg-background/95 p-7 transition-colors focus-within:bg-card hover:bg-card",
-                  i === program.modules.length - 1 &&
-                    program.modules.length % 2 === 1 &&
-                    "md:col-span-2",
-                )}
-              >
-                <span className="font-mono text-xs text-brass">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-heading text-xl font-semibold">
-                  <Link
-                    href={`${path}/modules/${module.slug}`}
-                    className="outline-none group-hover:text-brass after:absolute after:inset-0 after:content-['']"
-                  >
-                    {module.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {module.shortInfo}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brass">
-                  {t.principlesPage.readMore}
-                  <ArrowRight
-                    className="size-3.5 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* Members only: long info, outcomes, audience, modules (session + database RLS) */}
+      <Suspense fallback={<MembersContentSkeleton />}>
+        <ProgramMembersContent lang={lang} slug={slug} t={t} />
+      </Suspense>
 
       {/* CTA */}
       <section className="py-20">

@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ProgramIcon } from "@/components/programs/program-icon";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
-import { hasLocale } from "@/i18n/config";
+import { hasLocale, type Locale } from "@/i18n/config";
+import { requireUser } from "@/lib/auth/session";
+import { PageLoading } from "@/components/site/page-loading";
 import { getPrinciples } from "@/lib/principles/queries";
-import { getModuleParams, getModulePrincipleSlugs, getProgramBySlug } from "@/lib/programs/queries";
-import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
-import { getDictionary } from "../../../../dictionaries";
+import {
+  getModuleParams,
+  getModulePrincipleSlugs,
+  getProgramDetail,
+  getProgramTeaser,
+} from "@/lib/programs/queries";
+import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { getDictionary, type Dictionary } from "../../../../dictionaries";
 
 /** Called once per program (the parent [slug] segment supplies `slug`). */
 export async function generateStaticParams({
@@ -20,28 +28,23 @@ export async function generateStaticParams({
   params: { slug?: string } | Promise<{ slug?: string }>;
 }) {
   const { slug } = await params;
-  const all = await getModuleParams();
+  const all = getModuleParams();
   const own = all.filter((p) => p.slug === slug).map((p) => ({ module: p.module }));
   // Cache Components requires at least one result; unknown parents fall back to notFound().
   return own.length > 0 ? own : [{ module: "__none__" }];
 }
 
+/** Members-only page: never indexed; the title uses only public teaser data. */
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/programs/[slug]/modules/[module]">): Promise<Metadata> {
-  const { lang, slug, module: moduleSlug } = await params;
+  const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const program = await getProgramBySlug(lang, slug);
-  const index = program?.modules.findIndex((m) => m.slug === moduleSlug) ?? -1;
-  if (!program || index < 0) return {};
-  const mod = program.modules[index];
-  return pageMetadata({
-    lang,
-    path: `/programs/${slug}/modules/${moduleSlug}`,
-    title: `${mod.title} | ${program.title}`,
-    description: mod.shortInfo,
-    type: "article",
-  });
+  const [t, program] = await Promise.all([getDictionary(lang), getProgramTeaser(lang, slug)]);
+  return {
+    title: program ? `${t.programPage.module} | ${program.title}` : t.programPage.module,
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function ModulePage({
@@ -49,10 +52,30 @@ export default async function ModulePage({
 }: PageProps<"/[lang]/programs/[slug]/modules/[module]">) {
   const { lang, slug, module: moduleSlug } = await params;
   if (!hasLocale(lang)) notFound();
+  const t = await getDictionary(lang);
 
-  const [t, program, principles, relatedSlugs] = await Promise.all([
-    getDictionary(lang),
-    getProgramBySlug(lang, slug),
+  // Members only: the proxy already redirects guests; this Suspense part re-checks on the server.
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <ModuleContent lang={lang} slug={slug} moduleSlug={moduleSlug} t={t} />
+    </Suspense>
+  );
+}
+
+async function ModuleContent({
+  lang,
+  slug,
+  moduleSlug,
+  t,
+}: {
+  lang: Locale;
+  slug: string;
+  moduleSlug: string;
+  t: Dictionary;
+}) {
+  await requireUser(lang, `/${lang}/programs/${slug}/modules/${moduleSlug}`);
+  const [program, principles, relatedSlugs] = await Promise.all([
+    getProgramDetail(lang, slug),
     getPrinciples(lang),
     getModulePrincipleSlugs(slug, moduleSlug),
   ]);

@@ -177,3 +177,28 @@ export function seedToRow(p: ProgramSeed, locale: Locale): ProgramRow {
     })),
   };
 }
+
+/** Public teaser of a program (what guests may see): card fields + SEO + format columns. */
+export const programTeaserSchema = programCardSchema.extend({
+  seoTitle: z.string(),
+  seoDescription: z.string(),
+  format: programSchema.shape.format.omit({ delivery: true }),
+});
+export type ProgramTeaser = z.infer<typeof programTeaserSchema>;
+
+export function toProgramTeaser(row: ProgramRow): ProgramTeaser | null {
+  const t = row.program_translations[0];
+  if (!t) return null;
+  const parsed = programTeaserSchema.safeParse({
+    ...cardFields(row, t),
+    seoTitle: t.seo_title,
+    seoDescription: t.seo_description,
+    format: {
+      durationDays: row.duration_days ?? null,
+      groupSizeMin: row.group_size_min ?? null,
+      groupSizeMax: row.group_size_max ?? null,
+      courseMode: row.course_mode ?? "onsite",
+    },
+  });
+  return parsed.success ? parsed.data : null;
+}

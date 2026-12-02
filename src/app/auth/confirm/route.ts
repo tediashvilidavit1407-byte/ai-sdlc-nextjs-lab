@@ -5,7 +5,7 @@ import { safeNextPath } from "@/lib/auth/validation";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Handles the link from the confirmation email.
+ * Handles links from auth emails (signup confirmation and password recovery).
  * Supports both the PKCE `code` flow and the `token_hash` + `type` flow.
  */
 export async function GET(request: NextRequest) {
@@ -24,6 +24,12 @@ export async function GET(request: NextRequest) {
       ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
       : { error: new Error("missing token") };
 
-  if (error) return NextResponse.redirect(new URL(`/${lang}/login?error=confirm`, origin));
+  if (error) {
+    // A failed recovery link goes back to "forgot password"; a failed signup link to login.
+    const target = next.endsWith("/reset-password")
+      ? `/${lang}/forgot-password?error=expired`
+      : `/${lang}/login?error=confirm`;
+    return NextResponse.redirect(new URL(target, origin));
+  }
   return NextResponse.redirect(new URL(next, origin));
 }

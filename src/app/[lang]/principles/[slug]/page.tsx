@@ -14,7 +14,7 @@ import {
   getPrincipleSlugs,
 } from "@/lib/principles/queries";
 import { getSiteSettings } from "@/lib/site/settings";
-import { getProgramBySlug } from "@/lib/programs/queries";
+import { getProgramTeaser } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "../../dictionaries";
 
@@ -51,7 +51,7 @@ export default async function PrinciplePage({ params }: PageProps<"/[lang]/princ
     getPrincipleProgramSlugs(slug),
   ]);
   // Related program comes from the `principle_programs` relation table.
-  const program = programSlugs[0] ? await getProgramBySlug(lang, programSlugs[0]) : null;
+  const program = programSlugs[0] ? await getProgramTeaser(lang, programSlugs[0]) : null;
   if (!principle) notFound();
 
   const index = all.findIndex((p) => p.slug === principle.slug);

@@ -10,7 +10,14 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/api/",
         "/auth/",
-        ...locales.flatMap((l) => [`/${l}/account`, `/${l}/login`, `/${l}/register`]),
+        ...locales.flatMap((l) => [
+          `/${l}/account`,
+          `/${l}/login`,
+          `/${l}/register`,
+          `/${l}/forgot-password`,
+          `/${l}/reset-password`,
+          `/${l}/programs/*/modules/`,
+        ]),
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

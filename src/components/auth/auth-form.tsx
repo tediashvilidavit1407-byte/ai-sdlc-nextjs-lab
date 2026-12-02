@@ -5,7 +5,8 @@ import { useFormStatus } from "react-dom";
 import { MailCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { signIn, signUp } from "@/lib/auth/actions";
+import Link from "next/link";
+import { requestPasswordReset, signIn, signUp, updatePassword } from "@/lib/auth/actions";
 import { initialAuthState, type AuthMessageKey } from "@/lib/auth/validation";
 import type { Locale } from "@/i18n/config";
 
@@ -17,13 +18,34 @@ export function AuthForm({
   next,
   t,
 }: {
-  mode: "login" | "register";
+  mode: "login" | "register" | "forgot" | "reset";
   lang: Locale;
   next?: string;
   t: AuthTexts;
 }) {
-  const [state, action] = useActionState(mode === "login" ? signIn : signUp, initialAuthState);
+  const actions = {
+    login: signIn,
+    register: signUp,
+    forgot: requestPasswordReset,
+    reset: updatePassword,
+  };
+  const [state, action] = useActionState(actions[mode], initialAuthState);
   const msg = (key?: AuthMessageKey) => (key ? t[key] : undefined);
+
+  if (state.status === "sent") {
+    return (
+      <div role="status" className="rounded-sm border border-brass/40 bg-olive/25 p-6">
+        <MailCheck className="size-6 text-brass" aria-hidden="true" />
+        <p className="mt-4 text-sm leading-relaxed">{t.forgotSent}</p>
+        <Link
+          href={`/${lang}/login`}
+          className="mt-4 inline-block text-sm font-medium text-brass hover:underline"
+        >
+          {t.backToLogin}
+        </Link>
+      </div>
+    );
+  }
 
   if (state.status === "check-email") {
     return (
@@ -36,9 +58,18 @@ export function AuthForm({
   }
 
   return (
-    <form action={action} noValidate className="grid gap-4">
+    <form action={action} noValidate className="relative grid gap-4">
       <input type="hidden" name="lang" value={lang} />
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      {mode === "register" || mode === "forgot" ? (
+        // Honeypot: hidden from people and assistive technology; bots fill it in.
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+      ) : null}
 
       {state.message ? (
         <p
@@ -58,23 +89,35 @@ export function AuthForm({
           error={msg(state.fieldErrors?.name)}
         />
       ) : null}
-      <Field
-        name="email"
-        type="email"
-        label={t.email}
-        autoComplete="email"
-        defaultValue={state.values?.email}
-        error={msg(state.fieldErrors?.email)}
-      />
-      <Field
-        name="password"
-        type="password"
-        label={t.password}
-        autoComplete={mode === "login" ? "current-password" : "new-password"}
-        hint={mode === "register" ? t.passwordHint : undefined}
-        error={msg(state.fieldErrors?.password)}
-      />
-      {mode === "register" ? (
+      {mode !== "reset" ? (
+        <Field
+          name="email"
+          type="email"
+          label={t.email}
+          autoComplete="email"
+          defaultValue={state.values?.email}
+          error={msg(state.fieldErrors?.email)}
+        />
+      ) : null}
+      {mode !== "forgot" ? (
+        <Field
+          name="password"
+          type="password"
+          label={t.password}
+          autoComplete={mode === "login" ? "current-password" : "new-password"}
+          hint={mode === "register" || mode === "reset" ? t.passwordHint : undefined}
+          error={msg(state.fieldErrors?.password)}
+        />
+      ) : null}
+      {mode === "login" ? (
+        <Link
+          href={`/${lang}/forgot-password`}
+          className="-mt-2 justify-self-end text-xs text-muted-foreground hover:text-brass"
+        >
+          {t.forgotLink}
+        </Link>
+      ) : null}
+      {mode === "register" || mode === "reset" ? (
         <Field
           name="confirm"
           type="password"
@@ -85,7 +128,14 @@ export function AuthForm({
       ) : null}
 
       <SubmitButton
-        label={mode === "login" ? t.submitLogin : t.submitRegister}
+        label={
+          {
+            login: t.submitLogin,
+            register: t.submitRegister,
+            forgot: t.forgotSubmit,
+            reset: t.resetSubmit,
+          }[mode]
+        }
         pending={t.pending}
       />
     </form>

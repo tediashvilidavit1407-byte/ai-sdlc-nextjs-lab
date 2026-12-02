@@ -1,20 +1,16 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { getPrincipleSlugs } from "@/lib/principles/queries";
-import { getModuleParams, getProgramSlugs } from "@/lib/programs/queries";
+import { getProgramSlugs } from "@/lib/programs/queries";
 import { SITE_URL } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [programs, principles, modules] = await Promise.all([
-    getProgramSlugs(),
-    getPrincipleSlugs(),
-    getModuleParams(),
-  ]);
+  // Members-only module pages are intentionally not listed.
+  const [programs, principles] = await Promise.all([getProgramSlugs(), getPrincipleSlugs()]);
   const paths = [
     "",
     "/programs",
     ...programs.map((slug) => `/programs/${slug}`),
-    ...modules.map((m) => `/programs/${m.slug}/modules/${m.module}`),
     "/principles",
     ...principles.map((slug) => `/principles/${slug}`),
     "/approach",
