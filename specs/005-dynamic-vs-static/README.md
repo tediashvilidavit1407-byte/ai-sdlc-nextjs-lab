@@ -1,6 +1,6 @@
 # 005 · დინამიური vs სტატიკური: კვლევა, აუდიტი და შეთავაზება
 
-- თარიღი: 2026-12-02 · მოთხოვნა: Davit · სტატუსი: **დასტურს ელოდება** (Interview-First)
+- თარიღი: 2026-12-02 · მოთხოვნა: Davit · სტატუსი: **შესრულებულია** (დასტური: 2026-12-02)
 
 ## 1. კვლევა: რას აკეთებენ მსგავსი საიტები
 
@@ -116,3 +116,25 @@ RLS: საჯაროა მხოლოდ წაკითხვა (publishe
 - Magnolia CMS, types of translatable text (UI labels vs editorial content): https://docs.magnolia-cms.com/product-docs/6.3/Administration/Language/Types-of-translatable-text
 - Crowdin, CMS translation: https://crowdin.com/blog/multilingual-content-management-tips
 - Smashing Magazine, i18n with headless CMS: https://smashingmagazine.com/2023/02/internationalization-i18n-right-remix-headless-cms-storyblok/
+
+## 5. შედეგი (2026-12-02)
+
+- მიგრაცია `20261202070000_normalize_content.sql` გაშვებულია Supabase-ში (Claude-ის ბრაუზერიდან, SQL Editor: Success).
+- გადატანილია: 15 მოდული (45 თარგმანი), 15 სასწავლო შედეგი (45), 12 აუდიტორია (36); `delivery_info`; ძველი JSON სვეტები წაშლილია.
+- კავშირები: `module_principles` (8), `principle_programs` (7). საიტის პარამეტრები: 3 ენა.
+- ცარიელი, მზა ცხრილები: `trainers`, `sessions`, `testimonials`, `faqs` (+ თარგმანები, RLS: ჩანს მხოლოდ published).
+- კოდიდან ამოღებულია: `RELATED_PRINCIPLES`, `RELATED_PROGRAM`, ბრენდი/სლოგანი, კოორდინატები, © წელი.
+- შემოწმება: 27 ტესტი, build, ყველა მარშრუტი 200, სარეზერვო (seed) შინაარსზე გადასვლა: 0.
+
+### როგორ დავამატოთ ახალი მონაცემი (Supabase → Table Editor)
+
+| რა                   | ცხრილი                                                                 | ჩანს საიტზე, როცა                     |
+| -------------------- | ---------------------------------------------------------------------- | ------------------------------------- |
+| ტრენერი              | `trainers` + `trainer_translations` (3 ენა) + `program_trainers`       | `published = true`                    |
+| ნაკადი/სესია         | `sessions` + `session_translations`                                    | `published = true`, თარიღი მომავალშია |
+| შეფასება             | `testimonials` + `testimonial_translations`                            | `published = true`                    |
+| FAQ                  | `faqs` + `faq_translations`                                            | `published = true`                    |
+| კონტაქტები           | `site_settings` (email, phone), `site_settings_translations` (address) | შევსებისთანავე                        |
+| ხანგრძლივობა / ჯგუფი | `programs.duration_days`, `group_size_min`, `group_size_max`           | შევსებისთანავე                        |
+
+საიტი ქეშს საათში ერთხელ ანახლებს; დაუყოვნებლივ სანახავად: `pnpm site:stop` → `pnpm site:start`.
