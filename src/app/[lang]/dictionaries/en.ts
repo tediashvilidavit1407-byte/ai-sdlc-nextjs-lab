@@ -217,10 +217,10 @@ const en = {
     mediaIntro:
       "Upload photos from your phone or computer. Location and device data are removed automatically, and photos are resized for the web. New photos stay hidden until you tick “Show on site”.",
     upload: "Choose photos",
-    uploadHint: "JPEG, PNG or WebP, up to 20 MB each. You can select several at once.",
+    uploadHint: "JPEG, PNG or WebP, up to 50 MB each. You can select several at once.",
     uploading: "Uploading {done} of {total}…",
     uploadDone: "Uploaded {done} of {total}.",
-    tooLarge: "A file is larger than 20 MB.",
+    tooLarge: "A file is larger than 50 MB.",
     badType:
       "Unsupported file. Use JPEG, PNG or WebP (on iPhone/Samsung choose “most compatible”).",
     placement: "Where it appears",

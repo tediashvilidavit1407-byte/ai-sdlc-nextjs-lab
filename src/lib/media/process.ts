@@ -1,7 +1,7 @@
 import "server-only";
 import sharp from "sharp";
 
-export const MEDIA_MAX_BYTES = 20 * 1024 * 1024;
+export const MEDIA_MAX_BYTES = 50 * 1024 * 1024;
 const MAX_EDGE = 2400;
 
 export type ProcessedImage = {

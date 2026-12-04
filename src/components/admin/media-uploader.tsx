@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { uploadMedia, type MediaActionState } from "@/lib/media/actions";
 import type { Locale } from "@/i18n/config";
 
-const MAX = 20 * 1024 * 1024;
+const MAX = 50 * 1024 * 1024;
 
 /** Picks several photos and uploads them one by one (one Server Action call per file). */
 export function MediaUploader({ lang, t }: { lang: Locale; t: Record<string, string> }) {
