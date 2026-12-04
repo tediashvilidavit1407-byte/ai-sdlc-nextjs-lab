@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Building2, IdCard, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { ReviewForm } from "@/components/admin/review-form";
 import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
@@ -53,6 +54,11 @@ async function AdminContent({
     <main id="main" className="flex-1">
       <div className="mx-auto max-w-6xl px-5 py-12">
         <h1 className="font-heading text-3xl font-semibold">{t.admin.title}</h1>
+        <AdminNav
+          lang={lang}
+          current="users"
+          labels={{ users: t.admin.users, photos: t.admin.photos }}
+        />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.users}</h2>
 
         <nav aria-label={t.admin.users} className="mt-4 flex flex-wrap gap-2">

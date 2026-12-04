@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
+import type { MediaItem } from "@/lib/media/schema";
 import type { ProgramCard as ProgramCardData } from "@/lib/programs/schema";
 import { ProgramIcon } from "./program-icon";
 
@@ -12,16 +14,32 @@ export function ProgramCard({
   lang,
   program,
   cta,
+  cover,
 }: {
   lang: Locale;
   program: ProgramCardData;
   cta: string;
+  cover?: MediaItem;
 }) {
   return (
     <article
       data-program-id={program.id}
-      className="group relative flex flex-col rounded-sm border border-border bg-card p-7 transition-colors focus-within:border-brass/60 hover:border-brass/50"
+      className="lift group relative flex flex-col overflow-hidden rounded-sm border border-border bg-card p-7 focus-within:border-brass/60 hover:border-brass/50"
     >
+      {cover ? (
+        <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/9] overflow-hidden bg-ink">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            sizes="(min-width: 1024px) 370px, 100vw"
+            placeholder="blur"
+            blurDataURL={cover.blurDataUrl}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+        </div>
+      ) : null}
       <div className="flex items-start justify-between">
         <span className="grid size-11 place-items-center rounded-sm bg-olive/60 text-brass">
           <ProgramIcon name={program.icon} className="size-5" />

@@ -12,9 +12,9 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div className={cn("reveal max-w-3xl", className)}>
       <p className="caps flex items-center gap-3 font-mono text-xs text-brass">
-        <span aria-hidden="true" className="h-px w-8 bg-brass" />
+        <span aria-hidden="true" className="hairline reveal-line h-px w-10" />
         {eyebrow}
       </p>
       <h2 className="mt-4 font-heading text-2xl leading-tight font-semibold text-balance break-words sm:text-4xl">

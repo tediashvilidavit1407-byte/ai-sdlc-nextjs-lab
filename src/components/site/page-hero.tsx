@@ -22,7 +22,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden border-b border-border">
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
-      <TopoBackground className="absolute inset-0 -z-10 h-full w-full text-olive" />
+      <TopoBackground className="drift absolute inset-0 -z-10 h-full w-full text-olive" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,oklch(0.8_0.105_82/0.14),transparent_55%)]"
@@ -30,7 +30,7 @@ export function PageHero({
       <div className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:pb-20">
         <Breadcrumbs crumbs={crumbs} />
         {eyebrow ? <div className="mt-12">{eyebrow}</div> : <div className="mt-12" />}
-        <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl">
+        <h1 className="enter-lcp mt-6 max-w-4xl font-heading text-3xl leading-[1.1] font-semibold text-balance break-words sm:text-5xl">
           {title}
         </h1>
         {lead ? (

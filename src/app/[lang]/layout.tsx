@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Georgian, Oswald } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -66,7 +67,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       data-scroll-behavior="smooth"
       className={`${plexSans.variable} ${notoGeorgian.variable} ${oswald.variable} ${plexMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="grain flex min-h-full flex-col">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-brass focus:px-3 focus:py-2 focus:text-ink"
@@ -74,7 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.nav.skip}
         </a>
         <SiteHeader lang={lang} t={t} brandName={site.brandName} />
-        {children}
+        <ViewTransition>{children}</ViewTransition>
         <SiteFooter t={t} site={site} year={year} />
       </body>
     </html>

@@ -157,8 +157,138 @@
   }
 }
 
+@layer components {
+  /* Film-grain texture over the whole page (tiny inline SVG noise, no network request). */
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Georgian headings: Noto Sans Georgian carries them, so give it more weight and air. */
+  :lang(ka) .font-heading {
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  /* Brass hairline that draws under section eyebrows. */
+  .hairline {
+    background: linear-gradient(to right, var(--brass), transparent);
+  }
+
+  /* Cards: subtle lift and brass glow on hover. */
+  .lift {
+    transition:
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 300ms ease,
+      border-color 300ms ease;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    transform: translateY(-4px);
+    box-shadow:
+      0 18px 40px -24px oklch(0 0 0 / 70%),
+      0 0 0 1px oklch(0.8 0.105 82 / 25%);
+  }
+}
+
+/* ---------- Motion (CSS only, no JavaScript) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance. The h1 only slides (never starts invisible), so LCP is not delayed. */
+  .enter {
+    animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .enter-lcp {
+    animation: slide-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .drift {
+    animation: drift 40s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .ken-burns {
+    animation: ken-burns 14s ease-out both;
+  }
+
+  /* Scroll reveal with scroll-driven animations; browsers without support just show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+    .reveal-line {
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 160px;
+    }
+  }
+}
+/* Page changes cross-fade through React <ViewTransition> (browser default animation). */
+::view-transition-group(*) {
+  animation-duration: 240ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    transform: none;
   }
 }

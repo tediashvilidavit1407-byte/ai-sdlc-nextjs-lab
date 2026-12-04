@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const supabaseHost = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://localhost").hostname;
+
 /** Baseline security headers (OWASP Secure Headers). */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -13,7 +15,18 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Military ID card photos (max 5 MB) are uploaded through a Server Action.
-  experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  // Site photos are uploaded through Server Actions too (several phone photos at once).
+  experimental: { serverActions: { bodySizeLimit: "26mb" } },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: supabaseHost,
+        pathname: "/storage/v1/object/public/site-media/**",
+      },
+    ],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

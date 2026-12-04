@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale } from "@/i18n/config";
 import { getPage } from "@/lib/pages/queries";
+import { getProgramCovers } from "@/lib/media/queries";
 import { getProgramCards } from "@/lib/programs/queries";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "../dictionaries";
@@ -27,10 +28,11 @@ export async function generateMetadata({
 export default async function ProgramsPage({ params }: PageProps<"/[lang]/programs">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, page, programs] = await Promise.all([
+  const [t, page, programs, covers] = await Promise.all([
     getDictionary(lang),
     getPage(lang, "programs"),
     getProgramCards(lang),
+    getProgramCovers(lang),
   ]);
   const crumbs = [{ label: t.nav.home, href: `/${lang}` }, { label: t.programPage.breadcrumb }];
 
@@ -63,6 +65,7 @@ export default async function ProgramsPage({ params }: PageProps<"/[lang]/progra
           {programs.map((program) => (
             <ProgramCard
               key={program.slug}
+              cover={covers[program.id]}
               lang={lang}
               program={program}
               cta={t.programPage.viewProgram}

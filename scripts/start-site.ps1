@@ -15,8 +15,9 @@ $newest = ($watched | Measure-Object LastWriteTime -Maximum).Maximum
 $node = '"C:\Program Files\nodejs\node.exe"'
 $next = "node_modules\next\dist\bin\next"
 $start = "$node $next start --port 3000 >> logs\dev-server.log 2>&1"
+# Clean build: an incremental build can reuse stale cached database results in prerendered pages.
 if ($newest -gt $lastBuild) {
-  $cmd = "echo [build] source changed, running next build >> logs\dev-server.log && $node $next build >> logs\dev-server.log 2>&1 && $start"
+  $cmd = "echo [build] source changed, running next build >> logs\dev-server.log && (if exist .next rmdir /s /q .next) && $node $next build >> logs\dev-server.log 2>&1 && $start"
 } else {
   $cmd = "echo [start] build is up to date >> logs\dev-server.log && $start"
 }
