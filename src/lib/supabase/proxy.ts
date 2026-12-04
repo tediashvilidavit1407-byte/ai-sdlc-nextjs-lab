@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabasePublicKey, supabaseUrl } from "./env";
 
-/** Paths that require a signed-in user: /[lang]/account and every module page. */
-export const PROTECTED_PATH = /^\/(ka|en|ru)\/(account(\/|$)|programs\/[^/]+\/modules\/)/;
+/** Paths that require a signed-in user: account, admin and every module page. */
+export const PROTECTED_PATH =
+  /^\/(ka|en|ru)\/(account(\/|$)|admin(\/|$)|programs\/[^/]+\/modules\/)/;
 
 function loginRedirect(request: NextRequest) {
   const lang = request.nextUrl.pathname.split("/")[1] || "ka";

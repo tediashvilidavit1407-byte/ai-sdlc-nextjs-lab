@@ -5,7 +5,9 @@ import { UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { hasLocale, type Locale } from "@/i18n/config";
+import Link from "next/link";
 import { signOut } from "@/lib/auth/actions";
+import { getCurrentProfile } from "@/lib/auth/profile";
 import { createClient } from "@/lib/supabase/server";
 import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary, type Dictionary } from "../dictionaries";
@@ -43,7 +45,9 @@ async function AccountDetails({ lang, t }: { lang: Locale; t: Dictionary }) {
   const user = data.user;
   if (!user) redirect(`/${lang}/login?next=/${lang}/account`);
 
-  const name = (user.user_metadata?.full_name as string | undefined) ?? user.email;
+  const profile = await getCurrentProfile();
+  const name =
+    profile?.fullName || (user.user_metadata?.full_name as string | undefined) || user.email;
   const since = new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(
     new Date(user.created_at),
   );
@@ -67,7 +71,79 @@ async function AccountDetails({ lang, t }: { lang: Locale; t: Dictionary }) {
           <dt className="text-xs text-muted-foreground">{t.auth.accountSince}</dt>
           <dd className="mt-1 text-sm font-medium">{since}</dd>
         </div>
+        {profile ? (
+          <>
+            <div>
+              <dt className="text-xs text-muted-foreground">{t.roles.role}</dt>
+              <dd className="mt-1 text-sm font-medium">{t.roles.roleNames[profile.role]}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">{t.roles.status}</dt>
+              <dd className="mt-1">
+                <span
+                  className={cn(
+                    "inline-flex rounded-sm px-2 py-0.5 text-xs font-medium",
+                    profile.status === "approved"
+                      ? "bg-olive/60 text-brass"
+                      : profile.status === "pending"
+                        ? "bg-brass/15 text-brass"
+                        : "bg-destructive/15 text-destructive",
+                  )}
+                >
+                  {t.roles.statusNames[profile.status]}
+                </span>
+              </dd>
+            </div>
+            {profile.military ? (
+              <div className="sm:col-span-2">
+                <dt className="text-xs text-muted-foreground">
+                  {t.roles.rank} · {t.roles.unit} · {t.roles.position}
+                </dt>
+                <dd className="mt-1 text-sm font-medium">
+                  {[profile.military.rank, profile.military.unit, profile.military.position].join(
+                    " · ",
+                  )}
+                </dd>
+              </div>
+            ) : null}
+            {profile.organizationName ? (
+              <div className="sm:col-span-2">
+                <dt className="text-xs text-muted-foreground">{t.roles.organizationName}</dt>
+                <dd className="mt-1 text-sm font-medium">{profile.organizationName}</dd>
+              </div>
+            ) : null}
+          </>
+        ) : null}
       </dl>
+      {profile && profile.status !== "approved" ? (
+        <div
+          role="status"
+          className="mt-6 rounded-sm border border-brass/40 bg-olive/20 p-4 text-sm"
+        >
+          <p className="font-medium">
+            {profile.status === "pending"
+              ? t.roles.pendingTitle
+              : profile.status === "rejected"
+                ? t.roles.rejectedTitle
+                : t.roles.suspendedTitle}
+          </p>
+          {profile.status === "pending" ? (
+            <p className="mt-1 text-muted-foreground">{t.roles.pendingText}</p>
+          ) : profile.statusReason ? (
+            <p className="mt-1 text-muted-foreground">
+              {t.roles.reason}: {profile.statusReason}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      {profile?.role === "admin" ? (
+        <Link
+          href={`/${lang}/admin`}
+          className={cn(buttonVariants({ size: "lg" }), "mt-6 rounded-md px-4")}
+        >
+          {t.admin.title}
+        </Link>
+      ) : null}
       <form action={signOut} className="mt-8">
         <input type="hidden" name="lang" value={lang} />
         <button

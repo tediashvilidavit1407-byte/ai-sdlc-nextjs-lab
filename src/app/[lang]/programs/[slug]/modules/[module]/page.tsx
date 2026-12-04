@@ -9,7 +9,7 @@ import { ProgramIcon } from "@/components/programs/program-icon";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { hasLocale, type Locale } from "@/i18n/config";
-import { requireUser } from "@/lib/auth/session";
+import { requireApproved } from "@/lib/auth/profile";
 import { PageLoading } from "@/components/site/page-loading";
 import { getPrinciples } from "@/lib/principles/queries";
 import {
@@ -73,7 +73,7 @@ async function ModuleContent({
   moduleSlug: string;
   t: Dictionary;
 }) {
-  await requireUser(lang, `/${lang}/programs/${slug}/modules/${moduleSlug}`);
+  await requireApproved(lang, `/${lang}/programs/${slug}/modules/${moduleSlug}`);
   const [program, principles, relatedSlugs] = await Promise.all([
     getProgramDetail(lang, slug),
     getPrinciples(lang),

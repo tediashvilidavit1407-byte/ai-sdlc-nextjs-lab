@@ -18,8 +18,8 @@ import {
 /**
  * Access model (spec 006):
  * - PUBLIC (anon key, shared cache): cards and teasers — title, lead, short_info, SEO, format columns.
- * - PRIVATE (user's session, never shared-cached): long_info, delivery_info, modules, outcomes,
- *   audiences, module links. The database refuses these to anonymous requests (RLS + column grants),
+ * - PRIVATE (user's session, never shared-cached, APPROVED users only — spec 007): long_info,
+ *   delivery_info (table program_private_translations), modules, outcomes, audiences, module links. The database refuses these to anonymous requests (RLS + column grants),
  *   so private data has NO seed fallback: on error we show nothing rather than leak content.
  */
 
@@ -32,6 +32,7 @@ const TEASER_SELECT = `id, slug, code, icon, sort_order, duration_days, group_si
   program_translations!inner(title, lead, short_info, seo_title, seo_description)`;
 const DETAIL_SELECT = `id, slug, code, icon, sort_order, duration_days, group_size_min, group_size_max, course_mode,
   program_translations!inner(*),
+  program_private_translations(long_info, delivery_info, locale),
   program_modules(id, slug, sort_order, program_module_translations(title, short_info, long_info, locale)),
   program_outcomes(sort_order, program_outcome_translations(text, locale)),
   program_audiences(sort_order, program_audience_translations(text, locale))`;
@@ -102,6 +103,7 @@ export async function getProgramDetail(locale: Locale, slug: string): Promise<Pr
     .select(DETAIL_SELECT)
     .eq("slug", slug)
     .eq("program_translations.locale", locale)
+    .eq("program_private_translations.locale", locale)
     .eq("program_modules.program_module_translations.locale", locale)
     .eq("program_outcomes.program_outcome_translations.locale", locale)
     .eq("program_audiences.program_audience_translations.locale", locale)

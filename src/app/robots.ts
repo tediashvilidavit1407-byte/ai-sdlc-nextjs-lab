@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           `/${l}/forgot-password`,
           `/${l}/reset-password`,
           `/${l}/programs/*/modules/`,
+          `/${l}/admin`,
         ]),
       ],
     },

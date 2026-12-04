@@ -54,7 +54,15 @@ const seeders = {
       ...program
     } of await load("programs")) {
       const id = await upsertRow("programs", program, "slug");
-      await upsertTranslations("program_translations", "program_id", id, translations);
+      // Public texts → program_translations; private texts → program_private_translations (spec 007).
+      const pub = {};
+      const priv = {};
+      for (const [locale, { long_info, delivery_info, ...rest }] of Object.entries(translations)) {
+        pub[locale] = rest;
+        priv[locale] = { long_info, delivery_info };
+      }
+      await upsertTranslations("program_translations", "program_id", id, pub);
+      await upsertTranslations("program_private_translations", "program_id", id, priv);
       await upsertChildren(id, modules, {
         table: "program_modules",
         conflict: "program_id,slug",

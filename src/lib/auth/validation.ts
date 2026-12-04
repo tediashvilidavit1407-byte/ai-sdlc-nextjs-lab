@@ -13,13 +13,15 @@ export type AuthMessageKey =
   | "errorMatch"
   | "errorExists"
   | "errorWeak"
-  | "errorRateLimit";
+  | "errorRateLimit"
+  | "errorRequired"
+  | "errorIdCard";
 
 export type AuthFormState = {
   status: "idle" | "error" | "check-email" | "sent" | "done";
   message?: AuthMessageKey;
-  fieldErrors?: Partial<Record<"name" | "email" | "password" | "confirm", AuthMessageKey>>;
-  values?: { name?: string; email?: string };
+  fieldErrors?: Partial<Record<string, AuthMessageKey>>;
+  values?: Record<string, string>;
 };
 
 export const initialAuthState: AuthFormState = { status: "idle" };
@@ -100,6 +102,38 @@ export const signUpSchema = z
     params: { weak: true },
   });
 
+/** Role-specific registration fields (spec 007). */
+const requiredText = (max: number) => z.string().trim().min(1).max(max);
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform((v) => v || null);
+
+export const militaryFieldsSchema = z.object({
+  rank: requiredText(80),
+  unit: requiredText(160),
+  position: requiredText(120),
+  serviceEmail: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(254)
+    .refine((v) => v === "" || z.string().email().safeParse(v).success)
+    .transform((v) => v || null),
+});
+
+export const generalFieldsSchema = z.discriminatedUnion("accountKind", [
+  z.object({ accountKind: z.literal("individual"), phone: optionalText(40) }),
+  z.object({
+    accountKind: z.literal("organization"),
+    organizationName: requiredText(160),
+    contactPosition: requiredText(120),
+    phone: optionalText(40),
+  }),
+]);
+
 export const forgotSchema = z.object({ email: z.string().trim().toLowerCase().email() });
 
 export const resetSchema = z
@@ -112,13 +146,20 @@ const fieldMessage: Record<string, AuthMessageKey> = {
   email: "errorEmail",
   password: "errorPassword",
   confirm: "errorMatch",
+  rank: "errorRequired",
+  unit: "errorRequired",
+  position: "errorRequired",
+  serviceEmail: "errorEmail",
+  organizationName: "errorRequired",
+  contactPosition: "errorRequired",
+  phone: "errorRequired",
 };
 
 /** Turns Zod issues into one message key per field. */
 export function toFieldErrors(error: z.ZodError): AuthFormState["fieldErrors"] {
   const out: AuthFormState["fieldErrors"] = {};
   for (const issue of error.issues) {
-    const field = String(issue.path[0]) as keyof NonNullable<AuthFormState["fieldErrors"]>;
+    const field = String(issue.path[0]);
     const weak = issue.code === "custom" && (issue as { params?: { weak?: boolean } }).params?.weak;
     if (fieldMessage[field] && !out[field]) out[field] = weak ? "errorWeak" : fieldMessage[field];
   }

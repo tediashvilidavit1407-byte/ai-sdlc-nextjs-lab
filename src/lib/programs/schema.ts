@@ -73,6 +73,7 @@ export type ProgramRow = {
   group_size_max?: number | null;
   course_mode?: string;
   program_translations: Tr[];
+  program_private_translations?: Tr[];
   program_modules?: (Child & { program_module_translations: Tr[] })[];
   program_outcomes?: (Child & { program_outcome_translations: Tr[] })[];
   program_audiences?: (Child & { program_audience_translations: Tr[] })[];
@@ -113,7 +114,7 @@ export function toProgram(row: ProgramRow): Program | null {
 
   const parsed = programSchema.safeParse({
     ...cardFields(row, t),
-    longInfo: t.long_info,
+    longInfo: row.program_private_translations?.[0]?.long_info ?? t.long_info,
     outcomes: texts(row.program_outcomes, "program_outcome_translations"),
     audience: texts(row.program_audiences, "program_audience_translations"),
     modules: [...(row.program_modules ?? [])]
@@ -137,7 +138,7 @@ export function toProgram(row: ProgramRow): Program | null {
       groupSizeMin: row.group_size_min ?? null,
       groupSizeMax: row.group_size_max ?? null,
       courseMode: row.course_mode ?? "onsite",
-      delivery: t.delivery_info ?? "",
+      delivery: row.program_private_translations?.[0]?.delivery_info ?? t.delivery_info ?? "",
     },
     seoTitle: t.seo_title,
     seoDescription: t.seo_description,

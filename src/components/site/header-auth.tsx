@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { LogIn, UserRound } from "lucide-react";
+import { LogIn, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { signOut } from "@/lib/auth/actions";
-import { createClient } from "@/lib/supabase/server";
+import { pendingCount } from "@/lib/admin/queries";
+import { getCurrentProfile } from "@/lib/auth/profile";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -32,12 +33,30 @@ export function GuestButtons({ lang, t }: { lang: Locale; t: Dictionary }) {
 
 /** Request-time part of the header: shows Account / Log out for signed-in users. */
 export async function HeaderAuth({ lang, t }: { lang: Locale; t: Dictionary }) {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  if (!data?.claims) return <GuestButtons lang={lang} t={t} />;
+  const profile = await getCurrentProfile();
+  if (!profile) return <GuestButtons lang={lang} t={t} />;
+  const isAdmin = profile.role === "admin" && profile.status === "approved";
+  const pending = isAdmin ? await pendingCount() : 0;
 
   return (
     <div className="flex items-center gap-2">
+      {isAdmin ? (
+        <Link
+          href={`/${lang}/admin`}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), base, "relative")}
+        >
+          <ShieldCheck data-icon="inline-start" />
+          <span className="hidden sm:inline">{t.admin.nav}</span>
+          {pending > 0 ? (
+            <span
+              aria-label={`${pending}`}
+              className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[10px] font-bold text-ink"
+            >
+              {pending}
+            </span>
+          ) : null}
+        </Link>
+      ) : null}
       <Link
         href={`/${lang}/account`}
         className={cn(buttonVariants({ variant: "outline", size: "lg" }), base)}

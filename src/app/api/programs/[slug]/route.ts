@@ -1,18 +1,25 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale } from "@/i18n/config";
-import { getSessionUser } from "@/lib/auth/session";
+import { getCurrentProfile } from "@/lib/auth/profile";
 import { getProgramDetail } from "@/lib/programs/queries";
 
 /**
- * GET /api/programs/[slug]?lang=ka — members only.
- * Requires a signed-in session (cookie); the database also refuses private rows to guests.
+ * GET /api/programs/[slug]?lang=ka — approved members only (401 guest, 403 not approved).
+ * The database also refuses private rows to anyone who is not approved.
  */
 export async function GET(request: NextRequest, { params }: RouteContext<"/api/programs/[slug]">) {
-  const user = await getSessionUser();
-  if (!user) {
+  const profile = await getCurrentProfile();
+  if (!profile) {
     return NextResponse.json(
       { error: "Authentication required." },
       { status: 401, headers: { "WWW-Authenticate": "Bearer", "Cache-Control": "no-store" } },
+    );
+  }
+
+  if (profile.status !== "approved") {
+    return NextResponse.json(
+      { error: "Account not approved yet.", status: profile.status },
+      { status: 403, headers: { "Cache-Control": "no-store" } },
     );
   }
 

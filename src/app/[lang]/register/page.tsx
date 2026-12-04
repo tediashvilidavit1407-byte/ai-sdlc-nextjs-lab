@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { AuthForm } from "@/components/auth/auth-form";
+import { RegisterForm } from "@/components/auth/register-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { safeNextPath } from "@/lib/auth/validation";
@@ -39,24 +39,35 @@ export default async function RegisterPage({
         </>
       }
     >
-      <Suspense fallback={<AuthForm mode="register" lang={lang} t={t.auth} />}>
-        <RegisterForm lang={lang} t={t.auth} searchParams={searchParams} />
+      <Suspense
+        fallback={
+          <RegisterForm lang={lang} t={t.auth} r={t.roles as unknown as Record<string, string>} />
+        }
+      >
+        <RegisterWithNext
+          lang={lang}
+          t={t.auth}
+          r={t.roles as unknown as Record<string, string>}
+          searchParams={searchParams}
+        />
       </Suspense>
     </AuthShell>
   );
 }
 
 /** Reads ?next= (where to return after confirming the email) inside a Suspense boundary. */
-async function RegisterForm({
+async function RegisterWithNext({
   lang,
   t,
+  r,
   searchParams,
 }: {
   lang: Locale;
   t: Record<string, string>;
+  r: Record<string, string>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
   const next = safeNextPath(sp.next, `/${lang}/account`);
-  return <AuthForm mode="register" lang={lang} next={next} t={t} />;
+  return <RegisterForm lang={lang} next={next} t={t} r={r} />;
 }

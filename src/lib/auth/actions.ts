@@ -3,9 +3,13 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AuthError } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { checkIdCard } from "./id-card";
 import {
   forgotSchema,
+  generalFieldsSchema,
+  militaryFieldsSchema,
   readLocale,
   resetSchema,
   safeNextPath,
@@ -64,31 +68,62 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   const lang = readLocale(formData.get("lang"));
   if (isBot(formData)) return { status: "check-email" };
 
-  const values = {
-    name: String(formData.get("name") ?? ""),
-    email: String(formData.get("email") ?? ""),
+  const str = (k: string) => String(formData.get(k) ?? "");
+  const accountType = str("accountType") === "military" ? "military" : "general";
+  const values: Record<string, string> = {
+    name: str("name"),
+    email: str("email"),
+    accountType,
+    accountKind: str("accountKind") === "organization" ? "organization" : "individual",
+    organizationName: str("organizationName"),
+    contactPosition: str("contactPosition"),
+    phone: str("phone"),
+    rank: str("rank"),
+    unit: str("unit"),
+    position: str("position"),
+    serviceEmail: str("serviceEmail"),
   };
-  const parsed = signUpSchema.safeParse({
-    ...values,
+
+  // 1. Validate everything before creating anything.
+  const base = signUpSchema.safeParse({
+    name: values.name,
+    email: values.email,
     password: formData.get("password"),
     confirm: formData.get("confirm"),
   });
-  if (!parsed.success) {
-    return {
-      status: "error",
-      message: "errorFields",
-      fieldErrors: toFieldErrors(parsed.error),
-      values,
-    };
+  const extra =
+    accountType === "military"
+      ? militaryFieldsSchema.safeParse(values)
+      : generalFieldsSchema.safeParse(values);
+  const idCard = accountType === "military" ? await checkIdCard(formData.get("idCard")) : null;
+
+  const fieldErrors = {
+    ...(base.success ? {} : toFieldErrors(base.error)),
+    ...(extra.success ? {} : toFieldErrors(extra.error)),
+    ...(idCard && !idCard.ok ? { idCard: "errorIdCard" as const } : {}),
+  };
+  if (!base.success || !extra.success || (idCard && !idCard.ok)) {
+    return { status: "error", message: "errorFields", fieldErrors, values };
   }
 
+  // 2. Create the account. Role metadata is only a request: the database trigger accepts
+  //    'general' or 'military' and never 'admin'; every account starts as 'pending'.
+  const ext = extra.data as Record<string, string | null>;
   const next = safeNextPath(formData.get("next"), `/${lang}/account`);
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
-    email: parsed.data.email,
-    password: parsed.data.password,
+    email: base.data.email,
+    password: base.data.password,
     options: {
-      data: { full_name: parsed.data.name, locale: lang },
+      data: {
+        full_name: base.data.name,
+        locale: lang,
+        account_type: accountType,
+        account_kind: accountType === "general" ? ext.accountKind : null,
+        organization_name: ext.organizationName ?? null,
+        contact_position: ext.contactPosition ?? null,
+        phone: ext.phone ?? null,
+      },
       emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });
@@ -99,11 +134,38 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     return { status: "error", message, values };
   }
   // With email confirmation on, an existing address comes back as a user without identities.
-  if (data.user && data.user.identities?.length === 0) {
+  if (!data.user || data.user.identities?.length === 0) {
     return { status: "error", message: "errorExists", values };
   }
-  if (data.session) redirect(next);
 
+  // 3. Military verification: store the ID card photo in the private bucket and the service
+  //    details in military_profiles (server-side, service role; only admins can read them).
+  if (accountType === "military" && idCard?.ok) {
+    const admin = createAdminClient();
+    const userId = data.user.id;
+    const path = `${userId}/id-card-${crypto.randomUUID()}.${idCard.ext}`;
+    const upload = await admin.storage
+      .from("military-ids")
+      .upload(path, idCard.bytes, { contentType: idCard.mime, upsert: false });
+    const insert = upload.error
+      ? upload
+      : await admin.from("military_profiles").insert({
+          user_id: userId,
+          rank: ext.rank,
+          unit: ext.unit,
+          position: ext.position,
+          service_email: ext.serviceEmail,
+          id_card_path: path,
+        });
+    if (insert.error) {
+      console.error(`[signup] military verification failed: ${insert.error.message}`);
+      await admin.storage.from("military-ids").remove([path]);
+      await admin.auth.admin.deleteUser(userId); // no half-registered accounts
+      return { status: "error", message: "errorGeneric", values };
+    }
+  }
+
+  if (data.session) redirect(next);
   return { status: "check-email" };
 }
 

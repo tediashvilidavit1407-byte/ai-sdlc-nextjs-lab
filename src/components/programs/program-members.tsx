@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Lock, MapPin } from "lucide-react";
+import { ArrowRight, Clock, Lock, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import { getSessionUser } from "@/lib/auth/session";
+import { getCurrentProfile } from "@/lib/auth/profile";
 import { getProgramDetail } from "@/lib/programs/queries";
 
 /**
@@ -21,8 +21,12 @@ export async function ProgramMembersContent({
   t: Dictionary;
 }) {
   const path = `/${lang}/programs/${slug}`;
-  const user = await getSessionUser();
-  const program = user ? await getProgramDetail(lang, slug) : null;
+  const profile = await getCurrentProfile();
+  if (!profile) return <LockedNotice lang={lang} path={path} t={t} />;
+  // Signed in but not (yet) approved by the administrator: explain the status.
+  if (profile.status !== "approved")
+    return <StatusNotice lang={lang} status={profile.status} t={t} />;
+  const program = await getProgramDetail(lang, slug);
   if (!program) return <LockedNotice lang={lang} path={path} t={t} />;
 
   return (
@@ -147,6 +151,51 @@ function LockedNotice({ lang, path, t }: { lang: Locale; path: string; t: Dictio
               {t.auth.register}
             </Link>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatusNotice({
+  lang,
+  status,
+  t,
+}: {
+  lang: Locale;
+  status: "pending" | "rejected" | "suspended";
+  t: Dictionary;
+}) {
+  const title =
+    status === "pending"
+      ? t.roles.pendingTitle
+      : status === "rejected"
+        ? t.roles.rejectedTitle
+        : t.roles.suspendedTitle;
+  return (
+    <section className="py-20">
+      <div className="mx-auto max-w-3xl px-5">
+        <div
+          role="status"
+          className="rounded-sm border border-brass/40 bg-card p-8 text-center sm:p-10"
+        >
+          <span className="mx-auto grid size-12 place-items-center rounded-full border border-brass/50 bg-olive/60 text-brass">
+            <Clock className="size-5" aria-hidden="true" />
+          </span>
+          <p className="caps mt-5 font-mono text-xs text-brass">{t.roles.statusNames[status]}</p>
+          <h2 className="mt-2 font-heading text-2xl font-semibold">{title}</h2>
+          {status === "pending" ? (
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{t.roles.pendingText}</p>
+          ) : null}
+          <Link
+            href={`/${lang}/account`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "mt-8 h-11 rounded-md px-5",
+            )}
+          >
+            {t.auth.account}
+          </Link>
         </div>
       </div>
     </section>
