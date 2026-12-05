@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getPage } from "@/lib/pages/queries";
 import { currentYear, getSiteSettings } from "@/lib/site/settings";
-import { SITE_URL } from "@/lib/seo";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 import { getDictionary } from "./dictionaries";
 import "../globals.css";
 
@@ -49,6 +49,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: home.seoTitle,
     description: home.seoDescription,
     applicationName: site.brandName,
+    openGraph: { siteName: site.brandName, images: [{ ...OG_IMAGE, alt: site.brandName }] },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   };
 }
 

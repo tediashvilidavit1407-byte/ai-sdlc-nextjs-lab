@@ -17,6 +17,9 @@ export const SITE_URL = (
   "http://localhost:3000"
 ).replace(/\/$/, "");
 
+/** Social preview image (1200x630) served from /public; shared by every page. */
+export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630 } as const;
+
 const ogLocale: Record<Locale, string> = { ka: "ka_GE", en: "en_US", ru: "ru_RU" };
 
 /** Canonical URL, hreflang alternates (incl. x-default) and Open Graph for a localized path. */
@@ -51,7 +54,9 @@ export function pageMetadata({
       url: `/${lang}${path}`,
       locale: ogLocale[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
+      images: [{ ...OG_IMAGE, alt: title }],
     },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   };
 }
 

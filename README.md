@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Military Psychology Training · trilingual training platform
 
-## Getting Started
+**Live:** [ncoapa.vercel.app](https://ncoapa.vercel.app) · Georgian / English / Russian
 
-First, run the development server:
+A full-stack Next.js platform for professional psychological training programmes for military
+personnel and leaders: operational resilience, military leadership and Mission Command. It
+pairs a public, SEO-ready marketing site with a members-only area, role-based registration and
+an admin panel, all driven by content stored in Supabase.
+
+Built as a practice lab for an **AI-native software development lifecycle**: every feature went
+through intent, spec, plan and review steps (see [`specs/`](specs) and [`docs/adr/`](docs/adr))
+with Claude as a pair engineer.
+
+![Home page](docs/screenshots/home-en.jpg)
+
+| Programmes                                      | Mobile (Georgian)                                                                         |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ![Programmes](docs/screenshots/programs-en.jpg) | <img src="docs/screenshots/mobile-ka.jpg" width="260" alt="Mobile home page in Georgian"> |
+
+## Features
+
+- **Three languages** (`/ka`, `/en`, `/ru`) with hreflang, canonical URLs, sitemap, robots and
+  schema.org JSON-LD (Course, BreadcrumbList).
+- **Database-driven content**: programmes, modules, outcomes, principles, pages and site settings
+  live in normalized Supabase tables (unique id + slug, short and long info per entity).
+- **Auth and roles**: email/password sign-up with NIST-style password rules and password reset.
+  Accounts are _general_ (individual or organization), _military_ (rank, unit, position and an
+  ID-card photo in a private storage bucket) or _admin_.
+- **Approval workflow**: every new account starts as `pending`; members-only content opens after
+  an admin approves it. Admin actions are recorded in an audit log.
+- **Security**: Row Level Security and column grants in Postgres, server-side session checks in
+  the Next.js proxy, service-role key used only on the server, security headers.
+- **Admin panel**: approve or reject accounts, review military verification, and manage a photo
+  library (EXIF and GPS data stripped with `sharp` on upload).
+- **Design**: dark "tactical" visual language, CSS-only motion and view transitions, responsive
+  down to small phones.
+
+## Tech stack
+
+| Area       | Tools                                                                |
+| ---------- | -------------------------------------------------------------------- |
+| Framework  | Next.js 16 (App Router, Server Components, Server Actions), React 19 |
+| Language   | TypeScript                                                           |
+| Styling    | Tailwind CSS 4, Base UI / shadcn components, lucide icons            |
+| Backend    | Supabase (Postgres, Auth, Storage, RLS)                              |
+| Validation | Zod                                                                  |
+| Testing    | Vitest (unit), Playwright (end-to-end)                               |
+| Quality    | ESLint, Prettier, TypeScript                                         |
+| Hosting    | Vercel (auto-deploys from `main`)                                    |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # fill in your Supabase URL and keys
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply the SQL files in [`supabase/migrations/`](supabase/migrations) to your Supabase project,
+then seed the content:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+node --env-file=.env.local scripts/seed-content.mjs
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Quality gate: `pnpm check` (typecheck, lint, format check and unit tests).
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Name                                   | Where           | Purpose                               |
+| -------------------------------------- | --------------- | ------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | client + server | Supabase project URL                  |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | client + server | Public key, protected by RLS          |
+| `SUPABASE_SERVICE_ROLE_KEY`            | server only     | Admin actions; never exposed to users |
+| `NEXT_PUBLIC_SITE_URL`                 | client + server | Public origin for canonical/OG links  |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/[lang]/     localized routes (home, programs, principles, auth, account, admin)
+src/lib/            data access, auth, SEO, media processing, Supabase clients
+supabase/           SQL migrations and seed content
+specs/, docs/adr/   feature specs and architecture decision records
+```
