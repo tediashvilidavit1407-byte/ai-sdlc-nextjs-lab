@@ -2,10 +2,20 @@ import type { Metadata } from "next";
 import { locales, type Locale } from "@/i18n/config";
 import type { Crumb } from "@/components/site/page-hero";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/$/,
-  "",
-);
+/**
+ * Public origin used for canonical URLs, Open Graph, sitemap and JSON-LD.
+ * Order: explicit NEXT_PUBLIC_SITE_URL, then Vercel's production domain (set automatically
+ * at build time on Vercel), then localhost for local development.
+ */
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : undefined;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  vercelProductionUrl ??
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 const ogLocale: Record<Locale, string> = { ka: "ka_GE", en: "en_US", ru: "ru_RU" };
 
