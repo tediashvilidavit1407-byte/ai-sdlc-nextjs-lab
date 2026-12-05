@@ -48,3 +48,6 @@ next-env.d.ts
 
 # local logs
 /logs
+
+# editor/Office lock files
+~$*
