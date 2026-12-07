@@ -69,6 +69,7 @@ export default async function ProgramsPage({ params }: PageProps<"/[lang]/progra
               lang={lang}
               program={program}
               cta={t.programPage.viewProgram}
+              headingLevel="h2"
             />
           ))}
         </div>
