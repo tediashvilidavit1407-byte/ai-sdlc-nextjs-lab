@@ -29,6 +29,7 @@ export type AdminAccount = {
     position: string;
     serviceEmail: string | null;
     hasIdCard: boolean;
+    idConsentAt: string | null;
   } | null;
 };
 
@@ -40,7 +41,7 @@ export async function listAccounts(filter: StatusFilter): Promise<AdminAccount[]
   let query = supabase
     .from("profiles")
     .select(
-      "id, role, account_kind, portal, full_name, phone, organization_name, contact_position, status, status_reason, created_at, reviewed_at, military_profiles(rank, unit, position, service_email, id_card_path)",
+      "id, role, account_kind, portal, full_name, phone, organization_name, contact_position, status, status_reason, created_at, reviewed_at, military_profiles(rank, unit, position, service_email, id_card_path, id_consent_at)",
     )
     .order("created_at", { ascending: false })
     .limit(200);
@@ -59,6 +60,7 @@ export async function listAccounts(filter: StatusFilter): Promise<AdminAccount[]
           position: string;
           service_email: string | null;
           id_card_path: string | null;
+          id_consent_at: string | null;
         }
       | null
       | undefined;
@@ -83,6 +85,7 @@ export async function listAccounts(filter: StatusFilter): Promise<AdminAccount[]
             position: m.position,
             serviceEmail: m.service_email,
             hasIdCard: Boolean(m.id_card_path),
+            idConsentAt: m.id_consent_at,
           }
         : null,
     };

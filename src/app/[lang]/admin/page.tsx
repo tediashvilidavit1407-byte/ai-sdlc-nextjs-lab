@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Building2, IdCard, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { IdConsentForm } from "@/components/admin/id-consent-form";
 import { ReviewForm } from "@/components/admin/review-form";
 import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
@@ -182,6 +183,23 @@ async function AdminContent({
                   ) : (
                     <p className="mt-4 text-sm text-destructive">{t.admin.noIdCard}</p>
                   )
+                ) : null}
+
+                {a.role === "military" && a.military ? (
+                  <IdConsentForm
+                    lang={lang}
+                    userId={a.id}
+                    hasConsent={Boolean(a.military.idConsentAt)}
+                    consentLabel={
+                      a.military.idConsentAt
+                        ? t.admin.idConsentGiven.replace(
+                            "{date}",
+                            date.format(new Date(a.military.idConsentAt)),
+                          )
+                        : t.admin.idConsentMissing
+                    }
+                    t={t.admin as unknown as Record<string, string>}
+                  />
                 ) : null}
 
                 {a.role !== "admin" ? (
