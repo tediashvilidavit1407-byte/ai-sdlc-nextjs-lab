@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { CircleCheck } from "lucide-react";
@@ -122,6 +123,15 @@ export function ContactForm({
         />
       </Field>
       <Submit label={t.submit} pending={t.sending} />
+      <p className="text-xs text-muted-foreground">
+        {t.consentText}{" "}
+        <Link
+          href={`/${lang}/privacy`}
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          {t.consentLink}
+        </Link>
+      </p>
     </form>
   );
 }
