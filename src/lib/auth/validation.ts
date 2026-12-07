@@ -18,7 +18,7 @@ export type AuthMessageKey =
   | "errorIdCard";
 
 export type AuthFormState = {
-  status: "idle" | "error" | "check-email" | "sent" | "done";
+  status: "idle" | "error" | "check-email" | "received" | "sent" | "done";
   message?: AuthMessageKey;
   fieldErrors?: Partial<Record<string, AuthMessageKey>>;
   values?: Record<string, string>;

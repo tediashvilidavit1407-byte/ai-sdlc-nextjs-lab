@@ -67,7 +67,7 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
 
 export async function signUp(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const lang = readLocale(formData.get("lang"));
-  if (isBot(formData)) return { status: "check-email" };
+  if (isBot(formData)) return { status: "received" };
 
   const str = (k: string) => String(formData.get(k) ?? "");
   const accountType = str("accountType") === "military" ? "military" : "general";
@@ -132,15 +132,13 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     },
   });
 
+  // SEC-003: an existing address gets the same answer as a new one (no account enumeration).
   if (error) {
-    const message =
-      error.code === "user_already_exists" ? "errorExists" : authMessage(error, "errorGeneric");
-    return { status: "error", message, values };
+    if (error.code === "user_already_exists") return { status: "received" };
+    return { status: "error", message: authMessage(error, "errorGeneric"), values };
   }
   // With email confirmation on, an existing address comes back as a user without identities.
-  if (!data.user || data.user.identities?.length === 0) {
-    return { status: "error", message: "errorExists", values };
-  }
+  if (!data.user || data.user.identities?.length === 0) return { status: "received" };
 
   // 3. Military verification: store the ID card photo in the private bucket and the service
   //    details in military_profiles (server-side, service role; only admins can read them).
@@ -169,8 +167,9 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     }
   }
 
-  if (data.session) redirect(next);
-  return { status: "check-email" };
+  // SEC-003: no automatic sign-in after registration; every account waits for approval.
+  if (data.session) await supabase.auth.signOut();
+  return { status: "received" };
 }
 
 /** Sends a password-reset link. Always reports success so emails cannot be enumerated. */
