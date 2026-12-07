@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { checkIdCard } from "./id-card";
 import { stripIdCardMetadata } from "./id-card-image";
+import { REGISTRATION_OPEN } from "./registration";
 import {
   forgotSchema,
   generalFieldsSchema,
@@ -67,6 +68,7 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
 
 export async function signUp(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const lang = readLocale(formData.get("lang"));
+  if (!REGISTRATION_OPEN) return { status: "error", message: "errorRegistrationClosed" };
   if (isBot(formData)) return { status: "check-email" };
 
   const str = (k: string) => String(formData.get(k) ?? "");
@@ -134,7 +136,11 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
 
   if (error) {
     const message =
-      error.code === "user_already_exists" ? "errorExists" : authMessage(error, "errorGeneric");
+      error.code === "user_already_exists"
+        ? "errorExists"
+        : error.code === "signup_disabled"
+          ? "errorRegistrationClosed"
+          : authMessage(error, "errorGeneric");
     return { status: "error", message, values };
   }
   // With email confirmation on, an existing address comes back as a user without identities.
