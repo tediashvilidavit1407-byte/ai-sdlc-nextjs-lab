@@ -6,7 +6,7 @@ import { Building2, MailCheck, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { signUp } from "@/lib/auth/actions";
-import { initialAuthState, type AuthMessageKey } from "@/lib/auth/validation";
+import { initialAuthState, type AuthMessageKey } from "@/lib/auth/state";
 import type { Locale } from "@/i18n/config";
 
 type Texts = Record<string, string>;
