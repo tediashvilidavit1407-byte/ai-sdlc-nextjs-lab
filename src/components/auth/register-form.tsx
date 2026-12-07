@@ -39,13 +39,13 @@ export function RegisterForm({
     return key ? (r[key] ?? t[key]) : undefined;
   };
 
-  if (state.status === "check-email") {
+  // SEC-003: one answer for every submission, new or existing address.
+  if (state.status === "received") {
     return (
       <div role="status" className="rounded-sm border border-brass/40 bg-olive/25 p-6">
         <MailCheck className="size-6 text-brass" aria-hidden="true" />
-        <h2 className="mt-4 font-heading text-xl font-semibold">{t.checkEmailTitle}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.checkEmailText}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.pendingText}</p>
+        <h2 className="mt-4 font-heading text-xl font-semibold">{r.receivedTitle}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.receivedText}</p>
       </div>
     );
   }

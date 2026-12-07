@@ -187,6 +187,9 @@ const en = {
       rejected: "Rejected",
       suspended: "Suspended",
     } as Record<string, string>,
+    receivedTitle: "Application received",
+    receivedText:
+      "If the details are valid, your application has been recorded. If we sent you a confirmation link, open it. An administrator reviews every new account; you can sign in once it is approved.",
     pendingTitle: "Your account is under review",
     pendingText:
       "An administrator checks every new account. You will get access to the full programs as soon as your account is approved.",
