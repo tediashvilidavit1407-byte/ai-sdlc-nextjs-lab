@@ -44,7 +44,7 @@ async function MediaContent({ lang, t }: { lang: Locale; t: Dictionary }) {
         <AdminNav
           lang={lang}
           current="media"
-          labels={{ users: t.admin.users, photos: t.admin.photos }}
+          labels={{ users: t.admin.users, photos: t.admin.photos, contacts: t.admin.contacts }}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.mediaTitle}</h2>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t.admin.mediaIntro}</p>
