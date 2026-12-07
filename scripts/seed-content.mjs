@@ -1,5 +1,5 @@
 // Upserts site content from supabase/seed/*.json into Supabase.
-// Usage: node --env-file=.env.local scripts/seed-content.mjs [programs|principles|pages|site_settings]
+// Usage: node --env-file=.env.local scripts/seed-content.mjs [programs|principles|pages|relations|trainers|site_settings]
 // Uses the service role key (server-side only); never print it.
 import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
@@ -145,6 +145,29 @@ const seeders = {
       }
     }
     console.log(`✓ relations (${count} links)`);
+  },
+
+  /** Trainers and their program links (run after programs exist). */
+  async trainers() {
+    for (const { translations, programs = [], ...trainer } of await load("trainers")) {
+      const id = await upsertRow("trainers", trainer, "slug");
+      await upsertTranslations("trainer_translations", "trainer_id", id, translations);
+      for (const programSlug of programs) {
+        const { data, error } = await db
+          .from("programs")
+          .select("id")
+          .eq("slug", programSlug)
+          .single();
+        if (error) throw new Error(`programs/${programSlug}: ${error.message}`);
+        const { error: linkError } = await db
+          .from("program_trainers")
+          .upsert({ program_id: data.id, trainer_id: id });
+        if (linkError) throw new Error(`program_trainers: ${linkError.message}`);
+      }
+      console.log(
+        `✓ trainers/${trainer.slug} (${programs.length} programs, published=${trainer.published})`,
+      );
+    }
   },
 
   async site_settings() {

@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "davit-tediashvili",
+    "photo_url": "/trainers/davit-tediashvili.webp",
+    "sort_order": 1,
+    "published": false,
+    "programs": ["military-psychology", "military-leadership", "mission-command"],
+    "translations": {
+      "ka": {
+        "name": "დავით თედიაშვილი",
+        "role": "უფროსი სერჟანტი · პროგრამის ხელმძღვანელი",
+        "short_info": "15 წლიანი სამხედრო ნამსახურეობა. სამხედრო ფსიქოლოგია, მენტორობა და კონსულტაცია.",
+        "long_info": "15 წლიანი სამხედრო ნამსახურეობა. გავლილი აქვს საწყისი ლიდერის კურსი (სლოვენია) და საშუალო ლიდერის კურსი (გერმანია, შვეიცარია). მიმართულებები: სამხედრო ფსიქოლოგია, მენტორობა და კონსულტაცია. პროგრამის ხელმძღვანელი."
+      },
+      "en": {
+        "name": "Davit Tediashvili",
+        "role": "Senior Sergeant · Program Director",
+        "short_info": "15 years of military service. Military psychology, mentoring and consulting.",
+        "long_info": "15 years of military service. Completed the Basic Leader Course (Slovenia) and the Intermediate Leader Course (Germany, Switzerland). Focus areas: military psychology, mentoring and consulting. Program director."
+      },
+      "ru": {
+        "name": "Давид Тедиашвили",
+        "role": "Старший сержант · руководитель программы",
+        "short_info": "15 лет военной службы. Военная психология, наставничество и консультирование.",
+        "long_info": "15 лет военной службы. Окончил базовый курс лидера (Словения) и средний курс лидера (Германия, Швейцария). Направления: военная психология, наставничество и консультирование. Руководитель программы."
+      }
+    }
+  }
+]
