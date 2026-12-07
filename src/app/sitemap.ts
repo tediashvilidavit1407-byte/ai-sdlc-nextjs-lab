@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/approach",
     "/formats",
     "/contact",
+    "/privacy",
   ];
 
   return paths.flatMap((path) =>
