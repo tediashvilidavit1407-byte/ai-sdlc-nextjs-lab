@@ -1,10 +1,10 @@
 "use server";
 
 import { readLocale } from "@/lib/auth/validation";
-import { publicClient } from "@/lib/supabase/public";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { contactFieldErrors, contactSchema, type ContactFormState } from "./validation";
 
-/** Stores a contact request. Uses the public key: RLS allows insert only, never read. */
+/** Stores a contact request after validation and the honeypot, through the server (service role). */
 export async function submitContact(
   _prev: ContactFormState,
   formData: FormData,
@@ -29,7 +29,8 @@ export async function submitContact(
     };
   }
 
-  const { error } = await publicClient()
+  // SEC-002: insert through the server (service role); the public API no longer accepts it.
+  const { error } = await createAdminClient()
     .from("contact_requests")
     .insert({
       full_name: parsed.data.name,
