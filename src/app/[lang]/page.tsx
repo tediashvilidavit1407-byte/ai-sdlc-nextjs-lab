@@ -102,7 +102,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               src={heroPhoto.src}
               alt=""
               fill
-              priority
+              preload
+              loading="eager"
+              fetchPriority="high"
               sizes="100vw"
               placeholder="blur"
               blurDataURL={heroPhoto.blurDataUrl}

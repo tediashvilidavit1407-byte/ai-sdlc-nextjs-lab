@@ -44,7 +44,12 @@ export function ProgramCard({
         <span className="grid size-11 place-items-center rounded-sm bg-olive/60 text-brass">
           <ProgramIcon name={program.icon} className="size-5" />
         </span>
-        <span className="font-mono text-3xl text-foreground/10">{program.code}</span>
+        {/* Decorative watermark number: drawn via CSS so it is not text for contrast checks or screen readers. */}
+        <span
+          aria-hidden="true"
+          data-code={program.code}
+          className="font-mono text-3xl text-foreground/10 before:content-[attr(data-code)]"
+        />
       </div>
       <h3 className="mt-6 font-heading text-2xl font-semibold">
         <Link
