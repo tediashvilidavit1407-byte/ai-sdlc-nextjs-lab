@@ -6,6 +6,7 @@ import type { AuthError } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { checkIdCard } from "./id-card";
+import { stripIdCardMetadata } from "./id-card-image";
 import {
   forgotSchema,
   generalFieldsSchema,
@@ -96,13 +97,16 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
       ? militaryFieldsSchema.safeParse(values)
       : generalFieldsSchema.safeParse(values);
   const idCard = accountType === "military" ? await checkIdCard(formData.get("idCard")) : null;
+  // PII-002: keep no EXIF/GPS metadata. A file that cannot be decoded counts as invalid.
+  const idCardJpeg = idCard?.ok ? await stripIdCardMetadata(idCard.bytes).catch(() => null) : null;
+  const idCardBad = idCard !== null && (!idCard.ok || !idCardJpeg);
 
   const fieldErrors = {
     ...(base.success ? {} : toFieldErrors(base.error)),
     ...(extra.success ? {} : toFieldErrors(extra.error)),
-    ...(idCard && !idCard.ok ? { idCard: "errorIdCard" as const } : {}),
+    ...(idCardBad ? { idCard: "errorIdCard" as const } : {}),
   };
-  if (!base.success || !extra.success || (idCard && !idCard.ok)) {
+  if (!base.success || !extra.success || idCardBad) {
     return { status: "error", message: "errorFields", fieldErrors, values };
   }
 
@@ -140,13 +144,13 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
 
   // 3. Military verification: store the ID card photo in the private bucket and the service
   //    details in military_profiles (server-side, service role; only admins can read them).
-  if (accountType === "military" && idCard?.ok) {
+  if (accountType === "military" && idCardJpeg) {
     const admin = createAdminClient();
     const userId = data.user.id;
-    const path = `${userId}/id-card-${crypto.randomUUID()}.${idCard.ext}`;
+    const path = `${userId}/id-card-${crypto.randomUUID()}.jpg`;
     const upload = await admin.storage
       .from("military-ids")
-      .upload(path, idCard.bytes, { contentType: idCard.mime, upsert: false });
+      .upload(path, idCardJpeg, { contentType: "image/jpeg", upsert: false });
     const insert = upload.error
       ? upload
       : await admin.from("military_profiles").insert({
