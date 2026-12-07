@@ -79,12 +79,14 @@ export async function reviewAccount(_prev: ReviewState, formData: FormData): Pro
     return { status: "error", message: "error" };
   }
 
-  await supabase.from("audit_log").insert({
+  const { error: logError } = await supabase.from("audit_log").insert({
     actor_id: admin.id,
     target_user_id: userId,
     action,
     details: { reason, name: updated.full_name },
   });
+  // SEC-009: the decision is saved; a missing trail must at least reach the server log.
+  if (logError) console.error(`[admin] audit log failed for ${action}: ${logError.message}`);
 
   revalidatePath(`/${lang}/admin`);
   return { status: "done" };
@@ -130,12 +132,13 @@ export async function setIdConsent(_prev: ReviewState, formData: FormData): Prom
     return { status: "error", message: "error" };
   }
 
-  await supabase.from("audit_log").insert({
+  const { error: logError } = await supabase.from("audit_log").insert({
     actor_id: admin.id,
     target_user_id: userId,
     action: record ? "id_consent_recorded" : "id_consent_withdrawn",
     details: {},
   });
+  if (logError) console.error(`[admin] audit log failed for id consent: ${logError.message}`);
 
   revalidatePath(`/${lang}/admin`);
   return { status: "done" };

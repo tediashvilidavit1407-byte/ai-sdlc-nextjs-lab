@@ -1,0 +1,5 @@
+# Security contact for ncoapa.vercel.app (RFC 9116). Please report vulnerabilities privately.
+Contact: https://ncoapa.vercel.app/en/contact
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: ka, en, ru
+Canonical: https://ncoapa.vercel.app/.well-known/security.txt

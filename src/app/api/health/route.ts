@@ -1,30 +1,22 @@
 import { NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
-/** GET /api/health — checks that the Supabase auth service and database respond. Never returns keys. */
+/**
+ * GET /api/health: uptime probe (audit SEC-006). One light public read with the
+ * publishable key, no service role. Publicly it says only ok / degraded; details go to the log.
+ */
 export async function GET() {
-  const checks: Record<string, "ok" | string> = {};
-
+  let healthy = false;
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.getSession();
-    checks.auth = error ? error.message : "ok";
+    const { error } = await supabase.from("site_settings").select("id").limit(1);
+    if (error) console.error(`[health] database check failed: ${error.message}`);
+    healthy = !error;
   } catch (e) {
-    checks.auth = e instanceof Error ? e.message : "error";
+    console.error(`[health] database check threw: ${e instanceof Error ? e.message : e}`);
   }
-
-  try {
-    const admin = createAdminClient();
-    const { error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1 });
-    checks.database = error ? error.message : "ok";
-  } catch (e) {
-    checks.database = e instanceof Error ? e.message : "error";
-  }
-
-  const healthy = Object.values(checks).every((v) => v === "ok");
   return NextResponse.json(
-    { status: healthy ? "ok" : "degraded", checks },
-    { status: healthy ? 200 : 503 },
+    { status: healthy ? "ok" : "degraded" },
+    { status: healthy ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 }
