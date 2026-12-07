@@ -67,6 +67,18 @@ describe("admin review (audit SEC-003/004, ID consent, TEST-001)", () => {
     });
   });
 
+  it("logs when the audit trail cannot be written (SEC-009)", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const ok = target("general", null);
+    db = mockSupabase((call) =>
+      call.table === "audit_log" ? { error: { message: "denied" } } : ok(call),
+    );
+    const res = await reviewAccount(idle, form({ userId: USER, action: "suspend", lang: "en" }));
+    expect(res).toEqual({ status: "done" });
+    expect(log).toHaveBeenCalledWith(expect.stringContaining("audit log failed"));
+    log.mockRestore();
+  });
+
   it("never updates admin accounts from the panel", async () => {
     await reviewAccount(idle, form({ userId: USER, action: "suspend", lang: "en" }));
     const update = db.calls.find((c) => arg(c, "update"));
