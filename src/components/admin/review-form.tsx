@@ -73,7 +73,11 @@ export function ReviewForm({
         </p>
       ) : state.status === "error" ? (
         <p role="alert" className="text-xs text-destructive">
-          {state.message === "selfLock" ? t.selfLock : "Error"}
+          {state.message === "selfLock"
+            ? t.selfLock
+            : state.message === "consentRequired"
+              ? t.consentRequired
+              : "Error"}
         </p>
       ) : null}
     </form>

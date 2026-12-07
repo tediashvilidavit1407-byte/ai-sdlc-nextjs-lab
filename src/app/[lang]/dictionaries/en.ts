@@ -213,6 +213,13 @@ const en = {
     viewIdCard: "View ID card",
     noIdCard: "No ID card photo",
     idCardDeleted: "ID card photo deleted after the decision (7 days).",
+    idConsent: "ID consent",
+    idConsentGiven: "Recorded {date}",
+    idConsentMissing:
+      "Not recorded. A military account can be approved only after the consent is recorded.",
+    recordConsent: "Record consent",
+    withdrawConsent: "Withdraw consent",
+    consentRequired: "Record the military ID consent first.",
     militaryNoProfile:
       "Warning: military role without service details or ID card. The account was created outside the registration form; do not approve it without checking.",
     approve: "Approve",
