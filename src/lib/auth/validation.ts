@@ -1,31 +1,9 @@
 import { z } from "zod";
 import { defaultLocale, hasLocale, type Locale } from "@/i18n/config";
 
-/** Message keys resolved against the `auth` dictionary on the client. */
-export type AuthMessageKey =
-  | "errorInvalid"
-  | "errorEmailNotConfirmed"
-  | "errorGeneric"
-  | "errorFields"
-  | "errorName"
-  | "errorEmail"
-  | "errorPassword"
-  | "errorMatch"
-  | "errorExists"
-  | "errorWeak"
-  | "errorRateLimit"
-  | "errorRequired"
-  | "errorIdCard"
-  | "errorRegistrationClosed";
+import type { AuthFormState, AuthMessageKey } from "./state";
 
-export type AuthFormState = {
-  status: "idle" | "error" | "check-email" | "received" | "sent" | "done";
-  message?: AuthMessageKey;
-  fieldErrors?: Partial<Record<string, AuthMessageKey>>;
-  values?: Record<string, string>;
-};
-
-export const initialAuthState: AuthFormState = { status: "idle" };
+export { initialAuthState, type AuthFormState, type AuthMessageKey } from "./state";
 
 /**
  * Password policy (NIST SP 800-63B style): length over complexity rules.

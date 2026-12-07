@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import { requestPasswordReset, signIn, signUp, updatePassword } from "@/lib/auth/actions";
-import { initialAuthState, type AuthMessageKey } from "@/lib/auth/validation";
+import { initialAuthState, type AuthMessageKey } from "@/lib/auth/state";
 import type { Locale } from "@/i18n/config";
 
 type AuthTexts = Record<string, string>;
