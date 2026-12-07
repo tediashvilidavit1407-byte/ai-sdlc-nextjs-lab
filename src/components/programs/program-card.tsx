@@ -15,12 +15,16 @@ export function ProgramCard({
   program,
   cta,
   cover,
+  headingLevel = "h3",
 }: {
   lang: Locale;
   program: ProgramCardData;
   cta: string;
   cover?: MediaItem;
+  /** h2 directly under the page h1 (/programs), h3 under a section h2 (home). */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   return (
     <article
       data-program-id={program.id}
@@ -51,14 +55,14 @@ export function ProgramCard({
           className="font-mono text-3xl text-foreground/10 before:content-[attr(data-code)]"
         />
       </div>
-      <h3 className="mt-6 font-heading text-2xl font-semibold">
+      <Heading className="mt-6 font-heading text-2xl font-semibold">
         <Link
           href={`/${lang}/programs/${program.slug}`}
           className="outline-none after:absolute after:inset-0 after:content-['']"
         >
           {program.title}
         </Link>
-      </h3>
+      </Heading>
       <p className="mt-1 text-sm font-medium text-brass">{program.lead}</p>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{program.shortInfo}</p>
       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-brass">

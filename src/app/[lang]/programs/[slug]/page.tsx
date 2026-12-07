@@ -176,12 +176,12 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
       <section className="border-b border-border">
         <dl className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-3">
           {formatRows.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex gap-3">
-              <Icon className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
-              <div>
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="mt-0.5 text-sm font-medium">{value}</dd>
-              </div>
+            <div key={label}>
+              <dt className="flex items-center gap-3 text-xs text-muted-foreground">
+                <Icon className="size-4 shrink-0 text-brass" aria-hidden="true" />
+                {label}
+              </dt>
+              <dd className="mt-0.5 pl-7 text-sm font-medium">{value}</dd>
             </div>
           ))}
         </dl>
