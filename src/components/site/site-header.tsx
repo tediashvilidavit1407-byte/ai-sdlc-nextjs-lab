@@ -54,7 +54,7 @@ export function SiteHeader({
               </ul>
             </nav>
           </details>
-          <Link href={`/${lang}`} className="flex items-center gap-3">
+          <Link href={`/${lang}`} aria-label={brandName} className="flex items-center gap-3">
             <span
               aria-hidden="true"
               className="grid size-8 place-items-center rounded-sm border border-brass/60 text-brass"
