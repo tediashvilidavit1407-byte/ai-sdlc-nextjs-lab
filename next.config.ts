@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Military ID card photos (max 5 MB) are uploaded through a Server Action.
   // Site photos are uploaded through Server Actions too (several phone photos at once).
-  experimental: { serverActions: { bodySizeLimit: "55mb" } },
+  experimental: {
+    serverActions: { bodySizeLimit: "55mb" },
+    // PERF-002: inline the (small, ~14 KB) CSS so it no longer blocks the first render on mobile.
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
