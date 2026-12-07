@@ -15,7 +15,8 @@ export type AuthMessageKey =
   | "errorWeak"
   | "errorRateLimit"
   | "errorRequired"
-  | "errorIdCard";
+  | "errorIdCard"
+  | "errorRegistrationClosed";
 
 export type AuthFormState = {
   status: "idle" | "error" | "check-email" | "received" | "sent" | "done";

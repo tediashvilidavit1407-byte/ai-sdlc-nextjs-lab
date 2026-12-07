@@ -78,7 +78,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </a>
         <SiteHeader lang={lang} t={t} brandName={site.brandName} />
         <ViewTransition>{children}</ViewTransition>
-        <SiteFooter t={t} site={site} year={year} />
+        <SiteFooter lang={lang} t={t} site={site} year={year} />
       </body>
     </html>
   );
