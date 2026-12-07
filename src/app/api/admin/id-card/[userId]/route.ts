@@ -31,6 +31,18 @@ export async function GET(
     .createSignedUrl(data.id_card_path, 60);
   if (error || !signed) return NextResponse.json({ error: "Not available." }, { status: 404 });
 
+  // PII-003: every view of an ID photo is recorded. No log entry, no photo.
+  const { error: logError } = await supabase.from("audit_log").insert({
+    actor_id: profile.id,
+    target_user_id: userId,
+    action: "view_id_card",
+    details: {},
+  });
+  if (logError) {
+    console.error(`[admin] id-card view not logged: ${logError.message}`);
+    return NextResponse.json({ error: "Not available." }, { status: 503 });
+  }
+
   const response = NextResponse.redirect(signed.signedUrl);
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
