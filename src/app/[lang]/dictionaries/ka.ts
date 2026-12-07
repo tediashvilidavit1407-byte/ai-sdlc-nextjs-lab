@@ -172,6 +172,10 @@ const ka: Dictionary = {
     idCardHint: "JPG, PNG ან WebP, მაქსიმუმ 5 MB. ხილულია მხოლოდ ადმინისტრატორისთვის.",
     errorRequired: "ეს ველი სავალდებულოა.",
     errorIdCard: "ატვირთეთ JPG, PNG ან WebP ფოტო, მაქსიმუმ 5 MB.",
+    errorRegistrationClosed: "ახალი რეგისტრაცია დროებით დახურულია.",
+    registerClosedTitle: "რეგისტრაცია დროებით დახურულია",
+    registerClosedText:
+      "საიტი სატესტო რეჟიმშია და ახალ ანგარიშებს ჯერ არ ვიღებთ. რეგისტრაცია გაიხსნება, როცა მონაცემთა დაცვის ყველა ზომა დასრულდება.",
     roleNames: {
       general: "ფიზიკური პირი / ორგანიზაცია",
       military: "სამხედრო მოსამსახურე",

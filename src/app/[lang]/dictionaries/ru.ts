@@ -172,6 +172,10 @@ const ru: Dictionary = {
     idCardHint: "JPG, PNG или WebP, до 5 МБ. Видно только администратору.",
     errorRequired: "Это поле обязательно.",
     errorIdCard: "Загрузите фото JPG, PNG или WebP размером до 5 МБ.",
+    errorRegistrationClosed: "Новая регистрация временно закрыта.",
+    registerClosedTitle: "Регистрация временно закрыта",
+    registerClosedText:
+      "Сайт работает в тестовом режиме и пока не принимает новые аккаунты. Регистрация откроется, когда будут приняты все меры по защите данных.",
     roleNames: {
       general: "Частное лицо / организация",
       military: "Военнослужащий",

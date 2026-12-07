@@ -169,6 +169,10 @@ const en = {
     idCardHint: "JPG, PNG or WebP, up to 5 MB. Visible only to the administrator.",
     errorRequired: "This field is required.",
     errorIdCard: "Upload a JPG, PNG or WebP photo of up to 5 MB.",
+    errorRegistrationClosed: "New registration is temporarily closed.",
+    registerClosedTitle: "Registration is temporarily closed",
+    registerClosedText:
+      "The site is in test mode and is not accepting new accounts yet. Registration will open once all data-protection measures are in place.",
     roleNames: {
       general: "Individual / organization",
       military: "Military service member",
