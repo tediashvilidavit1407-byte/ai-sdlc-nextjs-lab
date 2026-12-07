@@ -8,6 +8,8 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { ReviewForm } from "@/components/admin/review-form";
 import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
+import { after } from "next/server";
+import { purgeIdCards } from "@/lib/admin/id-card-retention";
 import { listAccounts, recentAudit, STATUS_FILTERS, type StatusFilter } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/profile";
 import { getDictionary, type Dictionary } from "../dictionaries";
@@ -42,6 +44,11 @@ async function AdminContent({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await requireAdmin(lang);
+  // PII-001: delete ID photos past retention after the page is sent. A daily cron is planned
+  // before registration reopens (needs CRON_SECRET in Vercel).
+  after(() =>
+    purgeIdCards().catch((e) => console.error(`[admin] id-card purge failed: ${e.message}`)),
+  );
   const sp = await searchParams;
   const filter = (STATUS_FILTERS as readonly string[]).includes(String(sp.status))
     ? (sp.status as StatusFilter)
