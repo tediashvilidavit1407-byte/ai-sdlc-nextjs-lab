@@ -232,6 +232,13 @@ const en = {
     done: "Saved.",
     selfLock: "You cannot change your own account here.",
     audit: "Recent actions",
+    contacts: "Contact requests",
+    contactOpen: "Open",
+    contactHandled: "Handled",
+    contactEmpty: "No requests in this list.",
+    contactMarkHandled: "Mark as handled",
+    contactReopen: "Reopen",
+    contactLanguage: "Language",
     photos: "Photos",
     mediaTitle: "Site photos",
     mediaIntro:

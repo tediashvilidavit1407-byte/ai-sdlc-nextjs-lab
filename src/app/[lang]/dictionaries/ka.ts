@@ -234,6 +234,13 @@ const ka: Dictionary = {
     done: "შენახულია.",
     selfLock: "საკუთარ ანგარიშს აქ ვერ შეცვლით.",
     audit: "ბოლო ქმედებები",
+    contacts: "საკონტაქტო მოთხოვნები",
+    contactOpen: "ახალი",
+    contactHandled: "დამუშავებული",
+    contactEmpty: "ამ სიაში მოთხოვნები არ არის.",
+    contactMarkHandled: "დამუშავებულად მონიშვნა",
+    contactReopen: "ხელახლა გახსნა",
+    contactLanguage: "ენა",
     photos: "ფოტოები",
     mediaTitle: "საიტის ფოტოები",
     mediaIntro:

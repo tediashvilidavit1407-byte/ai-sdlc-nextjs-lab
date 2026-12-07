@@ -235,6 +235,13 @@ const ru: Dictionary = {
     done: "Сохранено.",
     selfLock: "Свой аккаунт здесь изменить нельзя.",
     audit: "Последние действия",
+    contacts: "Заявки",
+    contactOpen: "Новые",
+    contactHandled: "Обработанные",
+    contactEmpty: "В этом списке заявок нет.",
+    contactMarkHandled: "Отметить обработанной",
+    contactReopen: "Вернуть в новые",
+    contactLanguage: "Язык",
     photos: "Фото",
     mediaTitle: "Фотографии сайта",
     mediaIntro:

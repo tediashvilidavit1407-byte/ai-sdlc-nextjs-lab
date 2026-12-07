@@ -9,15 +9,16 @@ export function AdminNav({
   labels,
 }: {
   lang: Locale;
-  current: "users" | "media";
-  labels: { users: string; photos: string };
+  current: "users" | "media" | "contacts";
+  labels: { users: string; photos: string; contacts: string };
 }) {
   const tabs = [
     { key: "users", href: `/${lang}/admin`, label: labels.users },
+    { key: "contacts", href: `/${lang}/admin/contacts`, label: labels.contacts },
     { key: "media", href: `/${lang}/admin/media`, label: labels.photos },
   ] as const;
   return (
-    <nav aria-label="Admin" className="mt-6 flex gap-6 border-b border-border">
+    <nav aria-label="Admin" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-border">
       {tabs.map((tab) => (
         <Link
           key={tab.key}
