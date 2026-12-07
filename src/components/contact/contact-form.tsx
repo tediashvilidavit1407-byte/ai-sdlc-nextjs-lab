@@ -7,7 +7,7 @@ import { CircleCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { submitContact } from "@/lib/contact/actions";
-import { initialContactState, type ContactMessageKey } from "@/lib/contact/validation";
+import { initialContactState, type ContactMessageKey } from "@/lib/contact/state";
 import type { Locale } from "@/i18n/config";
 
 const inputClass =

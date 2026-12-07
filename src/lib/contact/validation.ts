@@ -1,22 +1,8 @@
 import { z } from "zod";
 
-export type ContactMessageKey =
-  "errorFields" | "errorGeneric" | "errorName" | "errorEmail" | "errorMessage";
+import type { ContactFormState } from "./state";
 
-export type ContactFormState = {
-  status: "idle" | "error" | "success";
-  message?: ContactMessageKey;
-  fieldErrors?: Partial<Record<"name" | "email" | "message", ContactMessageKey>>;
-  values?: {
-    name?: string;
-    organization?: string;
-    email?: string;
-    message?: string;
-    program?: string;
-  };
-};
-
-export const initialContactState: ContactFormState = { status: "idle" };
+export { initialContactState, type ContactFormState, type ContactMessageKey } from "./state";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2).max(120),

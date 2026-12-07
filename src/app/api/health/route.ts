@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
  * publishable key, no service role. Publicly it says only ok / degraded; details go to the log.
  */
 export async function GET() {
+  // Always run at request time; never prerender a health answer at build.
+  await connection();
   let healthy = false;
   try {
     const supabase = await createClient();
