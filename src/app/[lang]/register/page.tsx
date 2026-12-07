@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { RegisterForm } from "@/components/auth/register-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { hasLocale, type Locale } from "@/i18n/config";
+import { REGISTRATION_OPEN } from "@/lib/auth/registration";
 import { safeNextPath } from "@/lib/auth/validation";
 import { getSiteSettings } from "@/lib/site/settings";
 import { getDictionary } from "../dictionaries";
@@ -25,6 +26,25 @@ export default async function RegisterPage({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
+
+  if (!REGISTRATION_OPEN) {
+    return (
+      <AuthShell
+        title={t.roles.registerClosedTitle}
+        subtitle={t.roles.registerClosedText}
+        footer={
+          <>
+            {t.auth.haveAccount}{" "}
+            <Link href={`/${lang}/login`} className="font-medium text-brass hover:underline">
+              {t.auth.login}
+            </Link>
+          </>
+        }
+      >
+        {null}
+      </AuthShell>
+    );
+  }
 
   return (
     <AuthShell
