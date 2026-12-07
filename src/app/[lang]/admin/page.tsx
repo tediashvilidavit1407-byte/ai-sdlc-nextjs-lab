@@ -158,7 +158,15 @@ async function AdminContent({
                   ) : null}
                 </dl>
 
-                {a.role === "military" ? (
+                {a.role === "military" && !a.military ? (
+                  // SEC-004: military role without service details = not registered through the form.
+                  <p
+                    role="alert"
+                    className="mt-4 rounded-sm border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                  >
+                    {t.admin.militaryNoProfile}
+                  </p>
+                ) : a.role === "military" ? (
                   a.military?.hasIdCard ? (
                     <a
                       href={`/api/admin/id-card/${a.id}`}
@@ -169,6 +177,8 @@ async function AdminContent({
                       <IdCard className="size-4" aria-hidden="true" />
                       {t.admin.viewIdCard}
                     </a>
+                  ) : a.status === "approved" || a.status === "rejected" ? (
+                    <p className="mt-4 text-sm text-muted-foreground">{t.admin.idCardDeleted}</p>
                   ) : (
                     <p className="mt-4 text-sm text-destructive">{t.admin.noIdCard}</p>
                   )

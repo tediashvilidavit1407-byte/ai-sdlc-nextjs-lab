@@ -209,6 +209,9 @@ const en = {
     details: "Details",
     viewIdCard: "View ID card",
     noIdCard: "No ID card photo",
+    idCardDeleted: "ID card photo deleted after the decision (7 days).",
+    militaryNoProfile:
+      "Warning: military role without service details or ID card. The account was created outside the registration form; do not approve it without checking.",
     approve: "Approve",
     reject: "Reject",
     suspend: "Suspend",
