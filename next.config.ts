@@ -5,7 +5,7 @@ const supabaseHost = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://lo
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
- * SEC-005: Content Security Policy, report-only for now.
+ * SEC-005: Content Security Policy (enforced; violations still go to report-uri).
  * Static (no nonce) so cached and partially prerendered pages stay static;
  * Next.js inline bootstrap scripts therefore need 'unsafe-inline'.
  * vercel.live is the Vercel preview toolbar.
@@ -33,7 +33,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
 const nextConfig: NextConfig = {
