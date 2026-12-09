@@ -1,0 +1,132 @@
+<#
+  Monthly Supabase database backup (audit DATA-001, free-plan alternative to Pro backups).
+
+  One-time setup (run yourself, the connection string never leaves this machine):
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -Setup
+      -> asks only for the database password, builds the "Session pooler" URI ($Template) and stores
+         it encrypted with Windows DPAPI: only this Windows user on this PC can read it.
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -Register
+      -> creates the Windows scheduled task (1st of every month, 12:00, runs late if the PC was off).
+
+  Normal run (what the scheduled task does):
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1
+
+  Output: $BackupDir\ncoapa-YYYY-MM-DD_HHmm.dump (pg_dump custom format: schemas public, auth, storage).
+  Keeps the newest $Keep dumps. Every run is appended to $BackupDir\backup.log.
+  Restore (into an empty project): pg_restore --no-owner --no-privileges -d "<target URI>" <file>.dump
+  Not covered: files in Storage buckets (site photos, ID cards); only their database rows.
+#>
+param(
+  [switch]$Setup,
+  [switch]$Register,
+  [string]$BackupDir = 'D:\Backups\ncoapa-db',
+  [int]$Keep = 12,
+  [string]$Template = 'postgresql://postgres.pavndfetqwzlmxxbwvjz:[YOUR-DATABASE-PASSWORD]@aws-1-eu-north-1.pooler.supabase.com:5432/postgres'
+)
+
+$ErrorActionPreference = 'Stop'
+# Not under AppData: apps packaged as MSIX see a virtualized AppData, the task scheduler would not.
+$secretFile = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.ncoapa-backup\db-url.xml'
+$taskName = 'NCOAPA monthly DB backup'
+
+function Find-PgTool([string]$name) {
+  $cmd = Get-Command $name -ErrorAction SilentlyContinue
+  if ($cmd) { return $cmd.Source }
+  $hit = Get-ChildItem "C:\Program Files\PostgreSQL\*\bin\$name.exe" -ErrorAction SilentlyContinue |
+    Sort-Object FullName -Descending | Select-Object -First 1
+  if ($hit) { return $hit.FullName }
+  throw "$name not found. Install PostgreSQL 17 command line tools first."
+}
+
+function Write-Log([string]$msg) {
+  New-Item -ItemType Directory -Force $BackupDir | Out-Null
+  $line = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $msg
+  Add-Content -Path (Join-Path $BackupDir 'backup.log') -Value $line -Encoding utf8
+  Write-Output $line
+}
+
+if ($Setup) {
+  # Only the password is secret; the rest is the project's public "Session pooler" URI.
+  $secure = Read-Host 'Supabase database password' -AsSecureString
+  $plain = [System.Net.NetworkCredential]::new('', $secure).Password
+  if (-not $plain) { throw 'Empty password, nothing saved.' }
+  $uri = $Template.Replace('[YOUR-DATABASE-PASSWORD]', [uri]::EscapeDataString($plain))
+  New-Item -ItemType Directory -Force (Split-Path $secretFile) | Out-Null
+  ConvertTo-SecureString $uri -AsPlainText -Force | Export-Clixml -Path $secretFile   # DPAPI: this user + PC only
+  $plain = $null; $uri = $null
+  Write-Output "Saved (encrypted) to $secretFile"
+  return
+}
+
+if ($Register) {
+  $ps = [Security.SecurityElement]::Escape((Get-Command powershell.exe).Source)
+  $taskArgs = [Security.SecurityElement]::Escape("-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`"")
+  # Task XML: monthly on the 1st at 12:00; StartWhenAvailable runs it at the next logon if the PC was off.
+  $xml = @"
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Monthly pg_dump of the NCOAPA Supabase database (DATA-001).</Description></RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-01-01T12:00:00</StartBoundary>
+      <ScheduleByMonth>
+        <DaysOfMonth><Day>1</Day></DaysOfMonth>
+        <Months><January/><February/><March/><April/><May/><June/><July/><August/><September/><October/><November/><December/></Months>
+      </ScheduleByMonth>
+    </CalendarTrigger>
+  </Triggers>
+  <Principals><Principal id="Author"><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
+  <Settings>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+  </Settings>
+  <Actions Context="Author"><Exec><Command>$ps</Command><Arguments>$taskArgs</Arguments></Exec></Actions>
+</Task>
+"@
+  $tmp = Join-Path $env:TEMP 'ncoapa-backup-task.xml'
+  Set-Content -Path $tmp -Value $xml -Encoding Unicode
+  schtasks.exe /Create /F /TN $taskName /XML $tmp | Out-Null
+  Remove-Item $tmp
+  if ($LASTEXITCODE -ne 0) { throw "schtasks failed (exit $LASTEXITCODE)" }
+  Write-Output "Scheduled task '$taskName' registered: 1st of every month at 12:00."
+  return
+}
+
+try {
+  if (-not (Test-Path $secretFile)) { throw "No connection string at $secretFile. Run with -Setup first." }
+  $url = [System.Net.NetworkCredential]::new('', (Import-Clixml $secretFile)).Password
+  $pgDump = Find-PgTool 'pg_dump'
+  $pgRestore = Find-PgTool 'pg_restore'
+
+  New-Item -ItemType Directory -Force $BackupDir | Out-Null
+  $file = Join-Path $BackupDir ('ncoapa-{0:yyyy-MM-dd_HHmm}.dump' -f (Get-Date))
+
+  $out = & $pgDump --dbname=$url --format=custom --compress=9 --no-owner --no-privileges `
+    --schema=public --schema=auth --schema=storage --file=$file 2>&1
+  if ($LASTEXITCODE -ne 0) {
+    # Redact anything that looks like a connection string before it reaches the log.
+    $detail = (($out | Select-Object -First 3) -join ' ') -replace 'postgres(ql)?://\S+', '<redacted>'
+    throw "pg_dump failed (exit $LASTEXITCODE): $detail"
+  }
+
+  # Verify the dump is readable and actually contains table data.
+  $list = & $pgRestore --list $file
+  if ($LASTEXITCODE -ne 0) { throw "pg_restore --list could not read $file" }
+  $tables = ($list | Select-String 'TABLE DATA').Count
+  if ($tables -lt 20) { throw "Dump looks incomplete: only $tables tables with data" }
+
+  $sizeKb = [math]::Round((Get-Item $file).Length / 1KB)
+  Write-Log "OK $([IO.Path]::GetFileName($file)) ($sizeKb KB, $tables tables with data)"
+
+  Get-ChildItem $BackupDir -Filter 'ncoapa-*.dump' | Sort-Object Name -Descending |
+    Select-Object -Skip $Keep | ForEach-Object { Remove-Item $_.FullName; Write-Log "Removed old $($_.Name)" }
+}
+catch {
+  # The connection string is never logged (see the redaction above).
+  Write-Log "FAILED: $($_.Exception.Message)"
+  exit 1
+}
