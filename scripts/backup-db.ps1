@@ -197,7 +197,8 @@ try {
 catch {
   # Redact here too: an unexpected error message could still carry the connection string.
   $reason = Hide-Secrets $_.Exception.Message
-  Write-Log "FAILED: $reason"
+  # If the log itself cannot be written (for example drive D: is missing), still show the notice.
+  try { Write-Log "FAILED: $reason" } catch { $reason = "$reason (backup.log could not be written)" }
   Show-FailureNotice $reason
   exit 1   # non-zero: Task Scheduler shows "Last Run Result" 0x1
 }
