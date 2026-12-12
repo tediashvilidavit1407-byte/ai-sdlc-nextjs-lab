@@ -109,6 +109,9 @@ try {
 
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $file = Join-Path $BackupDir ('ncoapa-{0:yyyy-MM-dd_HHmm}.dump' -f (Get-Date))
+  # pg_dump writes to a .tmp file first. Only a dump that passes the checks below is renamed to
+  # .dump, so a broken or partial file never counts toward $Keep and never pushes out a good one.
+  $tmpFile = "$file.tmp"
 
   # The password goes to pg_dump through PGPASSWORD, not on the command line, where other
   # processes can read it. The URI passed to pg_dump has no password in it.
@@ -123,7 +126,7 @@ try {
   # So run pg_dump with 'Continue' and judge success by its exit code only.
   $ErrorActionPreference = 'Continue'
   $out = & $pgDump --dbname=$dbUrl --format=custom --compress=9 --no-owner --no-privileges `
-    --schema=public --schema=auth --schema=storage --file=$file 2>&1
+    --schema=public --schema=auth --schema=storage --file=$tmpFile 2>&1
   $dumpExit = $LASTEXITCODE
   $ErrorActionPreference = 'Stop'
   if ($dumpExit -ne 0) {
@@ -132,10 +135,11 @@ try {
   }
 
   # Verify the dump is readable and actually contains table data.
-  $list = & $pgRestore --list $file
-  if ($LASTEXITCODE -ne 0) { throw "pg_restore --list could not read $file" }
+  $list = & $pgRestore --list $tmpFile
+  if ($LASTEXITCODE -ne 0) { throw "pg_restore --list could not read $tmpFile" }
   $tables = ($list | Select-String 'TABLE DATA').Count
   if ($tables -lt 20) { throw "Dump looks incomplete: only $tables tables with data" }
+  Move-Item -LiteralPath $tmpFile -Destination $file
 
   $sizeKb = [math]::Round((Get-Item $file).Length / 1KB)
   Write-Log "OK $([IO.Path]::GetFileName($file)) ($sizeKb KB, $tables tables with data)"
@@ -150,5 +154,6 @@ catch {
 }
 finally {
   Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue
+  if ($tmpFile -and (Test-Path -LiteralPath $tmpFile)) { Remove-Item -LiteralPath $tmpFile -Force }
   $url = $null
 }
