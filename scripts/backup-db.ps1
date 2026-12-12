@@ -19,11 +19,19 @@
   Keeps the newest $Keep dumps. Every run is appended to $BackupDir\backup.log.
   Restore (into an empty project): pg_restore --no-owner --no-privileges -d "<target URI>" <file>.dump
   Not covered: files in Storage buckets (site photos, ID cards); only their database rows.
+
+  Sensitive data: the dumps are NOT encrypted and include the auth schema (user emails, password
+  hashes) and personal data from public tables. Run once yourself, after -Setup:
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -Protect
+      -> limits $BackupDir to this Windows user and SYSTEM (removes inherited access such as Users).
+  For encryption at rest, turn on BitLocker for drive D: (Windows Pro) or keep $BackupDir on an
+  encrypted drive. Never copy the dumps to a synced or shared folder.
 #>
 param(
   [switch]$Setup,
   [switch]$Register,
   [switch]$TestNotice,
+  [switch]$Protect,
   [string]$BackupDir = 'D:\Backups\ncoapa-db',
   [int]$Keep = 12,
   [string]$Template = 'postgresql://postgres.pavndfetqwzlmxxbwvjz:[YOUR-DATABASE-PASSWORD]@aws-1-eu-north-1.pooler.supabase.com:5432/postgres'
@@ -83,6 +91,16 @@ if ($Setup) {
   ConvertTo-SecureString $uri -AsPlainText -Force | Export-Clixml -Path $secretFile   # DPAPI: this user + PC only
   $plain = $null; $uri = $null
   Write-Output "Saved (encrypted) to $secretFile"
+  return
+}
+
+if ($Protect) {
+  # Locale-independent: grant by SID, not by the (translated) account names.
+  New-Item -ItemType Directory -Force $BackupDir | Out-Null
+  $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+  icacls.exe $BackupDir /inheritance:r /grant:r "*${sid}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" /T | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "icacls failed (exit $LASTEXITCODE)" }
+  Write-Output "Access to $BackupDir is now limited to this Windows user and SYSTEM."
   return
 }
 
