@@ -4,20 +4,31 @@ const supabaseHost = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://lo
 
 const isDev = process.env.NODE_ENV !== "production";
 
+// The Vercel toolbar (vercel.live, plus Pusher for its live comments) is needed on preview
+// deployments only. VERCEL_ENV is "production", "preview" or "development" on Vercel and is
+// unset elsewhere (local builds).
+const allowVercelToolbar = ["preview", "development"].includes(process.env.VERCEL_ENV ?? "");
+const vercelToolbar = allowVercelToolbar ? " https://vercel.live" : "";
+const vercelToolbarConnect = allowVercelToolbar
+  ? " https://vercel.live wss://ws-us3.pusher.com"
+  : "";
+
 /**
  * SEC-005: Content Security Policy (enforced; violations still go to report-uri).
  * Static (no nonce) so cached and partially prerendered pages stay static;
  * Next.js inline bootstrap scripts therefore need 'unsafe-inline'.
- * vercel.live is the Vercel preview toolbar.
+ * Follow-up: a nonce-based policy for the admin and auth pages only would drop 'unsafe-inline'
+ * there, but it makes those pages dynamic and needs testing on a preview deployment first.
+ * vercel.live is the Vercel preview toolbar, allowed on preview deployments only.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelToolbar}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://${supabaseHost}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://vercel.live wss://ws-us3.pusher.com`,
-  "frame-src https://vercel.live",
+  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost}${vercelToolbarConnect}`,
+  allowVercelToolbar ? "frame-src https://vercel.live" : "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

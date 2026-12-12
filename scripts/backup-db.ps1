@@ -11,14 +11,27 @@
   Normal run (what the scheduled task does):
     powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1
 
+  A failed run writes FAILED to backup.log, shows a Windows notification and exits with code 1
+  (Task Scheduler: "Last Run Result" 0x1). To see the notification once without a backup:
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -TestNotice
+
   Output: $BackupDir\ncoapa-YYYY-MM-DD_HHmm.dump (pg_dump custom format: schemas public, auth, storage).
   Keeps the newest $Keep dumps. Every run is appended to $BackupDir\backup.log.
   Restore (into an empty project): pg_restore --no-owner --no-privileges -d "<target URI>" <file>.dump
   Not covered: files in Storage buckets (site photos, ID cards); only their database rows.
+
+  Sensitive data: the dumps are NOT encrypted and include the auth schema (user emails, password
+  hashes) and personal data from public tables. Run once yourself, after -Setup:
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -Protect
+      -> limits $BackupDir to this Windows user and SYSTEM (removes inherited access such as Users).
+  For encryption at rest, turn on BitLocker for drive D: (Windows Pro) or keep $BackupDir on an
+  encrypted drive. Never copy the dumps to a synced or shared folder.
 #>
 param(
   [switch]$Setup,
   [switch]$Register,
+  [switch]$TestNotice,
+  [switch]$Protect,
   [string]$BackupDir = 'D:\Backups\ncoapa-db',
   [int]$Keep = 12,
   [string]$Template = 'postgresql://postgres.pavndfetqwzlmxxbwvjz:[YOUR-DATABASE-PASSWORD]@aws-1-eu-north-1.pooler.supabase.com:5432/postgres'
@@ -38,6 +51,29 @@ function Find-PgTool([string]$name) {
   throw "$name not found. Install PostgreSQL 17 command line tools first."
 }
 
+# Anything that looks like a connection string never reaches the log or the screen.
+function Hide-Secrets([string]$text) {
+  return ($text -replace 'postgres(ql)?://\S+', '<redacted>')
+}
+
+# A failed run must not be silent: show a Windows notification (best effort, no extra modules).
+# The task runs as the signed-in user (InteractiveToken), so the notification reaches the desktop.
+function Show-FailureNotice([string]$msg) {
+  try {
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $icon = New-Object System.Windows.Forms.NotifyIcon
+    $icon.Icon = [System.Drawing.SystemIcons]::Warning
+    $icon.Visible = $true
+    $icon.ShowBalloonTip(30000, 'NCOAPA database backup FAILED', "$msg`nDetails: $BackupDir\backup.log",
+      [System.Windows.Forms.ToolTipIcon]::Error)
+    Start-Sleep -Seconds 15
+    $icon.Dispose()
+  }
+  catch {
+    # Never let the notification itself hide the real failure; the log and exit code still stand.
+  }
+}
+
 function Write-Log([string]$msg) {
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $line = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $msg
@@ -55,6 +91,22 @@ if ($Setup) {
   ConvertTo-SecureString $uri -AsPlainText -Force | Export-Clixml -Path $secretFile   # DPAPI: this user + PC only
   $plain = $null; $uri = $null
   Write-Output "Saved (encrypted) to $secretFile"
+  return
+}
+
+if ($Protect) {
+  # Locale-independent: grant by SID, not by the (translated) account names.
+  New-Item -ItemType Directory -Force $BackupDir | Out-Null
+  $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+  icacls.exe $BackupDir /inheritance:r /grant:r "*${sid}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" /T | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "icacls failed (exit $LASTEXITCODE)" }
+  Write-Output "Access to $BackupDir is now limited to this Windows user and SYSTEM."
+  return
+}
+
+if ($TestNotice) {
+  # Shows the failure notification once, without touching the database or the backup folder.
+  Show-FailureNotice 'Test only: this is how a failed backup will look.'
   return
 }
 
@@ -104,20 +156,37 @@ try {
 
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $file = Join-Path $BackupDir ('ncoapa-{0:yyyy-MM-dd_HHmm}.dump' -f (Get-Date))
+  # pg_dump writes to a .tmp file first. Only a dump that passes the checks below is renamed to
+  # .dump, so a broken or partial file never counts toward $Keep and never pushes out a good one.
+  $tmpFile = "$file.tmp"
 
-  $out = & $pgDump --dbname=$url --format=custom --compress=9 --no-owner --no-privileges `
-    --schema=public --schema=auth --schema=storage --file=$file 2>&1
-  if ($LASTEXITCODE -ne 0) {
-    # Redact anything that looks like a connection string before it reaches the log.
-    $detail = (($out | Select-Object -First 3) -join ' ') -replace 'postgres(ql)?://\S+', '<redacted>'
-    throw "pg_dump failed (exit $LASTEXITCODE): $detail"
+  # The password goes to pg_dump through PGPASSWORD, not on the command line, where other
+  # processes can read it. The URI passed to pg_dump has no password in it.
+  if ($url -notmatch '^(postgres(?:ql)?://[^:@/]+):([^@]*)@(.+)$') {
+    throw 'Stored connection string has an unexpected format. Run with -Setup again.'
+  }
+  $dbUrl = "$($Matches[1])@$($Matches[3])"
+  $env:PGPASSWORD = [uri]::UnescapeDataString($Matches[2])
+
+  # Windows PowerShell 5.1 turns every stderr line of a native command into an error record when
+  # it is redirected with 2>&1; with 'Stop' a mere pg_dump warning would abort the run.
+  # So run pg_dump with 'Continue' and judge success by its exit code only.
+  $ErrorActionPreference = 'Continue'
+  $out = & $pgDump --dbname=$dbUrl --format=custom --compress=9 --no-owner --no-privileges `
+    --schema=public --schema=auth --schema=storage --file=$tmpFile 2>&1
+  $dumpExit = $LASTEXITCODE
+  $ErrorActionPreference = 'Stop'
+  if ($dumpExit -ne 0) {
+    $detail = Hide-Secrets ((($out | Select-Object -First 3) | ForEach-Object { "$_" }) -join ' ')
+    throw "pg_dump failed (exit $dumpExit): $detail"
   }
 
   # Verify the dump is readable and actually contains table data.
-  $list = & $pgRestore --list $file
-  if ($LASTEXITCODE -ne 0) { throw "pg_restore --list could not read $file" }
+  $list = & $pgRestore --list $tmpFile
+  if ($LASTEXITCODE -ne 0) { throw "pg_restore --list could not read $tmpFile" }
   $tables = ($list | Select-String 'TABLE DATA').Count
   if ($tables -lt 20) { throw "Dump looks incomplete: only $tables tables with data" }
+  Move-Item -LiteralPath $tmpFile -Destination $file
 
   $sizeKb = [math]::Round((Get-Item $file).Length / 1KB)
   Write-Log "OK $([IO.Path]::GetFileName($file)) ($sizeKb KB, $tables tables with data)"
@@ -126,7 +195,15 @@ try {
     Select-Object -Skip $Keep | ForEach-Object { Remove-Item $_.FullName; Write-Log "Removed old $($_.Name)" }
 }
 catch {
-  # The connection string is never logged (see the redaction above).
-  Write-Log "FAILED: $($_.Exception.Message)"
-  exit 1
+  # Redact here too: an unexpected error message could still carry the connection string.
+  $reason = Hide-Secrets $_.Exception.Message
+  # If the log itself cannot be written (for example drive D: is missing), still show the notice.
+  try { Write-Log "FAILED: $reason" } catch { $reason = "$reason (backup.log could not be written)" }
+  Show-FailureNotice $reason
+  exit 1   # non-zero: Task Scheduler shows "Last Run Result" 0x1
+}
+finally {
+  Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue
+  if ($tmpFile -and (Test-Path -LiteralPath $tmpFile)) { Remove-Item -LiteralPath $tmpFile -Force }
+  $url = $null
 }

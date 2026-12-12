@@ -1,5 +1,5 @@
 /**
- * SEC-005: receives CSP violation reports from browsers (report-only policy)
+ * SEC-005: receives CSP violation reports from browsers (enforced policy, report-uri)
  * and writes a short, bounded summary to the server log. Nothing is stored.
  */
 const MAX_BODY = 8 * 1024;
