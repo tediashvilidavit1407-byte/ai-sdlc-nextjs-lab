@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Georgian, Oswald } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { chatEnabled } from "@/lib/chat/config";
 import { getPage } from "@/lib/pages/queries";
 import { currentYear, getSiteSettings } from "@/lib/site/settings";
 import { OG_IMAGE, SITE_URL } from "@/lib/seo";
@@ -79,6 +81,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteHeader lang={lang} t={t} brandName={site.brandName} />
         <ViewTransition>{children}</ViewTransition>
         <SiteFooter lang={lang} t={t} site={site} year={year} />
+        {chatEnabled() ? (
+          <ChatWidget
+            lang={lang}
+            t={t.chat}
+            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null}
+          />
+        ) : null}
       </body>
     </html>
   );

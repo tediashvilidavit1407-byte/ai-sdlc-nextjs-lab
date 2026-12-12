@@ -13,6 +13,14 @@ const vercelToolbarConnect = allowVercelToolbar
   ? " https://vercel.live wss://ws-us3.pusher.com"
   : "";
 
+// Cloudflare Turnstile (bot check for the site chatbot, specs/009-site-chatbot): its script and
+// its challenge iframe come from challenges.cloudflare.com. Allowed only when a site key is set,
+// so the policy stays as tight as before while the chatbot is off.
+const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  ? " https://challenges.cloudflare.com"
+  : "";
+const frameSources = `${vercelToolbar}${turnstile}`.trim();
+
 /**
  * SEC-005: Content Security Policy (enforced; violations still go to report-uri).
  * Static (no nonce) so cached and partially prerendered pages stay static;
@@ -20,15 +28,16 @@ const vercelToolbarConnect = allowVercelToolbar
  * Follow-up: a nonce-based policy for the admin and auth pages only would drop 'unsafe-inline'
  * there, but it makes those pages dynamic and needs testing on a preview deployment first.
  * vercel.live is the Vercel preview toolbar, allowed on preview deployments only.
+ * challenges.cloudflare.com is Turnstile, allowed only when the chatbot's site key is set.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelToolbar}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelToolbar}${turnstile}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://${supabaseHost}`,
   "font-src 'self' data:",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost}${vercelToolbarConnect}`,
-  allowVercelToolbar ? "frame-src https://vercel.live" : "frame-src 'none'",
+  frameSources ? `frame-src ${frameSources}` : "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
