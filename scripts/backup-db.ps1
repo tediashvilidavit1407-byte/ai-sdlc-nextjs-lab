@@ -11,6 +11,10 @@
   Normal run (what the scheduled task does):
     powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1
 
+  A failed run writes FAILED to backup.log, shows a Windows notification and exits with code 1
+  (Task Scheduler: "Last Run Result" 0x1). To see the notification once without a backup:
+    powershell -ExecutionPolicy Bypass -File scripts\backup-db.ps1 -TestNotice
+
   Output: $BackupDir\ncoapa-YYYY-MM-DD_HHmm.dump (pg_dump custom format: schemas public, auth, storage).
   Keeps the newest $Keep dumps. Every run is appended to $BackupDir\backup.log.
   Restore (into an empty project): pg_restore --no-owner --no-privileges -d "<target URI>" <file>.dump
@@ -19,6 +23,7 @@
 param(
   [switch]$Setup,
   [switch]$Register,
+  [switch]$TestNotice,
   [string]$BackupDir = 'D:\Backups\ncoapa-db',
   [int]$Keep = 12,
   [string]$Template = 'postgresql://postgres.pavndfetqwzlmxxbwvjz:[YOUR-DATABASE-PASSWORD]@aws-1-eu-north-1.pooler.supabase.com:5432/postgres'
@@ -43,6 +48,24 @@ function Hide-Secrets([string]$text) {
   return ($text -replace 'postgres(ql)?://\S+', '<redacted>')
 }
 
+# A failed run must not be silent: show a Windows notification (best effort, no extra modules).
+# The task runs as the signed-in user (InteractiveToken), so the notification reaches the desktop.
+function Show-FailureNotice([string]$msg) {
+  try {
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $icon = New-Object System.Windows.Forms.NotifyIcon
+    $icon.Icon = [System.Drawing.SystemIcons]::Warning
+    $icon.Visible = $true
+    $icon.ShowBalloonTip(30000, 'NCOAPA database backup FAILED', "$msg`nDetails: $BackupDir\backup.log",
+      [System.Windows.Forms.ToolTipIcon]::Error)
+    Start-Sleep -Seconds 15
+    $icon.Dispose()
+  }
+  catch {
+    # Never let the notification itself hide the real failure; the log and exit code still stand.
+  }
+}
+
 function Write-Log([string]$msg) {
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $line = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $msg
@@ -60,6 +83,12 @@ if ($Setup) {
   ConvertTo-SecureString $uri -AsPlainText -Force | Export-Clixml -Path $secretFile   # DPAPI: this user + PC only
   $plain = $null; $uri = $null
   Write-Output "Saved (encrypted) to $secretFile"
+  return
+}
+
+if ($TestNotice) {
+  # Shows the failure notification once, without touching the database or the backup folder.
+  Show-FailureNotice 'Test only: this is how a failed backup will look.'
   return
 }
 
@@ -149,8 +178,10 @@ try {
 }
 catch {
   # Redact here too: an unexpected error message could still carry the connection string.
-  Write-Log "FAILED: $(Hide-Secrets $_.Exception.Message)"
-  exit 1
+  $reason = Hide-Secrets $_.Exception.Message
+  Write-Log "FAILED: $reason"
+  Show-FailureNotice $reason
+  exit 1   # non-zero: Task Scheduler shows "Last Run Result" 0x1
 }
 finally {
   Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue
