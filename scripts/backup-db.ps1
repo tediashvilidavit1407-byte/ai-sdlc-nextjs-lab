@@ -38,6 +38,11 @@ function Find-PgTool([string]$name) {
   throw "$name not found. Install PostgreSQL 17 command line tools first."
 }
 
+# Anything that looks like a connection string never reaches the log or the screen.
+function Hide-Secrets([string]$text) {
+  return ($text -replace 'postgres(ql)?://\S+', '<redacted>')
+}
+
 function Write-Log([string]$msg) {
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $line = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $msg
@@ -105,12 +110,25 @@ try {
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $file = Join-Path $BackupDir ('ncoapa-{0:yyyy-MM-dd_HHmm}.dump' -f (Get-Date))
 
-  $out = & $pgDump --dbname=$url --format=custom --compress=9 --no-owner --no-privileges `
+  # The password goes to pg_dump through PGPASSWORD, not on the command line, where other
+  # processes can read it. The URI passed to pg_dump has no password in it.
+  if ($url -notmatch '^(postgres(?:ql)?://[^:@/]+):([^@]*)@(.+)$') {
+    throw 'Stored connection string has an unexpected format. Run with -Setup again.'
+  }
+  $dbUrl = "$($Matches[1])@$($Matches[3])"
+  $env:PGPASSWORD = [uri]::UnescapeDataString($Matches[2])
+
+  # Windows PowerShell 5.1 turns every stderr line of a native command into an error record when
+  # it is redirected with 2>&1; with 'Stop' a mere pg_dump warning would abort the run.
+  # So run pg_dump with 'Continue' and judge success by its exit code only.
+  $ErrorActionPreference = 'Continue'
+  $out = & $pgDump --dbname=$dbUrl --format=custom --compress=9 --no-owner --no-privileges `
     --schema=public --schema=auth --schema=storage --file=$file 2>&1
-  if ($LASTEXITCODE -ne 0) {
-    # Redact anything that looks like a connection string before it reaches the log.
-    $detail = (($out | Select-Object -First 3) -join ' ') -replace 'postgres(ql)?://\S+', '<redacted>'
-    throw "pg_dump failed (exit $LASTEXITCODE): $detail"
+  $dumpExit = $LASTEXITCODE
+  $ErrorActionPreference = 'Stop'
+  if ($dumpExit -ne 0) {
+    $detail = Hide-Secrets ((($out | Select-Object -First 3) | ForEach-Object { "$_" }) -join ' ')
+    throw "pg_dump failed (exit $dumpExit): $detail"
   }
 
   # Verify the dump is readable and actually contains table data.
@@ -126,7 +144,11 @@ try {
     Select-Object -Skip $Keep | ForEach-Object { Remove-Item $_.FullName; Write-Log "Removed old $($_.Name)" }
 }
 catch {
-  # The connection string is never logged (see the redaction above).
-  Write-Log "FAILED: $($_.Exception.Message)"
+  # Redact here too: an unexpected error message could still carry the connection string.
+  Write-Log "FAILED: $(Hide-Secrets $_.Exception.Message)"
   exit 1
+}
+finally {
+  Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue
+  $url = $null
 }
