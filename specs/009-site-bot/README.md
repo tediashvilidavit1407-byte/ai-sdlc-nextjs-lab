@@ -1,6 +1,6 @@
 # 009 — Site bot: visitor assistant + contact automation
 
-Status: signed off 2026-12-16 (LLM off, option L1). **PR A implemented** on branch `feat/009-site-bot`; the migration `20261216090000_site_bot.sql` is not yet applied (needs Davit's "გაუშვი"). PR B not started. Architecture: `docs/adr/0004-site-bot-engine.md`.
+Status: signed off 2026-12-16 (LLM off, option L1). **PR A implemented** on branch `feat/009-site-bot`; the migration `20261216090000_site_bot.sql` is not yet applied (needs Davit's "გაუშვი"). **PR B implemented** on branch `feat/009-contact-triage` (migration `20261216120000_contact_triage.sql` not yet applied). Architecture: `docs/adr/0004-site-bot-engine.md`.
 
 ## Spec
 
@@ -79,3 +79,18 @@ Status: signed off 2026-12-16 (LLM off, option L1). **PR A implemented** on bran
 - Before the bot is counted on in production: apply the migration, then check `/en/admin/bot`; until then the endpoint
   works (rate limiting fails open, statistics are skipped with a warning).
 - Not done in this PR: Lighthouse mobile run on the deployed site (gate above), to be measured after deploy.
+
+## Verification (PR B)
+
+- Status: PR B implemented (contact triage). Deterministic, no LLM; the admin panel is the only notification.
+- `pnpm check` and `pnpm build` green.
+- Classifier golden set `src/lib/contact/classify.golden.test.ts`: 43 messages (ka, en, ru and mixed-script, with and
+  without organisation/program), 100 % category, language and priority (gate: >= 90 % category). Precedence:
+  media > partnership > registration > program_inquiry > other; a chosen program alone means program_inquiry.
+- Unit tests: reply templates (5 categories x 3 languages, name present, no "undefined", no figures), `submitContact`
+  (triage fields stored, retry without them on an unknown-column error, no retry on other errors, honeypot unchanged),
+  contact queries (stored vs computed triage, old-select fallback, category filter, open count).
+- Backward compatible: until `20261216120000_contact_triage.sql` is applied, the form still stores requests (retry
+  without triage), the inbox falls back to the old columns and computes chips on the fly. Apply it with Davit's
+  "გაუშვი" before relying on stored triage.
+- Not done here: Telegram/email notifications (later, own sign-off). Replies are never sent automatically.

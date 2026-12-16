@@ -44,7 +44,67 @@ describe("contact form (audit SEC-002, TEST-001)", () => {
       message: valid.message,
       program_slug: "mission-command",
       locale: "en",
+      category: "program_inquiry",
+      priority: "high",
+      detected_lang: "en",
     });
+    expect(db.calls).toHaveLength(1);
+  });
+
+  it("stores triage for a partnership message in Georgian", async () => {
+    await submitContact(
+      { status: "idle" },
+      form({ ...valid, program: "", lang: "en", message: "გვაინტერესებს თანამშრომლობა თქვენთან." }),
+    );
+    expect(arg(db.calls[0], "insert")).toMatchObject({
+      category: "partnership",
+      priority: "high",
+      detected_lang: "ka",
+    });
+  });
+
+  it.each([
+    [
+      "Postgres",
+      { code: "42703", message: 'column "category" of relation "contact_requests" does not exist' },
+    ],
+    [
+      "PostgREST",
+      {
+        code: "PGRST204",
+        message: "Could not find the 'category' column of 'contact_requests' in the schema cache",
+      },
+    ],
+  ])("retries once without the triage fields when the column is unknown (%s)", async (_n, err) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let n = 0;
+    db = mockSupabase(() => (n++ === 0 ? { error: err } : { error: null }));
+    const res = await submitContact({ status: "idle" }, form(valid));
+    expect(res).toEqual({ status: "success" });
+    expect(db.calls).toHaveLength(2);
+    expect(arg(db.calls[0], "insert")).toHaveProperty("category");
+    const retry = arg(db.calls[1], "insert") as Record<string, unknown>;
+    expect(retry).not.toHaveProperty("category");
+    expect(retry).not.toHaveProperty("priority");
+    expect(retry).not.toHaveProperty("detected_lang");
+    expect(retry.full_name).toBe("Test Person");
+  });
+
+  it("does not retry on other errors", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    db = mockSupabase(() => ({ error: { code: "23505", message: "duplicate" } }));
+    const res = await submitContact({ status: "idle" }, form(valid));
+    expect(res.status).toBe("error");
+    expect(db.calls).toHaveLength(1);
+  });
+
+  it("reports an error when the retry fails too", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    db = mockSupabase(() => ({ error: { code: "42703", message: "column does not exist" } }));
+    const res = await submitContact({ status: "idle" }, form(valid));
+    expect(res.message).toBe("errorGeneric");
+    expect(db.calls).toHaveLength(2);
   });
 
   it("returns a generic error and keeps the values when the insert fails", async () => {

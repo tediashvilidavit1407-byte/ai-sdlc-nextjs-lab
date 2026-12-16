@@ -7,10 +7,20 @@ export function AdminNav({
   lang,
   current,
   labels,
+  openContacts = 0,
 }: {
   lang: Locale;
   current: "users" | "media" | "contacts" | "bot";
-  labels: { users: string; photos: string; contacts: string; bot: string };
+  labels: {
+    users: string;
+    photos: string;
+    contacts: string;
+    bot: string;
+    /** Screen-reader text for the badge, e.g. "(3 open)"; "{count}" is replaced. */
+    contactsOpen?: string;
+  };
+  /** Unhandled contact requests; the badge is hidden at 0. */
+  openContacts?: number;
 }) {
   const tabs = [
     { key: "users", href: `/${lang}/admin`, label: labels.users },
@@ -33,6 +43,20 @@ export function AdminNav({
           )}
         >
           {tab.label}
+          {tab.key === "contacts" && openContacts > 0 ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="ml-2 inline-block min-w-5 rounded-full bg-brass px-1.5 py-0.5 text-center text-xs leading-none font-semibold text-background"
+              >
+                {openContacts}
+              </span>
+              <span className="sr-only">
+                {" "}
+                {(labels.contactsOpen ?? "({count} open)").replace("{count}", String(openContacts))}
+              </span>
+            </>
+          ) : null}
         </Link>
       ))}
     </nav>

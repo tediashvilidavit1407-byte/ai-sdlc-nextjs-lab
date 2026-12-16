@@ -13,6 +13,7 @@ import { after } from "next/server";
 import { purgeIdCards } from "@/lib/admin/id-card-retention";
 import { listAccounts, recentAudit, STATUS_FILTERS, type StatusFilter } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/profile";
+import { countOpenContacts } from "@/lib/admin/contact-queries";
 import { getDictionary, type Dictionary } from "../dictionaries";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/admin">): Promise<Metadata> {
@@ -54,7 +55,11 @@ async function AdminContent({
   const filter = (STATUS_FILTERS as readonly string[]).includes(String(sp.status))
     ? (sp.status as StatusFilter)
     : "pending";
-  const [accounts, audit] = await Promise.all([listAccounts(filter), recentAudit()]);
+  const [accounts, audit, openContacts] = await Promise.all([
+    listAccounts(filter),
+    recentAudit(),
+    countOpenContacts(),
+  ]);
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
   const label = (f: StatusFilter) => (f === "all" ? t.admin.filterAll : t.roles.statusNames[f]);
 
@@ -70,7 +75,9 @@ async function AdminContent({
             photos: t.admin.photos,
             contacts: t.admin.contacts,
             bot: t.admin.bot,
+            contactsOpen: t.admin.contactOpenCount,
           }}
+          openContacts={openContacts}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.users}</h2>
 
