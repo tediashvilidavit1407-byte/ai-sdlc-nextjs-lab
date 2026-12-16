@@ -1,6 +1,13 @@
+import { after } from "next/server";
+import { allowCspReport } from "@/lib/bot/rate-limit";
+import { clientIp } from "@/lib/http";
+import { logCspViolation } from "@/lib/observability/app-errors";
+
 /**
- * SEC-005: receives CSP violation reports from browsers (enforced policy, report-uri)
- * and writes a short, bounded summary to the server log. Nothing is stored.
+ * SEC-005: receives CSP violation reports from browsers (enforced policy, report-uri), writes a
+ * short, bounded summary to the server log and (spec 010) a daily counter per directive, blocked
+ * host and page path to csp_violations: host only, no query, no full URLs, no addresses. Reports
+ * are rate limited and the database caps new distinct rows per day.
  */
 const MAX_BODY = 8 * 1024;
 
@@ -32,7 +39,14 @@ export async function POST(request: Request) {
     const reports: Report[] = Array.isArray(body)
       ? body.map((e) => (e as { body?: Report }).body ?? {})
       : [((body as { "csp-report"?: Report })["csp-report"] ?? {}) as Report];
-    for (const r of reports.slice(0, 10)) console.warn("[csp] violation", summarize(r));
+    const summaries = reports.slice(0, 10).map(summarize);
+    for (const s of summaries) console.warn("[csp] violation", s);
+    if (summaries.length > 0 && (await allowCspReport(clientIp(request)))) {
+      after(async () => {
+        for (const s of summaries)
+          await logCspViolation({ directive: s.directive, blocked: s.blocked, page: s.page });
+      });
+    }
   } catch {
     // Malformed report: ignore.
   }

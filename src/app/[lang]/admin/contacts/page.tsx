@@ -8,10 +8,10 @@ import { ContactHandledForm } from "@/components/admin/contact-handled-form";
 import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { requireAdmin } from "@/lib/auth/profile";
+import { getAdminNavCounts } from "@/lib/admin/nav";
 import {
   CONTACT_CATEGORY_FILTERS,
   CONTACT_FILTERS,
-  countOpenContacts,
   listContactRequests,
   type ContactCategoryFilter,
   type ContactFilter,
@@ -63,9 +63,9 @@ async function ContactsContent({
   const category = (CONTACT_CATEGORY_FILTERS as readonly string[]).includes(String(sp.category))
     ? (sp.category as ContactCategoryFilter)
     : "all";
-  const [items, openContacts, ...programLists] = await Promise.all([
+  const [items, { openContacts, recentErrors }, ...programLists] = await Promise.all([
     listContactRequests(filter, category),
-    countOpenContacts(),
+    getAdminNavCounts(),
     ...CONTACT_LANGS.map((l) => getProgramCards(l)),
   ]);
   // Program titles per message language, so the reply draft can name the program asked about.
@@ -93,9 +93,12 @@ async function ContactsContent({
             photos: t.admin.photos,
             contacts: t.admin.contacts,
             bot: t.admin.bot,
+            health: t.admin.health,
             contactsOpen: t.admin.contactOpenCount,
+            healthErrorsNew: t.admin.healthErrorsNew,
           }}
           openContacts={openContacts}
+          recentErrors={recentErrors}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.contacts}</h2>
 

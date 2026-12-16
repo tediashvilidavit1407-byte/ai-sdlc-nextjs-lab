@@ -14,7 +14,7 @@ export type PrivacyPolicy = {
   sections: PrivacySection[];
 };
 
-export const PRIVACY_UPDATED = "2026-12-07";
+export const PRIVACY_UPDATED = "2026-12-16";
 
 const ka: PrivacyPolicy = {
   title: "კონფიდენციალურობის პოლიტიკა",
@@ -43,6 +43,7 @@ const ka: PrivacyPolicy = {
         "სამხედრო მოსამსახურე: წოდება, ქვედანაყოფი, თანამდებობა, სამსახურებრივი ელფოსტა (არასავალდებულო), სამხედრო მოწმობის ფოტო.",
         "საკონტაქტო ფორმა: სახელი, ორგანიზაცია, ელფოსტა, შეტყობინება.",
         "ტექნიკური: მხოლოდ შესვლისთვის აუცილებელი cookie-ები. ანალიტიკას და სარეკლამო cookie-ებს არ ვიყენებთ.",
+        "გვერდის სიჩქარის ანონიმური გაზომვა (Vercel Speed Insights, ჰოსტინგის პროვაიდერი): cookie-ების გარეშე, ვიზიტორის იდენტიფიცირების გარეშე.",
       ],
     },
     {
@@ -113,6 +114,7 @@ const en: PrivacyPolicy = {
         "Service member: rank, unit, position, service email (optional), photo of the military ID card.",
         "Contact form: name, organisation, email, message.",
         "Technical: only the cookies needed to sign in. We use no analytics or advertising cookies.",
+        "Page speed: anonymous, cookie-less performance measurements by our hosting provider (Vercel Speed Insights), without identifying visitors.",
       ],
     },
     {
@@ -183,6 +185,7 @@ const ru: PrivacyPolicy = {
         "Военнослужащий: звание, подразделение, должность, служебный email (необязательно), фото военного удостоверения.",
         "Контактная форма: имя, организация, email, сообщение.",
         "Технические: только cookie, необходимые для входа. Аналитические и рекламные cookie не используются.",
+        "Скорость страниц: анонимные измерения без cookie, которые выполняет наш хостинг-провайдер (Vercel Speed Insights), без идентификации посетителей.",
       ],
     },
     {

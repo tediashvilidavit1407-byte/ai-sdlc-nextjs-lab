@@ -27,7 +27,8 @@ export type BotAnswer = {
   links: BotLink[];
   quickReplies: QuickReply[];
   route: "rule" | "handoff";
-  intent: IntentId;
+  /** "injection": the input guard flagged the message (spec 010); it is counted, never stored. */
+  intent: IntentId | "injection";
 };
 
 export type BotMatch = RouteResult & { query?: string };
@@ -63,6 +64,21 @@ export function findFaq(query: string, faqs: BotContent["faqs"]) {
     }
   }
   return best?.faq ?? null;
+}
+
+/**
+ * Hand-off answer for a message the input guard flagged. The wording is neutral on purpose: it
+ * does not accuse the visitor and does not say which rule matched.
+ */
+export function buildGuardedAnswer(ctx: Pick<AnswerContext, "locale" | "t">): BotAnswer {
+  const { locale, t } = ctx;
+  return {
+    text: t.guarded,
+    links: [{ href: `/${locale}/contact`, label: t.linkContact }],
+    quickReplies: quickReplies(t),
+    route: "handoff",
+    intent: "injection",
+  };
 }
 
 /** Builds the reply for a routed question from published content and dictionary texts only. */

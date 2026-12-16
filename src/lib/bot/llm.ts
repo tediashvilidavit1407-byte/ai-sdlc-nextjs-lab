@@ -6,7 +6,14 @@ import type { Locale } from "@/i18n/config";
  * only rephrase `context` (retrieved published content), with no tools and no writes.
  */
 export interface LlmProvider {
-  answer(input: { question: string; locale: Locale; context: string }): Promise<string | null>;
+  answer(input: {
+    /** Rules for the model; the pipeline's LLM_SYSTEM_PROMPT. */
+    system: string;
+    question: string;
+    locale: Locale;
+    /** Public content wrapped as a data block by the pipeline. */
+    context: string;
+  }): Promise<string | null>;
 }
 
 export function getLlmProvider(): LlmProvider | null {

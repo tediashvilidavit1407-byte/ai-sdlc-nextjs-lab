@@ -1,6 +1,6 @@
 # ADR-0005: Observability and AI security (SDLC phase 7)
 
-- Status: proposed
+- Status: accepted (2026-12-16, Davit)
 - Date: 2026-12-16
 - Deciders: Davit, Claude
 

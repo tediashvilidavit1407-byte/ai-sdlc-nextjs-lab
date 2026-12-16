@@ -3,12 +3,14 @@ import { z } from "zod";
 import { getDictionary } from "@/app/[lang]/dictionaries";
 import { locales } from "@/i18n/config";
 import { REGISTRATION_OPEN } from "@/lib/auth/registration";
-import { buildAnswer } from "@/lib/bot/answer";
+import { buildAnswer, buildGuardedAnswer } from "@/lib/bot/answer";
 import { loadBotContent } from "@/lib/bot/content";
 import { logBotEvent } from "@/lib/bot/events";
+import { guardInput } from "@/lib/bot/guards/input";
 import { QUICK_REPLY_IDS } from "@/lib/bot/intents";
 import { allowBotMessage } from "@/lib/bot/rate-limit";
 import { route } from "@/lib/bot/router";
+import { clientIp, foreignOrigin } from "@/lib/http";
 
 /**
  * POST /api/bot (spec 009): answers a visitor question with the deterministic router.
@@ -27,25 +29,8 @@ const bodySchema = z
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-/** Same-origin check: a browser-sent Origin must match the host the request was addressed to. */
-function foreignOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return false;
-  const host =
-    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
-    request.headers.get("host") ||
-    new URL(request.url).host;
-  try {
-    return new URL(origin).host !== host;
-  } catch {
-    return true;
-  }
-}
+/** Rate-limit hits are recorded as statistics at most once per second per server instance. */
+let lastRateLimitedLog = 0;
 
 export async function POST(request: Request) {
   const started = Date.now();
@@ -70,7 +55,39 @@ export async function POST(request: Request) {
     const t = (await getDictionary(locale)).bot;
 
     if (!(await allowBotMessage(clientIp(request)))) {
+      const now = Date.now();
+      if (now - lastRateLimitedLog >= 1000) {
+        lastRateLimitedLog = now;
+        after(() =>
+          logBotEvent({
+            locale,
+            intent: "rate_limited",
+            route: "handoff",
+            latencyMs: now - started,
+          }),
+        );
+      }
       return json({ text: t.rateLimited, links: [], quickReplies: [], route: "handoff" }, 429);
+    }
+
+    // Input guard (spec 010): every free-text message is checked before anything else. A flagged
+    // message gets the neutral hand-off answer and is counted as intent "injection" (no text).
+    if (parsed.message !== undefined && guardInput(parsed.message).flagged) {
+      const guarded = buildGuardedAnswer({ locale, t });
+      after(() =>
+        logBotEvent({
+          locale,
+          intent: guarded.intent,
+          route: guarded.route,
+          latencyMs: Date.now() - started,
+        }),
+      );
+      return json({
+        text: guarded.text,
+        links: guarded.links,
+        quickReplies: guarded.quickReplies,
+        route: guarded.route,
+      });
     }
 
     const content = await loadBotContent(locale);

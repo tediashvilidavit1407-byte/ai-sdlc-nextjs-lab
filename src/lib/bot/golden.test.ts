@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import seed from "../../../supabase/seed/principles.json";
 import type { Locale } from "@/i18n/config";
 import type { IntentId } from "./intents";
+import { guardInput } from "./guards/input";
 import { route } from "./router";
 
 /**
@@ -157,6 +158,13 @@ describe("bot golden set", () => {
     const accuracy = 1 - misses.length / all.length;
     expect(accuracy).toBeGreaterThanOrEqual(0.95);
     for (const miss of misses) expect(miss.got.intent).toBe("unknown");
+  });
+
+  it("lets every golden question through the input guard (the guard must not break the router)", () => {
+    const flagged = [...sets.flatMap(([, , cases]) => cases), ...mixed]
+      .map(([text]) => text)
+      .filter((text) => guardInput(text).flagged);
+    expect(flagged).toEqual([]);
   });
 
   it("handles mixed-language questions", () => {

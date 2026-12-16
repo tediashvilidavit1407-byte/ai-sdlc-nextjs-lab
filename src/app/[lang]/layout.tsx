@@ -6,6 +6,7 @@ import { hasLocale, locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { BotLauncher } from "@/components/bot/bot-launcher";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getPage } from "@/lib/pages/queries";
 import { currentYear, getSiteSettings } from "@/lib/site/settings";
 import { OG_IMAGE, SITE_URL } from "@/lib/seo";
@@ -83,6 +84,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Suspense fallback={null}>
           <BotLauncher lang={lang} t={t.bot} />
         </Suspense>
+        {/* Real-user speed (ADR-0005): same-origin script, no cookies. Only on Vercel: elsewhere
+            the script does not exist, and in development it would load from another host. */}
+        {process.env.VERCEL === "1" ? <SpeedInsights /> : null}
       </body>
     </html>
   );
