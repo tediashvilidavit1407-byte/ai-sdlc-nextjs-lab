@@ -9,10 +9,17 @@ import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { requireAdmin } from "@/lib/auth/profile";
 import {
+  CONTACT_CATEGORY_FILTERS,
   CONTACT_FILTERS,
+  countOpenContacts,
   listContactRequests,
+  type ContactCategoryFilter,
   type ContactFilter,
 } from "@/lib/admin/contact-queries";
+import { CopyButton } from "@/components/admin/copy-button";
+import { CONTACT_LANGS } from "@/lib/contact/classify";
+import { replyDraft, replySubject } from "@/lib/contact/reply-templates";
+import { getProgramCards } from "@/lib/programs/queries";
 import { getDictionary, type Dictionary } from "../../dictionaries";
 
 export async function generateMetadata({
@@ -53,7 +60,19 @@ async function ContactsContent({
   const filter = (CONTACT_FILTERS as readonly string[]).includes(String(sp.status))
     ? (sp.status as ContactFilter)
     : "open";
-  const items = await listContactRequests(filter);
+  const category = (CONTACT_CATEGORY_FILTERS as readonly string[]).includes(String(sp.category))
+    ? (sp.category as ContactCategoryFilter)
+    : "all";
+  const [items, openContacts, ...programLists] = await Promise.all([
+    listContactRequests(filter, category),
+    countOpenContacts(),
+    ...CONTACT_LANGS.map((l) => getProgramCards(l)),
+  ]);
+  // Program titles per message language, so the reply draft can name the program asked about.
+  const programTitle = (slug: string | null, l: (typeof CONTACT_LANGS)[number]) =>
+    slug ? programLists[CONTACT_LANGS.indexOf(l)]?.find((p) => p.slug === slug)?.title : undefined;
+  const href = (status: ContactFilter, cat: ContactCategoryFilter) =>
+    `/${lang}/admin/contacts?status=${status}${cat === "all" ? "" : `&category=${cat}`}`;
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
   const label: Record<ContactFilter, string> = {
     open: t.admin.contactOpen,
@@ -74,7 +93,9 @@ async function ContactsContent({
             photos: t.admin.photos,
             contacts: t.admin.contacts,
             bot: t.admin.bot,
+            contactsOpen: t.admin.contactOpenCount,
           }}
+          openContacts={openContacts}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.contacts}</h2>
 
@@ -82,7 +103,7 @@ async function ContactsContent({
           {CONTACT_FILTERS.map((f) => (
             <Link
               key={f}
-              href={`/${lang}/admin/contacts?status=${f}`}
+              href={href(f, category)}
               aria-current={f === filter ? "page" : undefined}
               className={cn(
                 "rounded-sm border px-3 py-1.5 text-sm",
@@ -92,6 +113,23 @@ async function ContactsContent({
               )}
             >
               {label[f]}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label={t.admin.contactCategoryLabel} className="mt-2 flex flex-wrap gap-2">
+          {CONTACT_CATEGORY_FILTERS.map((c) => (
+            <Link
+              key={c}
+              href={href(filter, c)}
+              aria-current={c === category ? "page" : undefined}
+              className={cn(
+                "rounded-sm border px-3 py-1 text-xs",
+                c === category
+                  ? "border-brass bg-brass/15 text-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {t.admin.contactCategories[c]}
             </Link>
           ))}
         </nav>
@@ -123,6 +161,24 @@ async function ContactsContent({
                     ) : null}
                   </div>
                 </div>
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-sm border border-border px-2 py-0.5">
+                    {t.admin.contactCategories[c.category]}
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-sm border px-2 py-0.5",
+                      c.priority === "high"
+                        ? "border-brass bg-brass/15 font-semibold text-brass"
+                        : "border-border text-muted-foreground",
+                    )}
+                  >
+                    {t.admin.contactPriorities[c.priority]}
+                  </span>
+                  <span className="rounded-sm border border-border px-2 py-0.5 text-muted-foreground">
+                    {t.admin.contactDetectedLang}: {t.admin.contactLangNames[c.detectedLang]}
+                  </span>
+                </p>
                 <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                   {c.organization ? (
                     <>
@@ -140,6 +196,23 @@ async function ContactsContent({
                   <dd className="uppercase">{c.locale}</dd>
                 </dl>
                 <p className="mt-3 text-sm whitespace-pre-wrap">{c.message}</p>
+                <details className="mt-4 border-t border-border pt-3">
+                  <summary className="cursor-pointer text-sm font-medium">
+                    {t.admin.contactReplyDraft}
+                  </summary>
+                  <ReplyDraft
+                    text={replyDraft({
+                      category: c.category,
+                      lang: c.detectedLang,
+                      name: c.fullName,
+                      programTitle: programTitle(c.programSlug, c.detectedLang),
+                    })}
+                    subject={replySubject(c.detectedLang)}
+                    email={c.email}
+                    t={t}
+                    id={c.id}
+                  />
+                </details>
                 <div className="mt-4 border-t border-border pt-3">
                   <ContactHandledForm
                     lang={lang}
@@ -154,5 +227,45 @@ async function ContactsContent({
         )}
       </div>
     </main>
+  );
+}
+
+function ReplyDraft({
+  text,
+  subject,
+  email,
+  t,
+  id,
+}: {
+  text: string;
+  subject: string;
+  email: string;
+  t: Dictionary;
+  id: string;
+}) {
+  const boxId = `reply-${id}`;
+  return (
+    <div className="mt-3 grid gap-2">
+      <p className="text-xs text-muted-foreground">{t.admin.contactReplyHint}</p>
+      <label htmlFor={boxId} className="sr-only">
+        {t.admin.contactReplyDraft}
+      </label>
+      <textarea
+        id={boxId}
+        readOnly
+        rows={9}
+        defaultValue={text}
+        className="w-full rounded-sm border border-border bg-background p-3 text-sm"
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <CopyButton text={text} label={t.admin.contactCopy} copiedLabel={t.admin.contactCopied} />
+        <a
+          href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}
+          className="text-sm text-brass hover:underline"
+        >
+          {t.admin.contactEmailReply}
+        </a>
+      </div>
+    </div>
   );
 }

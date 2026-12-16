@@ -7,6 +7,7 @@ import { MediaUploader } from "@/components/admin/media-uploader";
 import { PageLoading } from "@/components/site/page-loading";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { requireAdmin } from "@/lib/auth/profile";
+import { countOpenContacts } from "@/lib/admin/contact-queries";
 import { listAllMedia } from "@/lib/media/queries";
 import { getProgramCards } from "@/lib/programs/queries";
 import { getDictionary, type Dictionary } from "../../dictionaries";
@@ -34,7 +35,11 @@ export default async function AdminMediaPage({ params }: PageProps<"/[lang]/admi
 
 async function MediaContent({ lang, t }: { lang: Locale; t: Dictionary }) {
   await requireAdmin(lang);
-  const [items, programs] = await Promise.all([listAllMedia(), getProgramCards(lang)]);
+  const [items, programs, openContacts] = await Promise.all([
+    listAllMedia(),
+    getProgramCards(lang),
+    countOpenContacts(),
+  ]);
   const texts = t.admin as unknown as Record<string, string>;
 
   return (
@@ -49,7 +54,9 @@ async function MediaContent({ lang, t }: { lang: Locale; t: Dictionary }) {
             photos: t.admin.photos,
             contacts: t.admin.contacts,
             bot: t.admin.bot,
+            contactsOpen: t.admin.contactOpenCount,
           }}
+          openContacts={openContacts}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.mediaTitle}</h2>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t.admin.mediaIntro}</p>
