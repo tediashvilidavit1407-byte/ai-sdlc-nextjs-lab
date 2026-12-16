@@ -1,0 +1,68 @@
+# 009 — Site bot: visitor assistant + contact automation
+
+Status: draft, waiting for Davit's sign-off. Architecture: `docs/adr/0004-site-bot-engine.md`.
+
+## Spec
+
+### Part A — visitor assistant (PR A)
+
+- A chat button bottom-right on every public page (ka/en/ru). Opens an accessible dialog
+  (focus trap, Esc closes, `aria-live` answers, keyboard and screen-reader friendly).
+- Starts with quick-reply buttons: Programs, Trainer, How it works (principles), FAQ,
+  Contact, Registration. Visitors can also type (max 300 characters).
+- Intents and answers:
+  | Intent          | Answer built from                                        |
+  | --------------- | -------------------------------------------------------- |
+  | greeting / help | dictionary text + quick replies                          |
+  | programs        | published programs (title + short_info + link)           |
+  | program detail  | program matched by title/slug words → short_info + link  |
+  | trainer         | published trainer card + link                            |
+  | principles      | principles list + link                                   |
+  | faq             | best-matching published FAQ (table empty now → hand-off) |
+  | contact         | contact section link                                     |
+  | registration    | "registration is currently closed" (from the flag)       |
+  | privacy         | privacy page link                                        |
+  | unknown         | hand-off: "Ask us directly" → contact form, prefilled    |
+- Hand-off passes the question through `sessionStorage` (never the URL) and the form shows it
+  for the visitor to edit before sending.
+- Members-only content (program modules, details) is never quoted, only linked.
+- Endpoint `POST /api/bot` (Node runtime): zod-validated `{ locale, message | intent }`,
+  returns `{ text, links[], quickReplies[], route }`. Rate limit 20 / 10 min per hashed IP → 429.
+- No third-party scripts; the widget is lazy-loaded so it does not affect LCP.
+
+### Part B — contact automation (PR B)
+
+- On each new contact request a deterministic classifier stores:
+  `category` (program_inquiry, registration, partnership, media, other),
+  `priority` (high if a program or organisation is named, otherwise normal),
+  `detected_lang` (by script: Georgian / Cyrillic / Latin).
+- Admin inbox `/[lang]/admin/contacts`: category and priority chips, filter, and a "reply draft"
+  box (template per category × language, copy button). Davit sends replies himself.
+- Admin nav shows a badge with the count of unhandled requests.
+
+### Data (one additive migration per PR, run before merging code, each with Davit's "გაუშვი")
+
+- PR A: `bot_events` (id, created_at, locale, intent, route, latency_ms) — insert via service
+  role only; admins read. `bot_rate` (key_hash, window_start, hits) + function `bot_rate_hit()`
+  (security definer, service role only) + cleanup of rows older than 1 day.
+- PR B: `contact_requests` + `category`, `priority`, `detected_lang` (nullable, checked values).
+
+## Plan
+
+1. PR A: migration → `src/lib/bot/` (normalize, intents, router, content, rate-limit, llm stub)
+   → `/api/bot` → widget → dictionaries ka/en/ru → admin "Bot stats" card → tests → e2e.
+2. PR B: migration → `src/lib/contact/classify.ts` + templates → contact action stores triage
+   → admin inbox chips/filter/draft → nav badge → tests.
+
+## Gates (REVIEW.md)
+
+- `pnpm check` green, CI green.
+- Golden set `src/lib/bot/golden.test.ts`: ≥ 60 questions (≥ 20 per language) → expected intent;
+  must reach ≥ 95 % accuracy; every miss must route to hand-off, never to a wrong answer.
+- Classifier golden set ≥ 30 messages, ≥ 90 % category accuracy.
+- Lighthouse mobile /ka performance stays ≥ 95, a11y 100; no CSP violations.
+- Opus review of the diff before merge (Sonnet writes, Opus reviews).
+
+## Out of scope now
+
+- LLM fallback (L2), Telegram and email notifications: later, each with its own sign-off.
