@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const rpc = vi.fn();
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc }) }));
-const { allowBotMessage, rateLimitKey } = await import("./rate-limit");
+const { allowBotMessage, allowClientError, allowCspReport, rateLimitKey } =
+  await import("./rate-limit");
 
 describe("bot rate limit", () => {
   beforeEach(() => {
@@ -24,6 +25,25 @@ describe("bot rate limit", () => {
     expect(rateLimitKey("203.0.113.9", new Date("2026-12-16T23:59:59Z"))).toBe(a);
     expect(rateLimitKey("203.0.113.9", new Date("2026-12-17T00:00:01Z"))).not.toBe(a);
     expect(rateLimitKey("203.0.113.10", new Date("2026-12-16T10:00:00Z"))).not.toBe(a);
+  });
+
+  it("keeps the bot key unchanged and separates other scopes (still 64 hex characters)", () => {
+    const now = new Date("2026-12-16T10:00:00Z");
+    const bot = rateLimitKey("1.1.1.1", now);
+    expect(rateLimitKey("1.1.1.1", now, "bot")).toBe(bot);
+    const clientError = rateLimitKey("1.1.1.1", now, "client-error");
+    const csp = rateLimitKey("1.1.1.1", now, "csp");
+    for (const key of [clientError, csp]) expect(key).toMatch(/^[0-9a-f]{64}$/);
+    expect(new Set([bot, clientError, csp]).size).toBe(3);
+  });
+
+  it("limits browser error reports to 10 and CSP reports to 30 per 10 minutes", async () => {
+    rpc.mockResolvedValue({ data: true, error: null });
+    await allowClientError("1.1.1.1");
+    await allowCspReport("1.1.1.1");
+    expect(rpc.mock.calls[0][1]).toMatchObject({ p_limit: 10, p_window_seconds: 600 });
+    expect(rpc.mock.calls[1][1]).toMatchObject({ p_limit: 30, p_window_seconds: 600 });
+    expect(rpc.mock.calls[0][1].p_key).not.toBe(rpc.mock.calls[1][1].p_key);
   });
 
   it("depends on the service role key", () => {

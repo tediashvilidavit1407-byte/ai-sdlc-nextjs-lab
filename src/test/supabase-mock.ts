@@ -8,7 +8,9 @@ export type Call = { table: string; ops: Array<[string, unknown[]]> };
  * awaiting the chain (or calling maybeSingle/single) resolves to `respond(call)`.
  */
 export function mockSupabase(
-  respond: (call: Call) => { data?: unknown; error?: unknown } = () => ({ data: null }),
+  respond: (call: Call) => { data?: unknown; error?: unknown; count?: number } = () => ({
+    data: null,
+  }),
 ) {
   const calls: Call[] = [];
   const from = vi.fn((table: string) => {
@@ -24,6 +26,10 @@ export function mockSupabase(
       "delete",
       "eq",
       "neq",
+      "gt",
+      "gte",
+      "lt",
+      "lte",
       "is",
       "not",
       "order",

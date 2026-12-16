@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import en from "@/app/[lang]/dictionaries/en";
-import { buildAnswer, findFaq, type BotContent } from "./answer";
+import { buildAnswer, buildGuardedAnswer, findFaq, type BotContent } from "./answer";
 
 const content: BotContent = {
   programs: [
@@ -142,5 +142,14 @@ describe("buildAnswer", () => {
     expect(
       buildAnswer({ intent: "contact", score: 1 }, { ...ctx, locale: "ka" }).links[0].href,
     ).toBe("/ka/contact");
+  });
+});
+
+describe("buildGuardedAnswer", () => {
+  it("is a neutral hand-off to the contact form with intent injection", () => {
+    const a = buildGuardedAnswer({ locale: "en", t: en.bot });
+    expect(a).toMatchObject({ route: "handoff", intent: "injection", text: en.bot.guarded });
+    expect(a.links).toEqual([{ href: "/en/contact", label: en.bot.linkContact }]);
+    expect(a.quickReplies).toHaveLength(6);
   });
 });
