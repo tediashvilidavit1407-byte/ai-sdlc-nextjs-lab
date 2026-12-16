@@ -84,7 +84,7 @@ Status: signed off 2026-12-16 (LLM off, option L1). **PR A implemented** on bran
 
 - Status: PR B implemented (contact triage). Deterministic, no LLM; the admin panel is the only notification.
 - `pnpm check` and `pnpm build` green.
-- Classifier golden set `src/lib/contact/classify.golden.test.ts`: 42 messages (ka, en, ru and mixed-script, with and
+- Classifier golden set `src/lib/contact/classify.golden.test.ts`: 43 messages (ka, en, ru and mixed-script, with and
   without organisation/program), 100 % category, language and priority (gate: >= 90 % category). Precedence:
   media > partnership > registration > program_inquiry > other; a chosen program alone means program_inquiry.
 - Unit tests: reply templates (5 categories x 3 languages, name present, no "undefined", no figures), `submitContact`
