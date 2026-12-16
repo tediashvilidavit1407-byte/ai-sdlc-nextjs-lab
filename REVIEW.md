@@ -5,6 +5,8 @@
 ## Deterministic gates (must pass)
 
 - `pnpm typecheck` · `pnpm lint` · `pnpm format:check` · `pnpm test` · `pnpm build`
+- Site bot (spec 009): golden set `src/lib/bot/golden.test.ts` (>= 66 questions, >= 22 per language) must reach >= 95 %,
+  and every miss must degrade to hand-off, never to a wrong answer (runs inside `pnpm test`).
 
 ## Review passes
 

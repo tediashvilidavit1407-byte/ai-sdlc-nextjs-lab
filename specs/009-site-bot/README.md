@@ -1,6 +1,6 @@
 # 009 — Site bot: visitor assistant + contact automation
 
-Status: draft, waiting for Davit's sign-off. Architecture: `docs/adr/0004-site-bot-engine.md`.
+Status: signed off 2026-12-16 (LLM off, option L1). **PR A implemented** on branch `feat/009-site-bot`; the migration `20261216090000_site_bot.sql` is not yet applied (needs Davit's "გაუშვი"). PR B not started. Architecture: `docs/adr/0004-site-bot-engine.md`.
 
 ## Spec
 
@@ -66,3 +66,16 @@ Status: draft, waiting for Davit's sign-off. Architecture: `docs/adr/0004-site-b
 ## Out of scope now
 
 - LLM fallback (L2), Telegram and email notifications: later, each with its own sign-off.
+
+## Verification (PR A)
+
+- `pnpm check` and `pnpm build` green.
+- Golden set `src/lib/bot/golden.test.ts`: 3 languages plus mixed-language input, 100 % accuracy; a miss may only
+  degrade to hand-off (`unknown`).
+- Unit tests: normalize, router, answer (members-only content never quoted, hand-off for an empty FAQ, registration
+  closed), rate limit (key rotates daily, fails open when the migration is missing), `/api/bot` (400, 403, 413, 429,
+  200 shape, message text never logged), widget panel, stats summary.
+- e2e `e2e/bot.spec.ts`: open the widget, press "Programs", see program links, Esc returns focus to the launcher.
+- Before the bot is counted on in production: apply the migration, then check `/en/admin/bot`; until then the endpoint
+  works (rate limiting fails open, statistics are skipped with a warning).
+- Not done in this PR: Lighthouse mobile run on the deployed site (gate above), to be measured after deploy.

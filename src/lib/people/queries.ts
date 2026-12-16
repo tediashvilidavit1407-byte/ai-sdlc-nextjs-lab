@@ -69,6 +69,41 @@ export async function getProgramTrainers(locale: Locale, programSlug: string): P
   );
 }
 
+/** All published trainers of a locale, with the slugs of the programs they teach (site bot). */
+export async function getTrainers(
+  locale: Locale,
+): Promise<(Trainer & { programSlugs: string[] })[]> {
+  "use cache";
+  cacheTag("trainers");
+  cacheLife("hours");
+
+  const { data, error } = await publicClient()
+    .from("trainers")
+    .select(
+      "slug, photo_url, sort_order, trainer_translations!inner(name, role, short_info), program_trainers(programs(slug))",
+    )
+    .eq("trainer_translations.locale", locale)
+    .order("sort_order");
+  return soft(
+    "trainers",
+    error,
+    (data ?? []).map((r) => {
+      const t = first(r.trainer_translations);
+      const links = (r.program_trainers ?? []) as unknown as {
+        programs: { slug: string } | null;
+      }[];
+      return {
+        slug: r.slug,
+        photoUrl: r.photo_url,
+        name: t.name,
+        role: t.role,
+        shortInfo: t.short_info,
+        programSlugs: links.map((l) => l.programs?.slug).filter((s): s is string => Boolean(s)),
+      };
+    }),
+  );
+}
+
 export async function getUpcomingSessions(locale: Locale, programSlug: string): Promise<Session[]> {
   "use cache";
   cacheTag("sessions", `programs:${programSlug}`);

@@ -65,7 +65,12 @@ async function AdminContent({
         <AdminNav
           lang={lang}
           current="users"
-          labels={{ users: t.admin.users, photos: t.admin.photos, contacts: t.admin.contacts }}
+          labels={{
+            users: t.admin.users,
+            photos: t.admin.photos,
+            contacts: t.admin.contacts,
+            bot: t.admin.bot,
+          }}
         />
         <h2 className="mt-8 font-heading text-xl font-semibold">{t.admin.users}</h2>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { CircleCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,20 @@ export function ContactForm({
 }) {
   const [state, action] = useActionState(submitContact, initialContactState);
   const msg = (key?: ContactMessageKey) => (key ? t[key] : undefined);
+  const messageField = useRef<HTMLTextAreaElement>(null);
+
+  // The site bot hands a question over through sessionStorage (never the URL); the visitor can edit it.
+  useEffect(() => {
+    try {
+      const question = sessionStorage.getItem("bot:handoff");
+      if (question === null) return;
+      sessionStorage.removeItem("bot:handoff");
+      const field = messageField.current;
+      if (field && !field.value.trim()) field.value = question.slice(0, 300);
+    } catch {
+      // Storage unavailable: nothing to prefill.
+    }
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -112,6 +126,7 @@ export function ContactForm({
       </Field>
       <Field label={t.message} name="message" error={msg(state.fieldErrors?.message)}>
         <textarea
+          ref={messageField}
           id="message"
           name="message"
           rows={5}

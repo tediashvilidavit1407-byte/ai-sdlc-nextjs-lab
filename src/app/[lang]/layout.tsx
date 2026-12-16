@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Georgian, Oswald } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { BotLauncher } from "@/components/bot/bot-launcher";
 import { getPage } from "@/lib/pages/queries";
 import { currentYear, getSiteSettings } from "@/lib/site/settings";
 import { OG_IMAGE, SITE_URL } from "@/lib/seo";
@@ -79,6 +80,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteHeader lang={lang} t={t} brandName={site.brandName} />
         <ViewTransition>{children}</ViewTransition>
         <SiteFooter lang={lang} t={t} site={site} year={year} />
+        <Suspense fallback={null}>
+          <BotLauncher lang={lang} t={t.bot} />
+        </Suspense>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 # ADR-0004: Site bot engine (deterministic routing first, optional LLM fallback)
 
-- Status: proposed
+- Status: accepted (2026-12-16; Davit chose L1: LLM off)
 - Date: 2026-12-16
 - Deciders: Davit, Claude
 
@@ -40,7 +40,7 @@ Findings (2026-12-16):
   budget and a server-side daily cap on LLM calls. Needs a card on Vercel; cost is cents per month.
 - L3. A free Gateway model. No Claude, weak Georgian, prompts may be used for training.
 
-## Decision (proposed)
+## Decision
 
 - Engine **A**. Intents are data (`src/lib/bot/intents.ts`): per-locale keyword/phrase patterns
   plus quick-reply buttons; handlers build answers only from published Supabase content
