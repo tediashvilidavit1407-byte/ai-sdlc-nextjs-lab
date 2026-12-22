@@ -98,8 +98,15 @@ if ($Protect) {
   # Locale-independent: grant by SID, not by the (translated) account names.
   New-Item -ItemType Directory -Force $BackupDir | Out-Null
   $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  icacls.exe $BackupDir /inheritance:r /grant:r "*${sid}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" /T | Out-Null
+  # No /T here: it would strip inheritance from every file, and the (OI)(CI) grants do not apply
+  # to files, which leaves them with an empty access list (nobody can read the dumps).
+  icacls.exe $BackupDir /inheritance:r /grant:r "*${sid}:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "icacls failed (exit $LASTEXITCODE)" }
+  # Existing files inherit the restricted access from the folder. /reset fails on an empty folder.
+  if (Get-ChildItem -LiteralPath $BackupDir -Force) {
+    icacls.exe "$BackupDir\*" /reset /T | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls reset failed (exit $LASTEXITCODE)" }
+  }
   Write-Output "Access to $BackupDir is now limited to this Windows user and SYSTEM."
   return
 }
