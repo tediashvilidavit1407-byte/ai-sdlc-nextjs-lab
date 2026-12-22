@@ -14,11 +14,12 @@ vi.mock("@/lib/auth/profile", () => ({ getCurrentProfile: async () => profile })
 const { reviewAccount, setIdConsent } = await import("./actions");
 
 /** Target account as returned by the consent check, plus a successful update. */
-function target(role: string, consentAt: string | null) {
+function target(role: string, consentAt: string | null, idCardPath: string | null = "u/id.jpg") {
   return (call: Call) => {
     const sel = arg(call, "select");
     if (call.table === "profiles" && typeof sel === "string" && sel.includes("id_consent_at")) {
-      return { data: { role, military_profiles: { id_consent_at: consentAt } } };
+      const military = { id_card_path: idCardPath, id_consent_at: consentAt };
+      return { data: { role, military_profiles: military } };
     }
     if (call.table === "profiles") return { data: { full_name: "Target" } };
     if (call.table === "military_profiles") return { data: { user_id: USER } };
@@ -50,6 +51,23 @@ describe("admin review (audit SEC-003/004, ID consent, TEST-001)", () => {
     db = mockSupabase(target("military", null));
     const res = await reviewAccount(idle, form({ userId: USER, action: "approve", lang: "en" }));
     expect(res).toEqual({ status: "error", message: "consentRequired" });
+    expect(db.calls.some((c) => arg(c, "update"))).toBe(false);
+  });
+
+  it("approves a military account without an ID photo, no consent needed", async () => {
+    db = mockSupabase(target("military", null, null));
+    const res = await reviewAccount(idle, form({ userId: USER, action: "approve", lang: "en" }));
+    expect(res).toEqual({ status: "done" });
+    const update = db.calls.find((c) => arg(c, "update"));
+    expect(arg(update, "update")).toMatchObject({ status: "approved" });
+  });
+
+  it("still blocks a military account without a military profile (SEC-004)", async () => {
+    db = mockSupabase((call) =>
+      call.table === "profiles" ? { data: { role: "military", military_profiles: null } } : {},
+    );
+    const res = await reviewAccount(idle, form({ userId: USER, action: "approve", lang: "en" }));
+    expect(res.status).toBe("error");
     expect(db.calls.some((c) => arg(c, "update"))).toBe(false);
   });
 

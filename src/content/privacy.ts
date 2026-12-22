@@ -14,7 +14,7 @@ export type PrivacyPolicy = {
   sections: PrivacySection[];
 };
 
-export const PRIVACY_UPDATED = "2026-12-16";
+export const PRIVACY_UPDATED = "2026-12-22";
 
 const ka: PrivacyPolicy = {
   title: "კონფიდენციალურობის პოლიტიკა",
@@ -31,7 +31,7 @@ const ka: PrivacyPolicy = {
       heading: "2. რატომ ვამუშავებთ",
       items: [
         "ანგარიშის შესაქმნელად და შესასვლელად;",
-        "იმის დასადასტურებლად, რომ ანგარიში ეკუთვნის პირს ან ორგანიზაციას, ვისთვისაც პროგრამებია განკუთვნილი (სამხედრო მოსამსახურის შემთხვევაში, სამსახურებრივი მონაცემებით და მოწმობის ფოტოთი);",
+        "იმის დასადასტურებლად, რომ ანგარიში ეკუთვნის პირს ან ორგანიზაციას, ვისთვისაც პროგრამებია განკუთვნილი (სამხედრო მოსამსახურის შემთხვევაში, სამსახურებრივი მონაცემებით და, თუ ატვირთავთ, მოწმობის ფოტოთი);",
         "საკონტაქტო მოთხოვნაზე საპასუხოდ;",
         "უსაფრთხოებისთვის და ადმინისტრატორის გადაწყვეტილებების აღრიცხვისთვის.",
       ],
@@ -40,7 +40,7 @@ const ka: PrivacyPolicy = {
       heading: "3. რა მონაცემებს ვაგროვებთ",
       items: [
         "ანგარიში: სახელი და გვარი, ელფოსტა, პაროლი (მხოლოდ ჰეშის სახით), ენა, ანგარიშის სტატუსი; ორგანიზაციისთვის: ტელეფონი, ორგანიზაციის სახელი, საკონტაქტო პირის თანამდებობა.",
-        "სამხედრო მოსამსახურე: წოდება, ქვედანაყოფი, თანამდებობა, სამსახურებრივი ელფოსტა (არასავალდებულო), სამხედრო მოწმობის ფოტო.",
+        "სამხედრო მოსამსახურე: წოდება, ქვედანაყოფი, თანამდებობა, სამსახურებრივი ელფოსტა (არასავალდებულო), სამხედრო მოწმობის ფოტო (არასავალდებულო: მხოლოდ თქვენი სურვილით, დადასტურების დასაჩქარებლად).",
         "საკონტაქტო ფორმა: სახელი, ორგანიზაცია, ელფოსტა, შეტყობინება.",
         "ტექნიკური: მხოლოდ შესვლისთვის აუცილებელი cookie-ები. ანალიტიკას და სარეკლამო cookie-ებს არ ვიყენებთ.",
         "გვერდის სიჩქარის ანონიმური გაზომვა (Vercel Speed Insights, ჰოსტინგის პროვაიდერი): cookie-ების გარეშე, ვიზიტორის იდენტიფიცირების გარეშე.",
@@ -102,7 +102,7 @@ const en: PrivacyPolicy = {
       heading: "2. Why we process it",
       items: [
         "to create and sign in to your account;",
-        "to verify that the account belongs to a person or organisation our programs are intended for (for service members, by service details and a photo of the military ID card);",
+        "to verify that the account belongs to a person or organisation our programs are intended for (for service members, by service details and, if you provide it, a photo of the military ID card);",
         "to answer contact requests;",
         "for security and to record administrator decisions.",
       ],
@@ -111,7 +111,7 @@ const en: PrivacyPolicy = {
       heading: "3. What we collect",
       items: [
         "Account: full name, email, password (stored only as a hash), language, account status; for organisations: phone, organisation name, contact person's position.",
-        "Service member: rank, unit, position, service email (optional), photo of the military ID card.",
+        "Service member: rank, unit, position, service email (optional), photo of the military ID card (optional: only if you choose to provide it, to speed up verification).",
         "Contact form: name, organisation, email, message.",
         "Technical: only the cookies needed to sign in. We use no analytics or advertising cookies.",
         "Page speed: anonymous, cookie-less performance measurements by our hosting provider (Vercel Speed Insights), without identifying visitors.",
@@ -173,7 +173,7 @@ const ru: PrivacyPolicy = {
       heading: "2. Зачем мы обрабатываем данные",
       items: [
         "для создания учётной записи и входа;",
-        "чтобы подтвердить, что учётная запись принадлежит лицу или организации, для которых предназначены программы (для военнослужащих: по служебным данным и фото военного удостоверения);",
+        "чтобы подтвердить, что учётная запись принадлежит лицу или организации, для которых предназначены программы (для военнослужащих: по служебным данным и, если вы его загрузите, фото военного удостоверения);",
         "для ответа на обращения;",
         "для безопасности и учёта решений администратора.",
       ],
@@ -182,7 +182,7 @@ const ru: PrivacyPolicy = {
       heading: "3. Какие данные мы собираем",
       items: [
         "Учётная запись: имя и фамилия, email, пароль (только в виде хеша), язык, статус учётной записи; для организаций: телефон, название организации, должность контактного лица.",
-        "Военнослужащий: звание, подразделение, должность, служебный email (необязательно), фото военного удостоверения.",
+        "Военнослужащий: звание, подразделение, должность, служебный email (необязательно), фото военного удостоверения (необязательно: только по вашему желанию, чтобы ускорить проверку).",
         "Контактная форма: имя, организация, email, сообщение.",
         "Технические: только cookie, необходимые для входа. Аналитические и рекламные cookie не используются.",
         "Скорость страниц: анонимные измерения без cookie, которые выполняет наш хостинг-провайдер (Vercel Speed Insights), без идентификации посетителей.",

@@ -156,7 +156,8 @@ const en = {
   roles: {
     accountType: "Account type",
     military: "Military service member",
-    militaryHint: "Requires your service details and a photo of your military ID card.",
+    militaryHint:
+      "Requires your service details. A photo of your military ID card is optional but speeds up verification.",
     general: "Individual or organization",
     generalHint: "For individuals and organizations interested in the programs.",
     individual: "Individual",
@@ -168,8 +169,8 @@ const en = {
     unit: "Unit",
     position: "Position",
     serviceEmail: "Service email (optional)",
-    idCard: "Photo of your military ID card",
-    idCardHint: "JPG, PNG or WebP, up to 5 MB. Visible only to the administrator.",
+    idCard: "Photo of your military ID card (optional)",
+    idCardHint: "Optional. JPG, PNG or WebP, up to 5 MB. Visible only to the administrator.",
     errorRequired: "This field is required.",
     errorIdCard: "Upload a JPG, PNG or WebP photo of up to 5 MB.",
     errorRegistrationClosed: "New registration is temporarily closed.",
@@ -211,7 +212,7 @@ const en = {
     registered: "Registered",
     details: "Details",
     viewIdCard: "View ID card",
-    noIdCard: "No ID card photo",
+    idCardNotSubmitted: "No ID photo submitted. Verify by the service details or email.",
     idCardDeleted: "ID card photo deleted after the decision (7 days).",
     idConsent: "ID consent",
     idConsentGiven: "Recorded {date}",
@@ -221,7 +222,7 @@ const en = {
     withdrawConsent: "Withdraw consent",
     consentRequired: "Record the military ID consent first.",
     militaryNoProfile:
-      "Warning: military role without service details or ID card. The account was created outside the registration form; do not approve it without checking.",
+      "Warning: military role without service details. The account was created outside the registration form; do not approve it without checking.",
     approve: "Approve",
     reject: "Reject",
     suspend: "Suspend",
