@@ -216,7 +216,8 @@ const ru: Dictionary = {
     details: "Данные",
     viewIdCard: "Открыть удостоверение",
     idCardNotSubmitted: "Фото удостоверения не загружено. Проверьте по служебным данным или email.",
-    idCardDeleted: "Фото удостоверения удалено после решения (7 дней).",
+    idCardDeleted:
+      "Фото удостоверения не хранится: оно не загружалось или удалено через 7 дней после решения.",
     idConsent: "Согласие (ID)",
     idConsentGiven: "Зафиксировано {date}",
     idConsentMissing:

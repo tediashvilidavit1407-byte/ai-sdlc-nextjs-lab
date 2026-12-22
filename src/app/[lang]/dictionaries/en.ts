@@ -213,7 +213,8 @@ const en = {
     details: "Details",
     viewIdCard: "View ID card",
     idCardNotSubmitted: "No ID photo submitted. Verify by the service details or email.",
-    idCardDeleted: "ID card photo deleted after the decision (7 days).",
+    idCardDeleted:
+      "No ID photo stored: either none was submitted or it was deleted 7 days after the decision.",
     idConsent: "ID consent",
     idConsentGiven: "Recorded {date}",
     idConsentMissing:

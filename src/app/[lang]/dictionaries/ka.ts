@@ -216,7 +216,7 @@ const ka: Dictionary = {
     details: "დეტალები",
     viewIdCard: "ID ბარათის ნახვა",
     idCardNotSubmitted: "ID ფოტო არ ატვირთულა. გადაამოწმეთ სამსახურებრივი მონაცემებით ან ელფოსტით.",
-    idCardDeleted: "ID ბარათის ფოტო წაშლილია გადაწყვეტილების შემდეგ (7 დღე).",
+    idCardDeleted: "ID ფოტო არ ინახება: ან არ ატვირთულა, ან წაიშალა გადაწყვეტილებიდან 7 დღეში.",
     idConsent: "ID-ის თანხმობა",
     idConsentGiven: "დაფიქსირდა {date}",
     idConsentMissing:
