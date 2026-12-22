@@ -196,11 +196,15 @@ async function AdminContent({
                   ) : a.status === "approved" || a.status === "rejected" ? (
                     <p className="mt-4 text-sm text-muted-foreground">{t.admin.idCardDeleted}</p>
                   ) : (
-                    <p className="mt-4 text-sm text-destructive">{t.admin.noIdCard}</p>
+                    <p className="mt-4 text-sm text-muted-foreground">
+                      {t.admin.idCardNotSubmitted}
+                    </p>
                   )
                 ) : null}
 
-                {a.role === "military" && a.military ? (
+                {a.role === "military" &&
+                a.military &&
+                (a.military.hasIdCard || a.military.idConsentAt) ? (
                   <IdConsentForm
                     lang={lang}
                     userId={a.id}

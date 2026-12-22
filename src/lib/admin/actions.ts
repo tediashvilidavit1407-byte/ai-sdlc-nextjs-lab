@@ -43,16 +43,18 @@ export async function reviewAccount(_prev: ReviewState, formData: FormData): Pro
 
   const supabase = await createClient();
 
-  // A military account is approved only after the admin has recorded the ID consent.
+  // A military account with an ID photo is approved only after the admin has recorded the
+  // ID consent. One without a military profile did not come through the form (SEC-004).
   if (action === "approve" || action === "reinstate") {
     const { data: target } = await supabase
       .from("profiles")
-      .select("role, military_profiles(id_consent_at)")
+      .select("role, military_profiles(id_card_path, id_consent_at)")
       .eq("id", userId)
       .maybeSingle();
     const m = target?.military_profiles;
-    const consentAt = (Array.isArray(m) ? m[0] : m)?.id_consent_at ?? null;
-    if (target?.role === "military" && !consentAt) {
+    const military = Array.isArray(m) ? m[0] : m;
+    const blocked = !military || (Boolean(military.id_card_path) && !military.id_consent_at);
+    if (target?.role === "military" && blocked) {
       return { status: "error", message: "consentRequired" };
     }
   }

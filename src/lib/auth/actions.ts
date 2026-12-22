@@ -98,7 +98,10 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     accountType === "military"
       ? militaryFieldsSchema.safeParse(values)
       : generalFieldsSchema.safeParse(values);
-  const idCard = accountType === "military" ? await checkIdCard(formData.get("idCard")) : null;
+  // The ID photo is optional: an untouched file input arrives as an empty file.
+  const upload = formData.get("idCard");
+  const hasPhoto = upload !== null && typeof upload !== "string" && upload.size > 0;
+  const idCard = accountType === "military" && hasPhoto ? await checkIdCard(upload) : null;
   // PII-002: keep no EXIF/GPS metadata. A file that cannot be decoded counts as invalid.
   const idCardJpeg = idCard?.ok ? await stripIdCardMetadata(idCard.bytes).catch(() => null) : null;
   const idCardBad = idCard !== null && (!idCard.ok || !idCardJpeg);
@@ -146,28 +149,34 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   // With email confirmation on, an existing address comes back as a user without identities.
   if (!data.user || data.user.identities?.length === 0) return { status: "received" };
 
-  // 3. Military verification: store the ID card photo in the private bucket and the service
-  //    details in military_profiles (server-side, service role; only admins can read them).
-  if (accountType === "military" && idCardJpeg) {
+  // 3. Military verification: store the service details in military_profiles (server-side,
+  //    service role; only admins can read them) and the ID card photo, if the person sent one,
+  //    in the private bucket.
+  if (accountType === "military") {
     const admin = createAdminClient();
     const userId = data.user.id;
-    const path = `${userId}/id-card-${crypto.randomUUID()}.jpg`;
-    const upload = await admin.storage
-      .from("military-ids")
-      .upload(path, idCardJpeg, { contentType: "image/jpeg", upsert: false });
-    const insert = upload.error
-      ? upload
-      : await admin.from("military_profiles").insert({
-          user_id: userId,
-          rank: ext.rank,
-          unit: ext.unit,
-          position: ext.position,
-          service_email: ext.serviceEmail,
-          id_card_path: path,
-        });
-    if (insert.error) {
-      console.error(`[signup] military verification failed: ${insert.error.message}`);
-      await admin.storage.from("military-ids").remove([path]);
+    const path = idCardJpeg ? `${userId}/id-card-${crypto.randomUUID()}.jpg` : null;
+    let failure: { message: string } | null =
+      path && idCardJpeg
+        ? (
+            await admin.storage
+              .from("military-ids")
+              .upload(path, idCardJpeg, { contentType: "image/jpeg", upsert: false })
+          ).error
+        : null;
+    failure ??= (
+      await admin.from("military_profiles").insert({
+        user_id: userId,
+        rank: ext.rank,
+        unit: ext.unit,
+        position: ext.position,
+        service_email: ext.serviceEmail,
+        id_card_path: path,
+      })
+    ).error;
+    if (failure) {
+      console.error(`[signup] military verification failed: ${failure.message}`);
+      if (path) await admin.storage.from("military-ids").remove([path]);
       await admin.auth.admin.deleteUser(userId); // no half-registered accounts
       return { status: "error", message: "errorGeneric", values };
     }

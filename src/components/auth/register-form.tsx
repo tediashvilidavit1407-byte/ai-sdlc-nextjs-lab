@@ -14,7 +14,7 @@ type Texts = Record<string, string>;
 const inputClass =
   "h-10 w-full rounded-sm border border-input bg-background/60 px-3 text-sm outline-none focus-visible:border-brass focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive";
 
-/** Registration with account type: military (with ID card photo) or individual / organization. */
+/** Registration with account type: military (ID card photo optional) or individual / organization. */
 export function RegisterForm({
   lang,
   next,
@@ -137,7 +137,6 @@ export function RegisterForm({
               name="idCard"
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              required
               aria-invalid={err("idCard") ? true : undefined}
               aria-describedby="idCard-help"
               className="text-sm file:mr-3 file:rounded-sm file:border-0 file:bg-brass file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink"
